@@ -1,0 +1,37 @@
+<idea-plugin>
+    <id>bot.cline.jetbrains</id>
+    <name>Cline</name>
+    <vendor email="support@cline.bot" url="https://cline.bot">Cline Bot Inc.</vendor>
+
+    <description><![CDATA[
+        Cline is an autonomous coding agent in your IDE.
+        This plugin embeds the Cline core (cline-core) and exposes it via a side tool window.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.terminal</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <applicationService
+            serviceImplementation="bot.cline.jetbrains.core.ClineCoreService"/>
+        <toolWindow
+            id="Cline"
+            anchor="right"
+            icon="/icons/cline.svg"
+            factoryClass="bot.cline.jetbrains.ui.ClineToolWindowFactory"/>
+        <notificationGroup
+            id="Cline"
+            displayType="BALLOON"/>
+        <applicationConfigurable
+            id="bot.cline.jetbrains.settings"
+            parentId="tools"
+            displayName="Cline"
+            instance="bot.cline.jetbrains.settings.ClineSettingsConfigurable"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener
+            class="bot.cline.jetbrains.core.ClineLifecycleListener"
+            topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+</idea-plugin>

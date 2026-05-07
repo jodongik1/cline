@@ -1,0 +1,9 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+local.properties
+
+# Gradle wrapper jar is checked in; everything else is generated
+!gradle/wrapper/gradle-wrapper.jar

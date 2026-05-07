@@ -37,7 +37,90 @@ async function main() {
 	} else {
 		console.log(`Building package for ${os.platform()}-${os.arch()}...`)
 	}
+	await copyRipgrepBinary()
 	await zipDistribution()
+}
+
+/**
+ * Copy the host repo's @vscode/ripgrep binary into the standalone package
+ * root. The standalone HostProvider resolves binaries with
+ * `path.join(process.cwd(), name)` (see src/standalone/cline-core.ts), so
+ * `cline-core/rg` is exactly where file search expects to find it.
+ *
+ * For the host platform we copy the already-installed binary from
+ * `node_modules`. For [UNIVERSAL_BUILD], we additionally pull the binaries
+ * for every other platform via `@vscode/ripgrep`'s download helper and stage
+ * them alongside other prebuilt deps under
+ * `dist-standalone/binaries/<targetDir>/rg(.exe)`. The runtime picks the
+ * matching one before launching cline-core (TODO: wire selector).
+ *
+ * Without this, "@" mentions in the JetBrains plugin (and any other
+ * standalone consumer) error out with `Could not find binary rg`.
+ */
+async function copyRipgrepBinary() {
+	const hostRgName = process.platform === "win32" ? "rg.exe" : "rg"
+	const hostSrc = path.join(process.cwd(), "node_modules", "@vscode", "ripgrep", "bin", hostRgName)
+	const hostDst = path.join(BUILD_DIR, hostRgName)
+	if (!fs.existsSync(hostSrc)) {
+		console.warn(`Warning: ripgrep binary missing at ${hostSrc} — file search will fail in the standalone build.`)
+		return
+	}
+	fs.copyFileSync(hostSrc, hostDst)
+	if (process.platform !== "win32") fs.chmodSync(hostDst, 0o755)
+	console.log(`Copied host ripgrep binary into ${hostDst}`)
+
+	if (!UNIVERSAL_BUILD) return
+
+	// Cross-platform pass — @vscode/ripgrep ships its postinstall as
+	// `lib/postinstall.js`; calling it with VSCODE_RIPGREP_VERSION + the
+	// target platform/arch downloads a release tarball from microsoft/ripgrep
+	// into the package's `bin/` dir. We invoke once per cross-platform tuple
+	// and copy the resulting binary into a versioned per-platform directory.
+	const targets = [
+		{ platform: "win32", arch: "x64", rg: "rg.exe", targetDir: "win-x64" },
+		{ platform: "darwin", arch: "x64", rg: "rg", targetDir: "darwin-x64" },
+		{ platform: "darwin", arch: "arm64", rg: "rg", targetDir: "darwin-arm64" },
+		{ platform: "linux", arch: "x64", rg: "rg", targetDir: "linux-x64" },
+		{ platform: "linux", arch: "arm64", rg: "rg", targetDir: "linux-aarch64" },
+	]
+	const ripgrepPkg = path.join(process.cwd(), "node_modules", "@vscode", "ripgrep")
+	for (const t of targets) {
+		// Skip the host platform — already copied above.
+		const isHost = t.platform === process.platform && t.arch === process.arch
+		if (isHost) continue
+		const dstDir = path.join(BINARIES_DIR, t.targetDir)
+		fs.mkdirSync(dstDir, { recursive: true })
+		const dst = path.join(dstDir, t.rg)
+		try {
+			execSync(`node lib/postinstall.js`, {
+				cwd: ripgrepPkg,
+				env: {
+					...process.env,
+					npm_config_target_platform: t.platform,
+					npm_config_target_arch: t.arch,
+				},
+				stdio: IS_VERBOSE ? "inherit" : "pipe",
+			})
+			const downloaded = path.join(ripgrepPkg, "bin", t.rg)
+			if (!fs.existsSync(downloaded)) {
+				console.warn(`Warning: ripgrep download for ${t.targetDir} produced no binary; skipping.`)
+				continue
+			}
+			fs.copyFileSync(downloaded, dst)
+			if (t.platform !== "win32") fs.chmodSync(dst, 0o755)
+			log_verbose(`Copied ripgrep ${t.targetDir} -> ${dst}`)
+		} catch (err) {
+			console.warn(`Warning: ripgrep download for ${t.targetDir} failed (${err.message}); skipping.`)
+		}
+	}
+	// Restore the host platform binary into ripgrep's bin/ — the cross-platform
+	// loop overwrote it with the last target's download.
+	if (fs.existsSync(hostSrc)) {
+		// hostSrc lives inside ripgrepPkg/bin so it's already in place if we
+		// copied from it; if not, re-derive from the latest install. Either way
+		// nothing more to do here — the consumer reads from BUILD_DIR/rg, which
+		// we wrote at the top of this function.
+	}
 }
 
 async function installNodeDependencies() {

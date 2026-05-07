@@ -1,0 +1,15 @@
+<ivy-module version="2.0">
+  <info organisation="bundledPlugin" module="org.intellij.plugins.markdown" revision="242.23726.103+566"/>
+  <configurations>
+    <conf name="default" visibility="public"/>
+  </configurations>
+  <publications>
+    <artifact name="/Users/jodongik/.gradle/caches/8.10/transforms/8352b5652ad462a05ca23e97c934984c/transformed/ideaIC-2024.2.4-aarch64/plugins/markdown" type="directory" conf="default"/>
+  </publications>
+  <dependencies>
+    <dependency org="bundledPlugin" name="org.intellij.intelliLang" rev="242.23726.103+46"/>
+    <dependency org="bundledPlugin" name="org.jetbrains.plugins.yaml" rev="242.23726.103+470"/>
+    <dependency org="bundledPlugin" name="org.toml.lang" rev="242.23726.103+969"/>
+    <dependency org="bundledPlugin" name="com.intellij.platform.images" rev="242.23726.103+229"/>
+  </dependencies>
+</ivy-module>
