@@ -1,5 +1,6 @@
 import { geminiModels, ModelInfo } from "@shared/api"
 import { VSCodeDropdown, VSCodeOption } from "@vscode/webview-ui-toolkit/react"
+import i18n from "i18next"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 import styled from "styled-components"
@@ -98,10 +99,10 @@ const ProviderRoutingLabel = styled.label`
  */
 const formatCompactPrice = (price: number | undefined): string => {
 	if (price === undefined) {
-		return "N/A"
+		return i18n.t("modelInfo.notAvailable", { ns: "settings" })
 	}
 	if (price === 0) {
-		return "Free"
+		return i18n.t("modelInfo.free", { ns: "settings" })
 	}
 	if (price < 0.01) {
 		return `$${price.toFixed(4)}/M`
@@ -117,7 +118,7 @@ const formatCompactPrice = (price: number | undefined): string => {
  */
 const formatCompactContext = (contextWindow: number | undefined): string => {
 	if (!contextWindow) {
-		return "N/A"
+		return i18n.t("modelInfo.notAvailable", { ns: "settings" })
 	}
 	if (contextWindow >= 1_000_000) {
 		return `${(contextWindow / 1_000_000).toFixed(contextWindow % 1_000_000 === 0 ? 0 : 1)}M`

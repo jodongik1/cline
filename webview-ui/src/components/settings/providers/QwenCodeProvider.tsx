@@ -36,25 +36,24 @@ export const QwenCodeProvider = ({ showModelOptions, isPopup, currentMode }: Qwe
 				placeholder={t("providers.qwenCode.credsPlaceholder")}
 				style={{ width: "100%" }}
 				value={apiConfiguration?.qwenCodeOauthPath || ""}>
-				OAuth Credentials Path
+				{t("providers.qwenCode.oauthPathLabel")}
 			</VSCodeTextField>
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "4px" }}>
-				Path to your Qwen OAuth credentials file. Use ~/.qwen/oauth_creds.json or provide a custom path.
+				{t("providers.qwenCode.oauthPathHint")}
 			</div>
 
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "12px" }}>
-				Qwen Code is an OAuth-based API that requires authentication through the official Qwen client. You'll need to set
-				up OAuth credentials first.
+				{t("providers.qwenCode.description")}
 			</div>
 
 			<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "8px" }}>
-				To get started:
+				{t("providers.qwenCode.getStartedHeader")}
 				<br />
-				1. Install the official Qwen client
+				{t("providers.qwenCode.step1")}
 				<br />
-				2. Authenticate using your account
+				{t("providers.qwenCode.step2")}
 				<br />
-				3. OAuth credentials will be stored automatically
+				{t("providers.qwenCode.step3")}
 			</div>
 
 			<VSCodeLink
@@ -65,7 +64,7 @@ export const QwenCodeProvider = ({ showModelOptions, isPopup, currentMode }: Qwe
 					display: "inline-block",
 					fontSize: "12px",
 				}}>
-				Setup Instructions
+				{t("providers.qwenCode.setupInstructions")}
 			</VSCodeLink>
 
 			{showModelOptions && (

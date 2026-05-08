@@ -317,7 +317,7 @@ export const ChatRowContent = memo(
 				case "error":
 					return [
 						<span className="codicon codicon-error text-error mb-[-1.5px]" />,
-						<span className="text-error font-bold">Error</span>,
+						<span className="text-error font-bold">{t("chatRow.errorLabel")}</span>,
 					]
 				case "mistake_limit_reached":
 					return [
@@ -411,7 +411,7 @@ export const ChatRowContent = memo(
 			const names = conditionalRulesInfo.rules.map((r: { name: string }) => r.name).join(", ")
 			return (
 				<div className={HEADER_CLASSNAMES}>
-					<span style={{ fontWeight: "bold" }}>Conditional rules applied:</span>
+					<span style={{ fontWeight: "bold" }}>{t("chatRow.conditionalRulesApplied")}</span>
 					<span className="ph-no-capture break-words whitespace-pre-wrap">{names}</span>
 				</div>
 			)
@@ -445,7 +445,7 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<PencilIcon className="size-2" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This file is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.fileOutsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>{editToolTitle}</span>
 							</div>
 							{backgroundEditEnabled && tool.path && tool.content ? (
@@ -472,7 +472,7 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<SquareMinusIcon className="size-2" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This file is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.fileOutsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>{t("chatRow.wantsToDelete")}</span>
 							</div>
 							<CodeAccordian
@@ -490,7 +490,7 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<FilePlus2Icon className="size-2" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This file is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.fileOutsideWorkspace"))}
 								<span className="font-bold">{t("chatRow.wantsToCreate")}</span>
 							</div>
 							{backgroundEditEnabled && tool.path && tool.content ? (
@@ -513,7 +513,7 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{isImage ? <ImageUpIcon className="size-2" /> : <FileCode2Icon className="size-2" />}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This file is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.fileOutsideWorkspace"))}
 								<span className="font-bold">{t("chatRow.wantsToRead")}</span>
 							</div>
 							<div className="bg-code rounded-sm overflow-hidden border border-editor-group-border">
@@ -551,11 +551,9 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("folder-opened")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.outsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>
-									{message.type === "ask"
-										? t("chatRow.wantsViewTopLevel")
-										: "Cline viewed the top level files in this directory:"}
+									{message.type === "ask" ? t("chatRow.wantsViewTopLevel") : t("chatRow.viewedTopLevel")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -573,11 +571,9 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("folder-opened")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.outsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>
-									{message.type === "ask"
-										? t("chatRow.wantsViewRecursive")
-										: "Cline recursively viewed all files in this directory:"}
+									{message.type === "ask" ? t("chatRow.wantsViewRecursive") : t("chatRow.viewedRecursive")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -595,11 +591,9 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("file-code")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This file is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.fileOutsideWorkspace"))}
 								<span style={{ fontWeight: "bold" }}>
-									{message.type === "ask"
-										? t("chatRow.wantsViewDefinitions")
-										: "Cline viewed source code definition names used in this directory:"}
+									{message.type === "ask" ? t("chatRow.wantsViewDefinitions") : t("chatRow.viewedDefinitions")}
 								</span>
 							</div>
 							<CodeAccordian
@@ -616,9 +610,14 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								{toolIcon("search")}
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This is outside of your workspace")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.outsideWorkspace"))}
 								<span className="font-bold">
-									Cline wants to search this directory for <code className="break-all">{tool.regex}</code>:
+									<Trans
+										components={{ 1: <code className="break-all" /> }}
+										i18nKey="chatRow.wantsToSearch"
+										ns="chat"
+										values={{ regex: tool.regex }}
+									/>
 								</span>
 							</div>
 							<SearchResultsDisplay
@@ -639,7 +638,7 @@ export const ChatRowContent = memo(
 							</div>
 							<div className="bg-code overflow-hidden border border-editor-group-border rounded-[3px]">
 								<div
-									aria-label={isExpanded ? "Collapse summary" : "Expand summary"}
+									aria-label={isExpanded ? t("chatRow.collapseSummary") : t("chatRow.expandSummary")}
 									className="text-description py-2 px-2.5 cursor-pointer select-none"
 									onClick={handleToggle}
 									onKeyDown={(e) => {
@@ -653,7 +652,7 @@ export const ChatRowContent = memo(
 									{isExpanded ? (
 										<div>
 											<div className="flex items-center mb-2">
-												<span className="font-bold mr-1">Summary:</span>
+												<span className="font-bold mr-1">{t("chatRow.summaryLabel")}</span>
 												<div className="grow" />
 												<ChevronDownIcon className="my-0.5 shrink-0 size-4" />
 											</div>
@@ -677,9 +676,9 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<Link2Icon className="size-2" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This URL is external")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.urlExternal"))}
 								<span className="font-bold">
-									{message.type === "ask" ? t("chatRow.wantsFetchUrl") : "Cline fetched content from this URL:"}
+									{message.type === "ask" ? t("chatRow.wantsFetchUrl") : t("chatRow.fetchedUrl")}
 								</span>
 							</div>
 							<div
@@ -704,9 +703,9 @@ export const ChatRowContent = memo(
 							<div className={HEADER_CLASSNAMES}>
 								<SearchIcon className="size-2 rotate-90" />
 								{tool.operationIsLocatedInWorkspace === false &&
-									toolIcon("sign-out", "yellow", -90, "This search is external")}
+									toolIcon("sign-out", "yellow", -90, t("chatRow.searchExternal"))}
 								<span className="font-bold">
-									{message.type === "ask" ? t("chatRow.wantsSearchWeb") : "Cline searched the web for:"}
+									{message.type === "ask" ? t("chatRow.wantsSearchWeb") : t("chatRow.searchedWeb")}
 								</span>
 							</div>
 							<div className="bg-code border border-editor-group-border overflow-hidden rounded-xs select-text py-[9px] px-2.5">
@@ -867,7 +866,7 @@ export const ChatRowContent = memo(
 							<div className="flex items-start gap-2 py-2.5 px-3 bg-quote rounded-sm text-base text-foreground opacity-90 mb-2">
 								<BellIcon className="mt-0.5 size-2 text-notification-foreground shrink-0" />
 								<div className="break-words flex-1">
-									<span className="font-medium">MCP Notification: </span>
+									<span className="font-medium">{t("chatRow.mcpNotificationLabel")}</span>
 									<span className="ph-no-capture">{message.text}</span>
 								</div>
 							</div>
@@ -909,7 +908,7 @@ export const ChatRowContent = memo(
 									reasoningContent={message.text}
 									showChevron={!isReasoningStreaming || hasReasoningText}
 									showTitle={true}
-									title={isReasoningStreaming ? "Thinking..." : "Thinking"}
+									title={isReasoningStreaming ? t("chatRow.thinkingEllipsis") : t("chatRow.thinking")}
 								/>
 								{isReasoningStreaming && showFeatureTips !== false && <FeatureTip />}
 							</div>
@@ -949,7 +948,7 @@ export const ChatRowContent = memo(
 						return (
 							<div className="text-foreground flex items-center opacity-70 text-[12px] py-1 px-0">
 								<i className="codicon codicon-book mr-1.5" />
-								Loading MCP documentation
+								{t("chatRow.loadingMcpDocs")}
 							</div>
 						)
 					case "generate_explanation": {
@@ -990,12 +989,12 @@ export const ChatRowContent = memo(
 									)}
 									<span className="font-semibold">
 										{isGenerating
-											? "Generating explanation"
+											? t("chatRow.explanation.generating")
 											: isError
-												? "Failed to generate explanation"
+												? t("chatRow.explanation.failed")
 												: wasCancelled
-													? "Explanation cancelled"
-													: "Generated explanation"}
+													? t("chatRow.explanation.cancelled")
+													: t("chatRow.explanation.generated")}
 									</span>
 								</div>
 								{isError && explanationInfo.error && (
@@ -1011,7 +1010,7 @@ export const ChatRowContent = memo(
 												</code>
 												<ArrowRightIcon className="inline size-2 mx-1" />
 												<code className="bg-quote rounded-sm py-0.5 px-1.5">
-													{explanationInfo.toRef || "working directory"}
+													{explanationInfo.toRef || t("chatRow.explanation.workingDirectory")}
 												</code>
 											</div>
 										)}

@@ -193,7 +193,7 @@ export const FocusChain: React.FC<FocusChainProps> = memo(
 					<span className="rounded-lg px-2 py-0.25 inline-block shrink-0 bg-badge-foreground/20 text-foreground text-sm">
 						0/0
 					</span>
-					<span className="text-sm text-foreground/80 truncate">TODOs</span>
+					<span className="text-sm text-foreground/80 truncate">{t("taskHeader.focusChain.todos")}</span>
 				</div>
 			)
 		}

@@ -60,7 +60,6 @@ export const MoonshotProvider = ({ showModelOptions, isPopup, currentMode }: Moo
 				</VSCodeDropdown>
 			</DropdownContainer>
 			<ApiKeyField
-				helpText="This key is stored locally and only used to make API requests from this extension."
 				initialValue={apiConfiguration?.moonshotApiKey || ""}
 				onChange={async (value) => {
 					await ModelsServiceClient.updateApiConfiguration(

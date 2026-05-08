@@ -1,6 +1,6 @@
 import { Mode } from "@shared/storage/types"
 import { VSCodeLink } from "@vscode/webview-ui-toolkit/react"
-import { useTranslation } from "react-i18next"
+import { Trans, useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { DebouncedTextField } from "../common/DebouncedTextField"
 import { useApiConfigurationHandlers } from "../utils/useApiConfigurationHandlers"
@@ -40,16 +40,22 @@ export const VercelAIGatewayProvider = ({ showModelOptions, isPopup, currentMode
 						marginTop: "5px",
 						color: "var(--vscode-descriptionForeground)",
 					}}>
-					This key is stored locally and only used to make API requests from this extension.
+					{t("apiKeyField.helpText")}
 					{!apiConfiguration?.vercelAiGatewayApiKey && (
 						<>
 							{" "}
-							You can get a Vercel AI Gateway API key by{" "}
-							<VSCodeLink
-								href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai"
-								style={{ display: "inline", fontSize: "inherit" }}>
-								signing up here.
-							</VSCodeLink>
+							<Trans
+								components={{
+									1: (
+										<VSCodeLink
+											href="https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai"
+											style={{ display: "inline", fontSize: "inherit" }}
+										/>
+									),
+								}}
+								i18nKey="providers.vercelAIGateway.signupHint"
+								ns="settings"
+							/>
 						</>
 					)}
 				</p>

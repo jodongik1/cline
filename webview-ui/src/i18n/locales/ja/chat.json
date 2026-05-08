@@ -146,6 +146,7 @@
 	},
 	"chatTextArea": {
 		"placeholder": "ここにタスクを入力...",
+		"placeholderInTask": "Type a message...",
 		"sendButton": "メッセージ送信",
 		"stopButton": "停止",
 		"addContext": "コンテキスト追加",
@@ -158,7 +159,9 @@
 		"imageDimensionsExceed": "Image dimensions exceed 7500px",
 		"unsupportedFiles": "Files other than images are currently disabled",
 		"actModeTooltip": "In Act mode, Cline will complete the task immediately",
-		"planModeTooltip": "In Plan mode, Cline will gather information to architect a plan"
+		"planModeTooltip": "In Plan mode, Cline will gather information to architect a plan",
+		"helperHint": "Type @ for context, / for slash commands & workflows, hold shift to drag in files/images",
+		"toggleWith": "Toggle w/"
 	},
 	"scrollToBottom": "Scroll to bottom",
 	"scrollToTop": "Scroll to top",
@@ -176,6 +179,25 @@
 		"condenseConversation": "Condense Conversation",
 		"reportGithubIssue": "Report GitHub issue",
 		"cancel": "Cancel"
+	},
+	"searchResults": {
+		"collapse": "Collapse search results",
+		"expand": "Expand search results"
+	},
+	"toolGroup": {
+		"context": "Context"
+	},
+	"hookErrors": {
+		"timedOut": "Took longer than 30 seconds. Check for infinite loops or add timeouts to network requests.",
+		"invalidJson": "Hook returned invalid JSON. See error details below for more information.",
+		"abort": "Abort"
+	},
+	"subagentRow": {
+		"showMore": "Show more"
+	},
+	"markdownBlock": {
+		"clickToToggleAct": "Click to toggle to Act Mode",
+		"alreadyInAct": "Already in Act Mode"
 	},
 	"chatRow": {
 		"clineHavingTrouble": "Cline is having trouble...",
@@ -199,6 +221,32 @@
 		"wantsCondense": "Cline wants to condense your conversation:",
 		"wantsCreateGithubIssue": "Cline wants to create a Github issue:",
 		"taskCompleted": "Task Completed",
+		"errorLabel": "Error",
+		"viewedTopLevel": "Cline viewed the top level files in this directory:",
+		"viewedRecursive": "Cline recursively viewed all files in this directory:",
+		"viewedDefinitions": "Cline viewed source code definition names used in this directory:",
+		"wantsToSearch": "Cline wants to search this directory for <1>{{regex}}</1>:",
+		"fetchedUrl": "Cline fetched content from this URL:",
+		"searchedWeb": "Cline searched the web for:",
+		"fileOutsideWorkspace": "This file is outside of your workspace",
+		"outsideWorkspace": "This is outside of your workspace",
+		"urlExternal": "This URL is external",
+		"searchExternal": "This search is external",
+		"conditionalRulesApplied": "Conditional rules applied:",
+		"summaryLabel": "Summary:",
+		"collapseSummary": "Collapse summary",
+		"expandSummary": "Expand summary",
+		"thinking": "Thinking",
+		"thinkingEllipsis": "Thinking...",
+		"mcpNotificationLabel": "MCP Notification: ",
+		"loadingMcpDocs": "Loading MCP documentation",
+		"explanation": {
+			"generating": "Generating explanation",
+			"failed": "Failed to generate explanation",
+			"cancelled": "Explanation cancelled",
+			"generated": "Generated explanation",
+			"workingDirectory": "working directory"
+		},
 		"arguments": "Arguments",
 		"shellIntegration": {
 			"unavailable": "Shell Integration Unavailable",
@@ -331,7 +379,14 @@
 		"cacheReads": "Cache Reads",
 		"checkpoint": {
 			"disable": "Disable Checkpoints",
-			"seeInstructions": "See instructions"
+			"seeInstructions": "See instructions",
+			"errors": {
+				"gitNotInstalled": "Git must be installed to use checkpoints.",
+				"multiRootNotSupported": "Checkpoints are not currently supported in multi-root workspaces.",
+				"timeoutShort": "Checkpoints taking too long to initialize. Consider re-opening Cline in a project that uses git, or disabling checkpoints.",
+				"timeoutLong": "Checkpoints are taking longer than expected to initialize. Working in a large repository? Consider re-opening Cline in a project that uses git, or disabling checkpoints.",
+				"timedOut": "Checkpoints initialization timed out. Consider re-opening Cline in a project that uses git, or disabling checkpoints."
+			}
 		},
 		"focusChain": {
 			"completed": "All tasks have been completed!",
@@ -339,7 +394,8 @@
 			"newSteps": "New steps will be generated if you continue the task",
 			"clickToEdit": "Click to edit to-do list in file",
 			"collapse": "Collapse focus chain",
-			"expand": "Expand focus chain"
+			"expand": "Expand focus chain",
+			"todos": "TODOs"
 		},
 		"stickyMessage": {
 			"scrollAriaLabel": "Scroll to your message: {{text}}",

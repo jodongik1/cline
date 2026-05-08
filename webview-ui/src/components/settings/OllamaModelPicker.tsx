@@ -14,13 +14,9 @@ export interface OllamaModelPickerProps {
 	placeholder?: string
 }
 
-const OllamaModelPicker: React.FC<OllamaModelPickerProps> = ({
-	ollamaModels,
-	selectedModelId,
-	onModelChange,
-	placeholder = "Search and select a model...",
-}) => {
+const OllamaModelPicker: React.FC<OllamaModelPickerProps> = ({ ollamaModels, selectedModelId, onModelChange, placeholder }) => {
 	const { t } = useTranslation("settings")
+	const effectivePlaceholder = placeholder ?? t("modelPickerCommon.searchAndSelect")
 	const [searchTerm, setSearchTerm] = useState(selectedModelId || "")
 	const [isDropdownVisible, setIsDropdownVisible] = useState(false)
 	const [selectedIndex, setSelectedIndex] = useState(-1)
@@ -140,7 +136,7 @@ const OllamaModelPicker: React.FC<OllamaModelPickerProps> = ({
 						setIsDropdownVisible(true)
 					}}
 					onKeyDown={handleKeyDown}
-					placeholder={placeholder}
+					placeholder={effectivePlaceholder}
 					role="combobox"
 					style={{
 						width: "100%",

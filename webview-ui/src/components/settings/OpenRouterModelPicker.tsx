@@ -248,7 +248,7 @@ const OpenRouterModelPicker: React.FC<OpenRouterModelPickerProps> = ({ isPopup, 
 			</style>
 			<div style={{ display: "flex", flexDirection: "column" }}>
 				<label htmlFor="model-search">
-					<span style={{ fontWeight: 500 }}>Model</span>
+					<span style={{ fontWeight: 500 }}>{t("apiOptions.model")}</span>
 				</label>
 
 				<DropdownWrapper ref={dropdownRef}>
@@ -376,12 +376,8 @@ const OpenRouterModelPicker: React.FC<OpenRouterModelPickerProps> = ({ isPopup, 
 							}
 							currentMode={currentMode}
 							defaultEffort={showAdaptiveThinkingEffort ? adaptiveThinkingDefaultEffort : "medium"}
-							description={
-								showAdaptiveThinkingEffort
-									? "Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-									: undefined
-							}
-							label={showAdaptiveThinkingEffort ? "Adaptive Thinking" : undefined}
+							description={showAdaptiveThinkingEffort ? t("providers.vertex.adaptiveThinkingHint") : undefined}
+							label={showAdaptiveThinkingEffort ? t("apiOptions.adaptiveThinking") : undefined}
 						/>
 					)}
 
@@ -411,7 +407,7 @@ const OpenRouterModelPicker: React.FC<OpenRouterModelPickerProps> = ({ isPopup, 
 						style={{ display: "inline", fontSize: "inherit" }}>
 						anthropic/claude-sonnet-4.6.
 					</VSCodeLink>
-					You can also try searching "free" for no-cost options currently available.
+					{t("openRouterModelPicker.tryFreeHint")}
 				</p>
 			)}
 		</div>

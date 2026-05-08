@@ -253,7 +253,13 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 									}
 								}}
 								size="icon"
-								title={isExpanded ? (ruleType === "skill" ? "Create skill" : "Create file") : "New file"}
+								title={
+									isExpanded
+										? ruleType === "skill"
+											? t("newRuleRow.createSkill")
+											: t("newRuleRow.createFile")
+										: t("newRuleRow.newRuleFile")
+								}
 								type={isExpanded ? "submit" : "button"}
 								variant="icon">
 								<PlusIcon />

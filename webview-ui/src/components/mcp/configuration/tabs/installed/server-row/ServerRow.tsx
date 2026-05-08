@@ -267,7 +267,7 @@ const ServerRow = ({
 						</div>
 					</TooltipTrigger>
 					<TooltipContent className="max-w-xs" hidden={!isAlwaysEnabled} side="top">
-						This server can't be disabled because it is enabled by your organization
+						{t("serverRow.orgManagedDisable")}
 					</TooltipContent>
 				</Tooltip>
 				<div
@@ -290,7 +290,7 @@ const ServerRow = ({
 								McpServiceClient.authenticateMcpServer(StringRequest.create({ value: server.name }))
 							}}
 							variant="default">
-							Authenticate
+							{t("serverRow.authenticate")}
 						</Button>
 					) : (
 						<Button
@@ -331,7 +331,7 @@ const ServerRow = ({
 												className="mb-1 text-xs"
 												data-tool="all-tools"
 												onChange={handleAutoApproveChange}>
-												Auto-approve all tools
+												{t("serverRow.autoApproveAll")}
 											</VSCodeCheckbox>
 										)}
 										{server.tools.map((tool) => (

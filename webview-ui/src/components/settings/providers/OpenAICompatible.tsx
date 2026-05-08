@@ -151,7 +151,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 									currentHeaders[newKey] = ""
 									handleFieldChange("openAiHeaders", currentHeaders)
 								}}>
-								Add Header
+								{t("providers.openAiCompatible.addHeader")}
 							</VSCodeButton>
 						</div>
 
@@ -193,7 +193,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 											const { [key]: _, ...rest } = apiConfiguration?.openAiHeaders ?? {}
 											handleFieldChange("openAiHeaders", rest)
 										}}>
-										Remove
+										{t("providers.openAiCompatible.removeHeader")}
 									</VSCodeButton>
 								</div>
 							))}
@@ -208,7 +208,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 						<BaseUrlField
 							disabled={true}
 							initialValue={apiConfiguration?.azureApiVersion}
-							label="Set Azure API version"
+							label={t("providers.openAiCompatibleExtra.setAzureApiVersion")}
 							onChange={(value) => handleFieldChange("azureApiVersion", value)}
 							placeholder={`Default: ${azureOpenAiDefaultApiVersion}`}
 							showLockIcon={true}
@@ -219,7 +219,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 			) : (
 				<BaseUrlField
 					initialValue={apiConfiguration?.azureApiVersion}
-					label="Set Azure API version"
+					label={t("providers.openAiCompatibleExtra.setAzureApiVersion")}
 					onChange={(value) => handleFieldChange("azureApiVersion", value)}
 					placeholder={`Default: ${azureOpenAiDefaultApiVersion}`}
 				/>
@@ -231,7 +231,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 					const isChecked = e.target.checked === true
 					return handleFieldChange("azureIdentity", isChecked)
 				}}>
-				Use Azure Identity Authentication
+				{t("providers.openAiCompatibleExtra.useAzureIdentityAuth")}
 			</VSCodeCheckbox>
 
 			<div
@@ -254,7 +254,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 						fontWeight: 700,
 						textTransform: "uppercase",
 					}}>
-					Model Configuration
+					{t("providers.openAiCompatibleExtra.modelConfiguration")}
 				</span>
 			</div>
 
@@ -272,7 +272,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 								currentMode,
 							)
 						}}>
-						Supports Images
+						{t("providers.openAiCompatibleExtra.supportsImages")}
 					</VSCodeCheckbox>
 
 					<VSCodeCheckbox
@@ -288,7 +288,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 								currentMode,
 							)
 						}}>
-						Enable R1 messages format
+						{t("providers.openAiCompatibleExtra.enableR1Format")}
 					</VSCodeCheckbox>
 
 					<div style={{ display: "flex", gap: 10, marginTop: "5px" }}>
@@ -348,7 +348,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 								)
 							}}
 							style={{ flex: 1 }}>
-							<span style={{ fontWeight: 500 }}>Input Price / 1M tokens</span>
+							<span style={{ fontWeight: 500 }}>{t("providers.openAiCompatibleExtra.inputPrice")}</span>
 						</DebouncedTextField>
 
 						<DebouncedTextField
@@ -367,7 +367,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 								)
 							}}
 							style={{ flex: 1 }}>
-							<span style={{ fontWeight: 500 }}>Output Price / 1M tokens</span>
+							<span style={{ fontWeight: 500 }}>{t("providers.openAiCompatibleExtra.outputPrice")}</span>
 						</DebouncedTextField>
 					</div>
 
@@ -400,8 +400,7 @@ export const OpenAICompatibleProvider = ({ showModelOptions, isPopup, currentMod
 					color: "var(--vscode-descriptionForeground)",
 				}}>
 				<span style={{ color: "var(--vscode-errorForeground)" }}>
-					(<span style={{ fontWeight: 500 }}>{t("apiOptions.note")}</span> Cline uses complex prompts and works best
-					with Claude models. Less capable models may not work as expected.)
+					(<span style={{ fontWeight: 500 }}>{t("apiOptions.note")}</span> {t("sharedHints.complexPromptsHint")})
 				</span>
 			</p>
 

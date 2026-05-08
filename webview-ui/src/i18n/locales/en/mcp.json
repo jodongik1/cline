@@ -79,6 +79,16 @@
 		"failedToLoad": "Failed to load image",
 		"clickToOpen": "Click to open in browser"
 	},
+	"linkPreview": {
+		"clickToOpen": "Click to open in browser"
+	},
+	"addLocalServer": {
+		"openSettingsButton": "Open cline_mcp_settings.json",
+		"description": "Add a local MCP server by configuring it in <1>cline_mcp_settings.json</1>. You'll need to specify the server name, command, arguments, and any required environment variables in the JSON configuration. Learn more <2>here.</2>"
+	},
+	"serversList": {
+		"empty": "No MCP servers installed"
+	},
 	"configureServers": {
 		"fullDescription": "The <1>Model Context Protocol</1> enables communication with locally running MCP servers that provide additional tools and resources to extend Cline's capabilities. You can use <2>community-made servers</2> or ask Cline to create new tools specific to your workflow (e.g., \"add a tool that gets the latest npm docs\"). <3>See a demo here.</3>",
 		"orgManagedNotice": "Your organization manages some MCP servers",
@@ -94,6 +104,25 @@
 		"noToolsFound": "No tools found",
 		"noResourcesFound": "No resources found",
 		"noPromptsFound": "No prompts found",
-		"requestTimeout": "Request Timeout"
+		"requestTimeout": "Request Timeout",
+		"orgManagedDisable": "This server can't be disabled because it is enabled by your organization",
+		"autoApproveAll": "Auto-approve all tools",
+		"authenticate": "Authenticate"
+	},
+	"promptRow": {
+		"arguments": "Arguments"
+	},
+	"toolRow": {
+		"parameters": "Parameters",
+		"autoApprove": "Auto-approve"
+	},
+	"marketplaceCard": {
+		"install": "Install",
+		"installing": "Installing...",
+		"communityMade": "Community Made (use at your own risk)"
+	},
+	"marketplaceView": {
+		"orgPreconfigured": "Your organization has pre-configured the available MCP servers",
+		"retry": "Retry"
 	}
 }

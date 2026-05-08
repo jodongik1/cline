@@ -1516,7 +1516,7 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 					/>
 					{!inputValue && selectedImages.length === 0 && selectedFiles.length === 0 && (
 						<div className="text-xs absolute bottom-5 left-6.5 right-16 text-(--vscode-input-placeholderForeground)/50 whitespace-nowrap overflow-hidden text-ellipsis pointer-events-none z-1">
-							Type @ for context, / for slash commands & workflows, hold shift to drag in files/images
+							{t("chatTextArea.helperHint")}
 						</div>
 					)}
 					{(selectedImages.length > 0 || selectedFiles.length > 0) && (
@@ -1621,23 +1621,30 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 							side="top">
 							{shownTooltipMode === "act" ? t("chatTextArea.actModeTooltip") : t("chatTextArea.planModeTooltip")}
 							<p className="text-description/80 text-xs mb-0">
-								Toggle w/ <kbd className="text-muted-foreground mx-1">{togglePlanActKeys}</kbd>
+								{t("chatTextArea.toggleWith")}{" "}
+								<kbd className="text-muted-foreground mx-1">{togglePlanActKeys}</kbd>
 							</p>
 						</TooltipContent>
 						<TooltipTrigger>
 							<SwitchContainer data-testid="mode-switch" disabled={false} onClick={onModeToggle}>
 								<Slider isAct={mode === "act"} isPlan={mode === "plan"} />
-								{["Plan", "Act"].map((m) => (
+								{(
+									[
+										{ key: "plan", label: t("chatTextArea.planModeLabel") },
+										{ key: "act", label: t("chatTextArea.actModeLabel") },
+									] as const
+								).map(({ key, label }) => (
 									<div
-										aria-checked={mode === m.toLowerCase()}
+										aria-checked={mode === key}
 										className={cn(
 											"pt-0.5 pb-px px-2 z-10 text-xs w-1/2 text-center bg-transparent",
-											mode === m.toLowerCase() ? "text-white" : "text-input-foreground",
+											mode === key ? "text-white" : "text-input-foreground",
 										)}
+										key={key}
 										onMouseLeave={() => setShownTooltipMode(null)}
-										onMouseOver={() => setShownTooltipMode(m.toLowerCase() === "plan" ? "plan" : "act")}
+										onMouseOver={() => setShownTooltipMode(key)}
 										role="switch">
-										{m}
+										{label}
 									</div>
 								))}
 							</SwitchContainer>

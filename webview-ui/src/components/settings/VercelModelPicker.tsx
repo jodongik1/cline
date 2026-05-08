@@ -205,7 +205,7 @@ const VercelModelPicker: React.FC<VercelModelPickerProps> = ({ isPopup, currentM
 			</style>
 			<div style={{ display: "flex", flexDirection: "column" }}>
 				<label htmlFor="vercel-model-search">
-					<span style={{ fontWeight: 500 }}>Model</span>
+					<span style={{ fontWeight: 500 }}>{t("apiOptions.model")}</span>
 				</label>
 
 				<DropdownWrapper ref={dropdownRef}>
@@ -289,12 +289,8 @@ const VercelModelPicker: React.FC<VercelModelPickerProps> = ({ isPopup, currentM
 							}
 							currentMode={currentMode}
 							defaultEffort={showAdaptiveThinkingEffort ? adaptiveThinkingDefaultEffort : "medium"}
-							description={
-								showAdaptiveThinkingEffort
-									? "Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-									: undefined
-							}
-							label={showAdaptiveThinkingEffort ? "Adaptive Thinking" : undefined}
+							description={showAdaptiveThinkingEffort ? t("providers.vertex.adaptiveThinkingHint") : undefined}
+							label={showAdaptiveThinkingEffort ? t("apiOptions.adaptiveThinking") : undefined}
 						/>
 					)}
 
@@ -322,10 +318,7 @@ const VercelModelPicker: React.FC<VercelModelPickerProps> = ({ isPopup, currentM
 							</VSCodeLink>
 						</>
 					) : (
-						<>
-							Select a model from the dropdown above. The extension fetches available models from your Vercel AI
-							Gateway configuration.
-						</>
+						<>{t("vercelModelPicker.emptyHint")}</>
 					)}
 				</p>
 			)}

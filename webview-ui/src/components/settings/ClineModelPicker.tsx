@@ -6,9 +6,10 @@ import type { Mode } from "@shared/storage/types"
 import { isClaudeOpusAdaptiveThinkingModel, resolveClaudeOpusAdaptiveThinking } from "@shared/utils/reasoning-support"
 import { VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import Fuse from "fuse.js"
+import i18n from "i18next"
 import type React from "react"
 import { type KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from "react"
-import { useTranslation } from "react-i18next"
+import { Trans, useTranslation } from "react-i18next"
 import { useMount } from "react-use"
 import styled from "styled-components"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -80,7 +81,11 @@ function toFeaturedModelCardEntry(
 
 	return {
 		id: model.id,
-		description: model.description || (fallbackLabel === "FREE" ? "Free model" : "Recommended model"),
+		description:
+			model.description ||
+			(fallbackLabel === "FREE"
+				? i18n.t("clineModelPicker.freeModelBadge", { ns: "settings" })
+				: i18n.t("clineModelPicker.recommendedBadge", { ns: "settings" })),
 		label: normalizedLabel || fallbackLabel,
 	}
 }
@@ -393,17 +398,17 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({ isPopup, currentMod
 			</style>
 			<div style={{ display: "flex", flexDirection: "column" }}>
 				<label htmlFor="model-search">
-					<span style={{ fontWeight: 500 }}>Model</span>
+					<span style={{ fontWeight: 500 }}>{t("apiOptions.model")}</span>
 				</label>
 
 				<>
 					{/* Tabs */}
 					<TabsContainer style={{ marginTop: 4 }}>
 						<Tab active={activeTab === "recommended"} onClick={() => setActiveTab("recommended")}>
-							Recommended
+							{t("clineModelPicker.tabRecommended")}
 						</Tab>
 						<Tab active={activeTab === "free"} onClick={() => setActiveTab("free")}>
-							Free
+							{t("clineModelPicker.tabFree")}
 						</Tab>
 					</TabsContainer>
 
@@ -565,12 +570,8 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({ isPopup, currentMod
 							}
 							currentMode={currentMode}
 							defaultEffort={showAdaptiveThinkingEffort ? adaptiveThinkingDefaultEffort : "medium"}
-							description={
-								showAdaptiveThinkingEffort
-									? "Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-									: undefined
-							}
-							label={showAdaptiveThinkingEffort ? "Adaptive Thinking" : undefined}
+							description={showAdaptiveThinkingEffort ? t("providers.vertex.adaptiveThinkingHint") : undefined}
+							label={showAdaptiveThinkingEffort ? t("apiOptions.adaptiveThinking") : undefined}
 						/>
 					)}
 
@@ -590,8 +591,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({ isPopup, currentMod
 						marginTop: 0,
 						color: "var(--vscode-descriptionForeground)",
 					}}>
-					The extension automatically fetches the latest Cline model list. If you're unsure which model to choose, Cline
-					works best with <strong>anthropic/claude-sonnet-4.5</strong>.
+					<Trans components={{ 1: <strong /> }} i18nKey="clineModelPicker.defaultHint" ns="settings" />
 				</p>
 			)}
 		</div>

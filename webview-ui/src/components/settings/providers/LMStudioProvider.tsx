@@ -1,7 +1,7 @@
 import type { Mode } from "@shared/storage/types"
 import { VSCodeDropdown, VSCodeLink, VSCodeOption, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { useTranslation } from "react-i18next"
+import { Trans, useTranslation } from "react-i18next"
 import { useInterval } from "react-use"
 import UseCustomPromptCheckbox from "@/components/settings/UseCustomPromptCheckbox"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -103,7 +103,7 @@ export const LMStudioProvider = ({ currentMode }: LMStudioProviderProps) => {
 				placeholder={t("providers.lmStudio.baseUrlPlaceholder")}
 			/>
 
-			<div className="font-semibold">Model</div>
+			<div className="font-semibold">{t("apiOptions.model")}</div>
 			{lmStudioModels.length > 0 ? (
 				<DropdownContainer className="dropdown-container" zIndex={10}>
 					<VSCodeDropdown
@@ -156,18 +156,17 @@ export const LMStudioProvider = ({ currentMode }: LMStudioProviderProps) => {
 			<UseCustomPromptCheckbox providerId="lmstudio" />
 
 			<div className="text-xs text-description">
-				LM Studio allows you to run models locally on your computer. For instructions on how to get started, see their
-				<VSCodeLink href="https://lmstudio.ai/docs" style={{ display: "inline", fontSize: "inherit" }}>
-					quickstart guide.
-				</VSCodeLink>
-				You will also need to start LM Studio's{" "}
-				<VSCodeLink className="inline" href="https://lmstudio.ai/docs/basics/server">
-					local server
-				</VSCodeLink>{" "}
-				feature with <code>lms server start</code> to use it with this extension.{" "}
+				<Trans
+					components={{
+						1: <VSCodeLink href="https://lmstudio.ai/docs" style={{ display: "inline", fontSize: "inherit" }} />,
+						2: <VSCodeLink className="inline" href="https://lmstudio.ai/docs/basics/server" />,
+						3: <code />,
+					}}
+					i18nKey="providers.lmStudio.description"
+					ns="settings"
+				/>{" "}
 				<div className="text-error">
-					<span className="font-semibold">{t("apiOptions.note")}</span> Cline uses complex prompts and works best with
-					Claude models. Less capable models may not work as expected.
+					<span className="font-semibold">{t("apiOptions.note")}</span> {t("sharedHints.complexPromptsHint")}
 				</div>
 			</div>
 		</div>

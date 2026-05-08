@@ -89,5 +89,12 @@
 			"invalidExtension": "Only .md, .txt, or no file extension allowed"
 		}
 	},
-	"hooksDisabled": "Hooks are disabled. Enable them in Settings → Features → Hooks."
+	"hooksDisabled": "Hooks are disabled. Enable them in Settings → Features → Hooks.",
+	"toggleList": {
+		"noWorkflowsFound": "No workflows found",
+		"noRulesFound": "No rules found"
+	},
+	"ruleRow": {
+		"agentsRecursiveHint": "Searches recursively for all AGENTS.md files in the workspace when a top-level AGENTS.md exists"
+	}
 }

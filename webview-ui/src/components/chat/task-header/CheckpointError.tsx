@@ -7,19 +7,65 @@ interface CheckpointErrorProps {
 	checkpointManagerErrorMessage?: string
 	handleCheckpointSettingsClick: () => void
 }
+
+// Backend-emitted signal strings. We detect by matching the English signal,
+// but display a translated equivalent. If none match, the raw backend message
+// is shown as a fallback.
+const ERROR_SIGNALS = [
+	{
+		match: (msg: string) => msg.includes("Git must be installed to use checkpoints."),
+		key: "taskHeader.checkpoint.errors.gitNotInstalled",
+		showGitInstructions: true,
+		showDisableButton: false,
+	},
+	{
+		match: (msg: string) => msg.includes("multi-root workspaces"),
+		key: "taskHeader.checkpoint.errors.multiRootNotSupported",
+		showGitInstructions: false,
+		showDisableButton: true,
+	},
+	{
+		match: (msg: string) => msg.startsWith("Checkpoints are taking longer than expected"),
+		key: "taskHeader.checkpoint.errors.timeoutLong",
+		showGitInstructions: false,
+		showDisableButton: true,
+	},
+	{
+		match: (msg: string) => msg.startsWith("Checkpoints initialization timed out"),
+		key: "taskHeader.checkpoint.errors.timedOut",
+		showGitInstructions: false,
+		showDisableButton: true,
+	},
+	{
+		match: (msg: string) => msg.startsWith("Checkpoints taking too long to initialize"),
+		key: "taskHeader.checkpoint.errors.timeoutShort",
+		showGitInstructions: false,
+		showDisableButton: true,
+	},
+] as const
+
 export const CheckpointError: React.FC<CheckpointErrorProps> = ({
 	checkpointManagerErrorMessage,
 	handleCheckpointSettingsClick,
 }) => {
 	const { t } = useTranslation("chat")
 	const messages = useMemo(() => {
-		const message = checkpointManagerErrorMessage?.replace(/disabling checkpoints\.$/, "")
-		const showDisableButton =
-			checkpointManagerErrorMessage?.endsWith("disabling checkpoints.") ||
-			checkpointManagerErrorMessage?.includes("multi-root workspaces")
-		const showGitInstructions = checkpointManagerErrorMessage?.includes("Git must be installed to use checkpoints.")
-		return { message, showDisableButton, showGitInstructions }
-	}, [checkpointManagerErrorMessage])
+		if (!checkpointManagerErrorMessage) {
+			return { message: undefined, showDisableButton: false, showGitInstructions: false }
+		}
+		const matched = ERROR_SIGNALS.find((s) => s.match(checkpointManagerErrorMessage))
+		if (matched) {
+			return {
+				message: t(matched.key),
+				showDisableButton: matched.showDisableButton,
+				showGitInstructions: matched.showGitInstructions,
+			}
+		}
+		// Fallback: keep the legacy disabling-checkpoints suffix stripping behavior
+		const fallback = checkpointManagerErrorMessage.replace(/disabling checkpoints\.$/, "")
+		const showDisableButton = checkpointManagerErrorMessage.endsWith("disabling checkpoints.")
+		return { message: fallback, showDisableButton, showGitInstructions: false }
+	}, [checkpointManagerErrorMessage, t])
 
 	if (!checkpointManagerErrorMessage) {
 		return null

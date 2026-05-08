@@ -24,7 +24,6 @@ export const WandbProvider = ({ showModelOptions, isPopup, currentMode }: WandbP
 	return (
 		<div>
 			<ApiKeyField
-				helpText="This key is stored locally and only used to make API requests from this extension."
 				initialValue={apiConfiguration?.wandbApiKey || ""}
 				onChange={(value) => handleFieldChange("wandbApiKey", value)}
 				providerName="W&B"

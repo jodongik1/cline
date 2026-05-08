@@ -273,6 +273,7 @@
 		"yes": "Yes",
 		"no": "No",
 		"free": "Free",
+		"notAvailable": "N/A",
 		"advanced": "Advanced",
 		"tieredPricing": "Tiered Pricing:",
 		"providerRouting": "Provider Routing",
@@ -351,6 +352,49 @@
 		"loading": "Loading...",
 		"modelSuggestions": "Model suggestions"
 	},
+	"apiKeyField": {
+		"placeholder": "Enter API Key...",
+		"apiKeyLabel": "{{provider}} API Key",
+		"helpText": "This key is stored locally and only used to make API requests from this extension.",
+		"signupHintWithArticle": "You can get an {{provider}} API key by signing up here.",
+		"signupHintWithoutArticle": "You can get a {{provider}} API key by signing up here."
+	},
+	"baseUrlField": {
+		"useCustomBaseUrl": "Use custom base URL",
+		"defaultPlaceholder": "Default: https://api.example.com"
+	},
+	"contextWindowSwitcher": {
+		"switchTo1M": "Switch to 1M context window model",
+		"switchTo200K": "Switch to 200K context window model"
+	},
+	"sharedHints": {
+		"complexPromptsHint": "Cline uses complex prompts and works best with Claude models. Less capable models may not work as expected."
+	},
+	"modelDescription": {
+		"seeMore": "See more",
+		"seeLess": "See less"
+	},
+	"terminalOutput": {
+		"label": "Terminal output limit",
+		"description": "Maximum number of lines to include in terminal output when executing commands. When exceeded, lines will be removed from the middle, saving tokens."
+	},
+	"modelPickerCommon": {
+		"searchAndSelect": "Search and select a model...",
+		"selectModel": "Select a model..."
+	},
+	"clineModelPicker": {
+		"freeModelBadge": "Free model",
+		"recommendedBadge": "Recommended model",
+		"tabRecommended": "Recommended",
+		"tabFree": "Free",
+		"defaultHint": "The extension automatically fetches the latest Cline model list. If you're unsure which model to choose, Cline works best with <1>anthropic/claude-sonnet-4.5</1>."
+	},
+	"openRouterModelPicker": {
+		"tryFreeHint": "You can also try searching \"free\" for no-cost options currently available."
+	},
+	"vercelModelPicker": {
+		"emptyHint": "Select a model from the dropdown above. The extension fetches available models from your Vercel AI Gateway configuration."
+	},
 	"providers": {
 		"vertex": {
 			"projectId": "Google Cloud Project ID",
@@ -402,7 +446,20 @@
 			"useApplicationInferenceProfile": "Use application inference profile",
 			"profileNamePlaceholderDefault": "Enter profile name (default if empty)",
 			"apiKeyPlaceholder": "Enter Bedrock Api Key",
-			"apiKeyLabel": "AWS Bedrock Api Key"
+			"apiKeyLabel": "AWS Bedrock Api Key",
+			"searchRegionPlaceholder": "Search or enter custom region...",
+			"customOption": "Custom",
+			"customModelIdPlaceholder": "Enter custom model ID...",
+			"modelId": "Model ID",
+			"baseInferenceModel": "Base Inference Model",
+			"customSelectHint": "Select \"Custom\" when using the Application Inference Profile in Bedrock. Enter the Application Inference Profile ARN in the Model ID field.",
+			"profileCredentialsNote": "Using AWS Profile credentials from ~/.aws/credentials. Leave profile name empty to use the default profile. These credentials are only used locally to make API requests from this extension.",
+			"keyCredentialsNote": "Authenticate by either providing the keys above or use the default AWS credential providers, i.e. ~/.aws/credentials or environment variables. These credentials are only used locally to make API requests from this extension.",
+			"vpcEndpointPlaceholder": "Enter VPC Endpoint URL (optional)",
+			"useCustomVpc": "Use custom VPC endpoint",
+			"useCrossRegionInference": "Use cross-region inference",
+			"useGlobalInferenceProfile": "Use global inference profile",
+			"usePromptCaching": "Use prompt caching"
 		},
 		"anthropic": {
 			"baseUrlPlaceholder": "Default: https://api.anthropic.com"
@@ -413,10 +470,14 @@
 		},
 		"claudeCode": {
 			"pathPlaceholder": "Default: claude",
-			"pathLabel": "Claude Code CLI Path"
+			"pathLabel": "Claude Code CLI Path",
+			"pathHint": "Path to the Claude Code CLI."
 		},
 		"dify": {
-			"baseUrl": "Base URL"
+			"baseUrl": "Base URL",
+			"baseUrlPlaceholder": "Enter base URL...",
+			"description": "Dify is a platform that provides access to various AI models through a unified API. Configure your Dify instance URL and API key to get started.",
+			"modelSelectionNote": "The model selection is handled within your Dify application configuration."
 		},
 		"gemini": {
 			"baseUrlPlaceholder": "Default: https://generativelanguage.googleapis.com"
@@ -426,16 +487,20 @@
 			"modelId": "Model ID"
 		},
 		"huggingFace": {
-			"apiKeyLabel": "Hugging Face API Key"
+			"apiKeyLabel": "Hugging Face API Key",
+			"apiKeyHelpText": "This key is stored locally and only used to make API requests from this extension. We don't show pricing here because it depends on your Hugging Face provider settings and isn't consistently available via their API",
+			"getApiKeyHere": "Get your API key here"
 		},
 		"lmStudio": {
 			"baseUrlPlaceholder": "Default: http://localhost:1234",
 			"contextWindow": "Context Window",
-			"contextWindowNotEditable": "Not editable - the value is returned by the connected endpoint"
+			"contextWindowNotEditable": "Not editable - the value is returned by the connected endpoint",
+			"description": "LM Studio allows you to run models locally on your computer. For instructions on how to get started, see their <1>quickstart guide.</1> You will also need to start LM Studio's <2>local server</2> feature with <3>lms server start</3> to use it with this extension."
 		},
 		"liteLlm": {
 			"modelPlaceholder": "Default: noop",
-			"apiKey": "API Key"
+			"apiKey": "API Key",
+			"baseUrlOptional": "Base URL (optional)"
 		},
 		"miniMax": {
 			"entrypoint": "MiniMax Entrypoint"
@@ -447,11 +512,24 @@
 			"baseUrlPlaceholder": "Default: http://localhost:11434",
 			"apiKeyPlaceholder": "Enter API Key (optional)...",
 			"modelContextWindow": "Model Context Window",
-			"clearSearch": "Clear search"
+			"clearSearch": "Clear search",
+			"requestTimeoutLabel": "Request Timeout (ms)",
+			"requestTimeoutPlaceholder": "Default: 30000 (30 seconds)",
+			"requestTimeoutHint": "Maximum time in milliseconds to wait for API responses before timing out.",
+			"apiKeyHelpText": "Optional API key for authenticated Ollama instances or cloud services. Leave empty for local installations.",
+			"unableToFetchModels": "Unable to fetch models from Ollama server. Please ensure Ollama is running and accessible, or enter the model ID manually above.",
+			"modelIdHint": "e.g. llama3.1"
 		},
 		"openAiCompatibleExtra": {
 			"contextWindowSize": "Context Window Size",
-			"temperature": "Temperature"
+			"temperature": "Temperature",
+			"setAzureApiVersion": "Set Azure API version",
+			"useAzureIdentityAuth": "Use Azure Identity Authentication",
+			"inputPrice": "Input Price / 1M tokens",
+			"outputPrice": "Output Price / 1M tokens",
+			"enableR1Format": "Enable R1 messages format",
+			"modelConfiguration": "Model Configuration",
+			"supportsImages": "Supports Images"
 		},
 		"openAiCodex": {
 			"signedIn": "Signed in to OpenAI Codex",
@@ -460,14 +538,24 @@
 			"signOut": "Sign Out"
 		},
 		"openRouter": {
-			"apiKey": "OpenRouter API Key"
+			"apiKey": "OpenRouter API Key",
+			"getApiKey": "Get OpenRouter API Key"
 		},
 		"qwenCode": {
 			"title": "Qwen Code API Configuration",
-			"credsPlaceholder": "~/.qwen/oauth_creds.json"
+			"credsPlaceholder": "~/.qwen/oauth_creds.json",
+			"oauthPathLabel": "OAuth Credentials Path",
+			"oauthPathHint": "Path to your Qwen OAuth credentials file. Use ~/.qwen/oauth_creds.json or provide a custom path.",
+			"description": "Qwen Code is an OAuth-based API that requires authentication through the official Qwen client. You'll need to set up OAuth credentials first.",
+			"getStartedHeader": "To get started:",
+			"step1": "1. Install the official Qwen client",
+			"step2": "2. Authenticate using your account",
+			"step3": "3. OAuth credentials will be stored automatically",
+			"setupInstructions": "Setup Instructions"
 		},
 		"qwen": {
-			"apiLine": "Alibaba API Line"
+			"apiLine": "Alibaba API Line",
+			"apiLineHint": "Please select the appropriate API interface based on your location. If you are in China, choose the China API interface. Otherwise, choose the International API interface."
 		},
 		"requesty": {
 			"baseUrlPlaceholder": "Custom base URL"
@@ -475,16 +563,50 @@
 		"sapAiCore": {
 			"clientIdPlaceholder": "Enter AI Core Client Id...",
 			"clientId": "AI Core Client Id",
-			"clientSecretPlaceholder": "Enter AI Core Client Secret..."
+			"clientSecretPlaceholder": "Enter AI Core Client Secret...",
+			"clientSecret": "AI Core Client Secret",
+			"clientIdSetHint": "Client Id is set. To change it, please re-enter the value.",
+			"clientSecretSetHint": "Client Secret is set. To change it, please re-enter the value.",
+			"baseUrlPlaceholder": "Enter AI Core Base URL...",
+			"baseUrl": "AI Core Base URL",
+			"authUrlPlaceholder": "Enter AI Core Auth URL...",
+			"authUrl": "AI Core Auth URL",
+			"resourceGroupPlaceholder": "Enter AI Core Resource Group...",
+			"resourceGroup": "AI Core Resource Group",
+			"credentialsNote": "These credentials are stored locally and only used to make API requests from this extension.",
+			"apiAccessLink": "You can find more information about SAP AI Core API access here.",
+			"orchestrationMode": "Orchestration Mode",
+			"orchestrationEnabled": "When enabled, provides access to all available models without requiring individual deployments.",
+			"orchestrationDisabled": "When disabled, provides access only to deployed models in your AI Core service instance.",
+			"retry": "Retry",
+			"unableToFetchModels": "Unable to fetch models from SAP AI Core service instance. Please check your SAP AI Core configuration or ensure your deployments are deployed and running in the service instance",
+			"selectModelPlaceholder": "Select a model...",
+			"configureCredentialsHint": "Please configure your SAP AI Core credentials to see available models."
 		},
 		"together": {
 			"modelId": "Model ID"
 		},
 		"vsCodeLm": {
-			"copilotExtension": "Copilot extension"
+			"copilotExtension": "Copilot extension",
+			"copilotHint": "Use models from your GitHub Copilot subscription. Install the <1>Copilot extension</1> and enable Claude models in Copilot settings to get started."
 		},
 		"vercelAIGateway": {
-			"apiKey": "Vercel AI Gateway API Key"
+			"apiKey": "Vercel AI Gateway API Key",
+			"signupHint": "You can get a Vercel AI Gateway API key by <1>signing up here.</1>"
+		},
+		"zAi": {
+			"entrypoint": "Z AI Entrypoint",
+			"entrypointHint": "Please select the appropriate API entrypoint based on your location. If you are in China, choose open.bigmodel.cn. Otherwise, choose api.z.ai."
+		},
+		"xAi": {
+			"reasoningEffortHint": "High effort may produce more thorough analysis but takes longer and uses more tokens.",
+			"modifyReasoningEffort": "Modify reasoning effort"
+		},
+		"aihubmix": {
+			"discountHelp": "Now request 10% discount!"
+		},
+		"nebius": {
+			"apiKeyHelp": "This key is stored locally and only used to make API requests from this extension. (Note: Cline uses complex prompts and works best with Claude models. Less capable models may not work as expected.)"
 		},
 		"oca": {
 			"connecting": "Connecting…",

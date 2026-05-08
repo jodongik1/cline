@@ -130,7 +130,11 @@ const McpMarketplaceCard = ({ item, installedServers, setError }: McpMarketplace
 								}}
 								style={{}}>
 								<StyledInstallButton $isInstalled={isInstalled} disabled={isInstalled || isDownloading}>
-									{isInstalled ? "Installed" : isDownloading ? "Installing..." : "Install"}
+									{isInstalled
+										? t("marketplace.installed")
+										: isDownloading
+											? t("marketplaceCard.installing")
+											: t("marketplaceCard.install")}
 								</StyledInstallButton>
 							</div>
 						</div>

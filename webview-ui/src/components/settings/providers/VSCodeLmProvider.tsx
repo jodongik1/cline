@@ -2,7 +2,7 @@ import { EmptyRequest } from "@shared/proto/cline/common"
 import { Mode } from "@shared/storage/types"
 import { VSCodeDropdown, VSCodeOption } from "@vscode/webview-ui-toolkit/react"
 import { useCallback, useEffect, useState } from "react"
-import { useTranslation } from "react-i18next"
+import { Trans, useTranslation } from "react-i18next"
 import { useInterval } from "react-use"
 import * as vscodemodels from "vscode"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -84,11 +84,13 @@ export const VSCodeLmProvider = ({ currentMode }: VSCodeLmProviderProps) => {
 							marginTop: "5px",
 							color: "var(--vscode-descriptionForeground)",
 						}}>
-						Use models from your GitHub Copilot subscription. Install the{" "}
-						<a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot">
-							{t("providers.vsCodeLm.copilotExtension")}
-						</a>{" "}
-						and enable Claude models in Copilot settings to get started.
+						<Trans
+							components={{
+								1: <a href="https://marketplace.visualstudio.com/items?itemName=GitHub.copilot" />,
+							}}
+							i18nKey="providers.vsCodeLm.copilotHint"
+							ns="settings"
+						/>
 					</p>
 				)}
 			</DropdownContainer>

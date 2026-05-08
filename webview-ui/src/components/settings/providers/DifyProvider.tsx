@@ -39,7 +39,7 @@ export const DifyProvider = ({ showModelOptions, isPopup, currentMode }: DifyPro
 					onChange={(value) => {
 						handleFieldChange("difyBaseUrl", value)
 					}}
-					placeholder={"Enter base URL..."}
+					placeholder={t("providers.dify.baseUrlPlaceholder")}
 					style={{ width: "100%", marginBottom: 10 }}
 					type="text">
 					<span style={{ fontWeight: 500 }}>{t("providers.dify.baseUrl")}</span>
@@ -54,13 +54,9 @@ export const DifyProvider = ({ showModelOptions, isPopup, currentMode }: DifyPro
 				/>
 
 				<div style={{ fontSize: "12px", color: "var(--vscode-descriptionForeground)", marginTop: "5px" }}>
-					<p>
-						Dify is a platform that provides access to various AI models through a unified API. Configure your Dify
-						instance URL and API key to get started.
-					</p>
+					<p>{t("providers.dify.description")}</p>
 					<p style={{ marginTop: "8px" }}>
-						<strong>{t("apiOptions.note")}</strong> The model selection is handled within your Dify application
-						configuration.
+						<strong>{t("apiOptions.note")}</strong> {t("providers.dify.modelSelectionNote")}
 					</p>
 				</div>
 			</div>

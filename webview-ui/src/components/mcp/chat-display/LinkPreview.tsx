@@ -1,5 +1,6 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import DOMPurify from "dompurify"
+import i18n from "i18next"
 import React from "react"
 import ChatErrorBoundary from "@/components/chat/ChatErrorBoundary"
 import { WebServiceClient } from "@/services/grpc-client"
@@ -255,7 +256,7 @@ class LinkPreview extends React.Component<LinkPreviewProps, LinkPreviewState> {
 					<div style={{ fontSize: "12px", marginTop: "4px" }}>{getSafeHostname(url)}</div>
 					{errorMessage && <div style={{ fontSize: "11px", marginTop: "4px", opacity: 0.8 }}>{errorMessage}</div>}
 					<div style={{ fontSize: "11px", marginTop: "8px", color: "var(--vscode-textLink-foreground)" }}>
-						Click to open in browser
+						{i18n.t("linkPreview.clickToOpen", { ns: "mcp" })}
 					</div>
 				</div>
 			)
