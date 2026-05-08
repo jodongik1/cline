@@ -1,5 +1,6 @@
 import { StringRequest } from "@shared/proto/cline/common"
 import DOMPurify from "dompurify"
+import i18n from "i18next"
 import React from "react"
 import ChatErrorBoundary from "@/components/chat/ChatErrorBoundary"
 import { FileServiceClient, WebServiceClient } from "@/services/grpc-client"
@@ -32,7 +33,7 @@ class ImagePreview extends React.Component<
 	}
 
 	// Track aspect ratio for proper display
-	private aspectRatio: number = 1
+	private aspectRatio = 1
 
 	componentDidMount() {
 		// Set up a timeout to handle cases where the image never loads or errors
@@ -244,10 +245,10 @@ class ImagePreview extends React.Component<
 						borderRadius: "4px",
 						color: "var(--vscode-errorForeground)",
 					}}>
-					<div style={{ fontWeight: "bold" }}>Failed to load image</div>
+					<div style={{ fontWeight: "bold" }}>{i18n.t("imagePreview.failedToLoad", { ns: "mcp" })}</div>
 					<div style={{ fontSize: "12px", marginTop: "4px" }}>{getSafeHostname(url)}</div>
 					<div style={{ fontSize: "11px", marginTop: "8px", color: "var(--vscode-textLink-foreground)" }}>
-						Click to open in browser
+						{i18n.t("imagePreview.clickToOpen", { ns: "mcp" })}
 					</div>
 				</div>
 			)

@@ -1,6 +1,8 @@
+import i18next from "i18next"
 import React from "react"
+import { type WithTranslation, withTranslation } from "react-i18next"
 
-interface ChatErrorBoundaryProps {
+interface ChatErrorBoundaryProps extends Partial<WithTranslation> {
 	children: React.ReactNode
 	errorTitle?: string
 	errorBody?: string
@@ -16,7 +18,7 @@ interface ChatErrorBoundaryState {
  * A reusable error boundary component specifically designed for chat widgets.
  * It provides a consistent error UI with customizable title and body text.
  */
-export class ChatErrorBoundary extends React.Component<ChatErrorBoundaryProps, ChatErrorBoundaryState> {
+class ChatErrorBoundaryInner extends React.Component<ChatErrorBoundaryProps, ChatErrorBoundaryState> {
 	constructor(props: ChatErrorBoundaryProps) {
 		super(props)
 		this.state = { hasError: false, error: null }
@@ -33,6 +35,7 @@ export class ChatErrorBoundary extends React.Component<ChatErrorBoundaryProps, C
 
 	render() {
 		const { errorTitle, errorBody, height } = this.props
+		const t = this.props.t ?? i18next.getFixedT(null, "chat")
 
 		if (this.state.hasError) {
 			return (
@@ -47,8 +50,10 @@ export class ChatErrorBoundary extends React.Component<ChatErrorBoundaryProps, C
 						borderRadius: "4px",
 						backgroundColor: "var(--vscode-inputValidation-errorBackground, rgba(255, 0, 0, 0.1))",
 					}}>
-					<h3 style={{ margin: "0 0 8px 0" }}>{errorTitle || "Something went wrong displaying this content"}</h3>
-					<p style={{ margin: "0" }}>{errorBody || `Error: ${this.state.error?.message || "Unknown error"}`}</p>
+					<h3 style={{ margin: "0 0 8px 0" }}>{errorTitle || t("errorBoundary.defaultTitle")}</h3>
+					<p style={{ margin: "0" }}>
+						{errorBody || t("errorBoundary.defaultBody", { message: this.state.error?.message || "Unknown error" })}
+					</p>
 				</div>
 			)
 		}
@@ -56,6 +61,8 @@ export class ChatErrorBoundary extends React.Component<ChatErrorBoundaryProps, C
 		return this.props.children
 	}
 }
+
+export const ChatErrorBoundary = withTranslation("chat")(ChatErrorBoundaryInner)
 
 /**
  * A demo component that throws an error after a delay.

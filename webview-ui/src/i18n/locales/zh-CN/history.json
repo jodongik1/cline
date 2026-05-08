@@ -1,0 +1,50 @@
+{
+	"viewTitle": "History",
+	"searchPlaceholder": "Fuzzy search history...",
+	"clearSearch": "Clear search",
+	"groups": {
+		"today": "Today",
+		"older": "Older"
+	},
+	"filters": {
+		"newest": "Newest",
+		"oldest": "Oldest",
+		"mostExpensive": "Most Expensive",
+		"mostTokens": "Most Tokens",
+		"mostRelevant": "Most Relevant",
+		"workspaceOnly": "Workspace Only",
+		"favoritesOnly": "Favorites Only"
+	},
+	"selectAll": "Select All",
+	"selectNone": "Select None",
+	"deleteSelected": "Delete {{count}} Selected",
+	"deleteSelectedSingle": "Delete Selected",
+	"deleteAll": "Delete All History",
+	"deleteSelectedAriaLabel": "Delete selected items",
+	"deleteAllAriaLabel": "Delete all history",
+	"item": {
+		"copyTask": "Copy task",
+		"deleteTask": "Delete task",
+		"showTask": "Show task",
+		"favorite": "Favorite",
+		"unfavorite": "Unfavorite",
+		"tokens": "Tokens:",
+		"tokensIn": "Tokens in",
+		"tokensOut": "Tokens out",
+		"model": "Model:",
+		"cost": "Cost",
+		"size": "Size",
+		"delete": "Delete",
+		"export": "Export",
+		"removeFromFavorites": "Remove from favorites",
+		"addToFavorites": "Add to favorites"
+	},
+	"preview": {
+		"recent": "Recent Tasks",
+		"recentTasks": "Recent Tasks",
+		"viewAll": "View all history",
+		"viewAllAriaLabel": "View all history",
+		"empty": "No recent tasks",
+		"favoritedAriaLabel": "Favorited"
+	}
+}

@@ -1,0 +1,24 @@
+{
+	"navbar": {
+		"chat": {
+			"name": "채팅",
+			"tooltip": "새 작업"
+		},
+		"mcp": {
+			"name": "MCP",
+			"tooltip": "MCP 서버"
+		},
+		"history": {
+			"name": "기록",
+			"tooltip": "기록"
+		},
+		"account": {
+			"name": "계정",
+			"tooltip": "계정"
+		},
+		"settings": {
+			"name": "설정",
+			"tooltip": "설정"
+		}
+	}
+}

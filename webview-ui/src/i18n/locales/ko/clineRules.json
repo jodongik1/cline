@@ -1,0 +1,93 @@
+{
+	"manageTooltip": "Cline 규칙 및 워크플로 관리",
+	"hideAriaLabel": "Cline 규칙 및 워크플로 숨기기",
+	"showAriaLabel": "Cline 규칙 및 워크플로 표시",
+	"tabs": {
+		"rules": "규칙",
+		"workflows": "워크플로",
+		"hooks": "훅",
+		"skills": "스킬"
+	},
+	"sections": {
+		"enterpriseRules": "엔터프라이즈 규칙",
+		"globalRules": "전역 규칙",
+		"workspaceRules": "워크스페이스 규칙",
+		"enterpriseWorkflows": "엔터프라이즈 워크플로",
+		"globalWorkflows": "전역 워크플로",
+		"workspaceWorkflows": "워크스페이스 워크플로",
+		"enterpriseSkills": "엔터프라이즈 스킬",
+		"globalSkills": "전역 스킬",
+		"workspaceSkills": "워크스페이스 스킬",
+		"globalHooks": "전역 훅",
+		"workspaceHooks": "워크스페이스 훅",
+		"workspaceHooksPath": "{{workspace}}/.clinerules/hooks/",
+		"remoteRules": "원격 규칙",
+		"remoteWorkflows": "원격 워크플로"
+	},
+	"banners": {
+		"orgManagesRules": "조직에서 일부 규칙을 관리합니다",
+		"orgManagesWorkflows": "조직에서 일부 워크플로를 관리합니다",
+		"windowsHooksWarning": "이 기초 PR에서는 Windows에서 훅 토글을 아직 지원하지 않습니다. 훅 파일이 존재할 때마다 생성, 편집, 삭제되고 실행됩니다. 다음 단계: 플랫폼 전반에서 JSON 기반 훅 활성/비활성 상태."
+	},
+	"descriptions": {
+		"rulesPrefix": "규칙은 Cline에 시스템 수준의 가이드를 제공합니다. 프로젝트 또는 모든 대화에 대한 컨텍스트와 선호도를 영구적으로 포함하는 방법으로 생각하세요. ",
+		"workflows": "워크플로는 Cline이 서비스 배포나 PR 제출 같은 반복 작업을 수행하도록 일련의 단계를 정의할 수 있게 해줍니다. 워크플로를 호출하려면 채팅에 <1>/workflow-name</1>을 입력하세요. <3>문서</3>",
+		"skills": "스킬은 Cline이 필요할 때 활성화할 수 있는 재사용 가능한 지침 세트입니다. 작업이 스킬 설명과 일치하면 Cline이 <1>use_skill</1> 도구를 사용해 전체 지침을 로드합니다.",
+		"hooksWindows": "Windows에서는 훅 파일이 존재할 때마다 실행됩니다. ",
+		"hooksUnix": "토글로 활성/비활성 (chmod +x/-x). ",
+		"hooksGeneric": "훅을 사용하면 Cline 실행 라이프사이클의 특정 시점에 사용자 정의 스크립트를 실행해 외부 도구와의 자동화 및 통합을 활성화할 수 있습니다.",
+		"docs": "문서"
+	},
+	"newRule": {
+		"placeholder": "규칙 파일명",
+		"create": "만들기",
+		"creating": "만드는 중..."
+	},
+	"empty": {
+		"rules": "아직 규칙이 없습니다",
+		"workflows": "아직 워크플로가 없습니다",
+		"hooks": "아직 훅이 없습니다",
+		"skills": "아직 스킬이 없습니다"
+	},
+	"actions": {
+		"open": "열기",
+		"delete": "삭제",
+		"toggle": "토글",
+		"edit": "편집"
+	},
+	"hooks": {
+		"editAriaLabel": "훅 파일 편집",
+		"editTitle": "훅 파일 편집",
+		"deleteAriaLabel": "훅 파일 삭제",
+		"deleteTitle": "훅 파일 삭제",
+		"windowsToggleDisabled": "이 기초 PR에서는 Windows에서 훅 토글을 아직 지원하지 않습니다. 훅 파일이 존재할 때마다 실행됩니다."
+	},
+	"rules": {
+		"viewFile": "{{ruleType}} 파일 보기",
+		"editFile": "{{ruleType}} 파일 편집",
+		"deleteFile": "{{ruleType}} 파일 삭제",
+		"viewFileReadOnly": "{{ruleType}} 파일 보기 (읽기 전용)",
+		"requiredCannotDisable": "이 규칙은 필수이므로 비활성화할 수 없습니다"
+	},
+	"newRuleRow": {
+		"selectHookType": "생성할 훅 유형 선택",
+		"hookSelectDescription": "생성할 훅 유형을 선택하세요. 훅은 Cline 라이프사이클의 특정 시점에 실행됩니다. 사용 가능: {{names}}",
+		"allHooksCreated": "모든 훅이 생성되었습니다",
+		"newHook": "새 훅...",
+		"newWorkflowFile": "새 워크플로 파일...",
+		"newSkill": "새 스킬...",
+		"newRuleFile": "새 규칙 파일...",
+		"createSkill": "스킬 만들기",
+		"createFile": "파일 만들기",
+		"placeholders": {
+			"workflowExpanded": "workflow-name (.md, .txt, 또는 확장자 없음)",
+			"skillExpanded": "skill-name (영문자, 숫자, 대시, 언더스코어)",
+			"ruleExpanded": "rule-name (.md, .txt, 또는 확장자 없음)"
+		},
+		"errors": {
+			"failedCreateSkill": "스킬 생성 실패",
+			"invalidExtension": ".md, .txt 또는 확장자 없는 파일만 허용됩니다"
+		}
+	},
+	"hooksDisabled": "훅이 비활성화되었습니다. 설정 → 기능 → 훅에서 활성화하세요."
+}

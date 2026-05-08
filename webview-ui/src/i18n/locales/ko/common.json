@@ -1,0 +1,101 @@
+{
+	"done": "완료",
+	"cancel": "취소",
+	"save": "저장",
+	"reset": "초기화",
+	"refresh": "새로고침",
+	"loading": "로딩 중...",
+	"environmentSuffix": "{{env}} 환경",
+	"notConfigured": "구성되지 않음",
+	"enabled": "사용 중",
+	"disabled": "사용 안 함",
+	"close": "닫기",
+	"copy": "복사",
+	"copied": "복사됨",
+	"copyCode": "코드 복사",
+	"banner": {
+		"announcements": "공지사항",
+		"dismiss": "배너 닫기",
+		"previous": "이전 배너",
+		"next": "다음 배너"
+	},
+	"checkpoint": {
+		"compare": "비교",
+		"restore": "복원",
+		"compareTooltip": "이 시점에서 찍은 스냅샷으로 작업과 프로젝트 파일을 복원합니다",
+		"restoreTaskOnly": "이 시점 이후의 메시지를 삭제합니다 (워크스페이스에는 영향 없음)",
+		"restoreFilesOnly": "이 시점에서 찍은 스냅샷으로 프로젝트 파일을 복원합니다 (작업이 동기화되지 않을 수 있음)",
+		"revertAndClear": "파일을 되돌리고 이 시점 이후의 메시지를 지웁니다",
+		"revertFilesOnly": "이 체크포인트로 파일을 되돌립니다",
+		"clearMessages": "이 시점 이후의 메시지를 지웁니다",
+		"label": "체크포인트",
+		"restoredLabel": "체크포인트 (복원됨)",
+		"restoreFilesAndTask": "파일 및 작업 복원",
+		"restoreTaskOnlyButton": "작업만 복원",
+		"restoreFilesOnlyButton": "파일만 복원",
+		"restoreWorkspaceOnly": "워크스페이스만 복원",
+		"restoreTaskAndWorkspace": "작업 및 워크스페이스 복원",
+		"moreOptions": "더 보기"
+	},
+	"mermaid": {
+		"generating": "Mermaid 다이어그램 생성 중..."
+	},
+	"unsafeImage": {
+		"blocked": "외부 이미지가 동의 대기 중으로 차단되었습니다",
+		"source": "출처:",
+		"alt": "대체 텍스트:",
+		"loadImage": "이미지 불러오기"
+	},
+	"userEdits": "사용자 편집",
+	"consoleLogs": "콘솔 로그",
+	"collapseCodeBlock": "코드 블록 접기",
+	"expandCodeBlock": "코드 블록 펼치기",
+	"confirm": "확인",
+	"discard": "버리기",
+	"delete": "삭제",
+	"edit": "편집",
+	"add": "추가",
+	"remove": "제거",
+	"create": "만들기",
+	"submit": "제출",
+	"continue": "계속",
+	"back": "뒤로",
+	"next": "다음",
+	"yes": "예",
+	"no": "아니요",
+	"ok": "확인",
+	"unsavedChanges": {
+		"title": "저장되지 않은 변경 사항",
+		"description": "저장되지 않은 변경 사항이 있습니다. 정말 버리시겠습니까?",
+		"discardChanges": "변경 사항 버리기",
+		"saveAndContinue": "저장 후 계속"
+	},
+	"telemetryBanner": {
+		"heading": "Cline 개선 돕기",
+		"experimentalAccess": "(실험 기능 접근 포함)",
+		"description": "Cline은 버그 수정 및 확장 프로그램 개선을 위해 오류 및 사용 데이터를 수집합니다. 코드, 프롬프트, 개인 정보는 절대 전송되지 않습니다.",
+		"settingsPrefix": "이 설정은 ",
+		"settingsLink": "설정",
+		"settingsSuffix": "에서 끌 수 있습니다.",
+		"closeAriaLabel": "배너 닫고 텔레메트리 활성화"
+	},
+	"whatsNewModal": {
+		"heading": "🎉 v{{version}} 새 기능",
+		"socialIcons": {
+			"x": "X에서 팔로우",
+			"discord": "Discord 참여",
+			"github": "GitHub에서 별 표시",
+			"reddit": "subreddit 참여",
+			"linkedin": "LinkedIn에서 팔로우"
+		},
+		"starCta": "<1>GitHub에서 별 표시</1>로 Cline을 응원해 주세요."
+	},
+	"clineKanbanModal": {
+		"title": "Cline Kanban 소개",
+		"description": "여러 에이전트를 병렬로 실행하고 diff를 검토하는 데 더 적합한 IDE 대체 도구입니다. 자동 커밋을 활성화하고 카드를 연결해 의존성 체인을 구성하면 대량의 작업을 자율적으로 완료할 수 있습니다.",
+		"runInTerminal": "터미널에서 실행",
+		"runningInstall": "설치 명령 실행 중...",
+		"copyCommand": "명령 복사",
+		"doNotShowAgain": "다시 표시 안 함"
+	}
+}

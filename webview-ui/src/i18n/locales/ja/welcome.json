@@ -1,0 +1,36 @@
+{
+	"heading": "Hi, I'm Cline",
+	"intro": "I can do all kinds of tasks thanks to breakthroughs in <1>Claude 4.6 Sonnet's</1> agentic coding capabilities and access to tools that let me create & edit files, explore complex projects, use a browser, and execute terminal commands <3>(with your permission, of course)</3>. I can even use MCP to create new tools and extend my own capabilities.",
+	"signupHint": "Sign up for an account to get started for free, or use an API key that provides access to models like Claude Sonnet.",
+	"getStartedFree": "Get Started for Free",
+	"useApiKey": "Use your own API key",
+	"letsGo": "Let's go!",
+	"suggestedTasks": {
+		"heading": "Suggested Tasks",
+		"loadMore": "Load more"
+	},
+	"homeHeader": {
+		"defaultHeading": "What can I do for you?",
+		"lazyHeading": "I guess I'm here to help",
+		"takeATour": "Take a Tour"
+	},
+	"quickWins": {
+		"heading": "Quick",
+		"headingHighlight": "[Wins]",
+		"headingSuffix": "with Cline",
+		"tasks": {
+			"nextjs_notetaking_app": {
+				"title": "Build a Next.js App",
+				"description": "Create a beautiful notetaking app with Next.js and Tailwind"
+			},
+			"terminal_cli_tool": {
+				"title": "Craft a CLI Tool",
+				"description": "Develop a powerful terminal CLI to automate a cool task"
+			},
+			"snake_game": {
+				"title": "Develop a Game",
+				"description": "Code a classic Snake game that runs in the browser."
+			}
+		}
+	}
+}

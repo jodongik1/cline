@@ -1,0 +1,518 @@
+{
+	"viewTitle": "설정",
+	"tabs": {
+		"apiConfig": {
+			"name": "API 구성",
+			"tooltip": "API 구성",
+			"header": "API 구성"
+		},
+		"features": {
+			"name": "기능",
+			"tooltip": "기능 설정",
+			"header": "기능 설정"
+		},
+		"browser": {
+			"name": "브라우저",
+			"tooltip": "브라우저 설정",
+			"header": "브라우저 설정"
+		},
+		"terminal": {
+			"name": "터미널",
+			"tooltip": "터미널 설정",
+			"header": "터미널 설정"
+		},
+		"general": {
+			"name": "일반",
+			"tooltip": "일반 설정",
+			"header": "일반 설정"
+		},
+		"remote": {
+			"name": "원격 구성",
+			"tooltip": "원격에서 구성된 필드",
+			"header": "원격 구성"
+		},
+		"about": {
+			"name": "정보",
+			"tooltip": "Cline 정보",
+			"header": "정보"
+		},
+		"debug": {
+			"name": "디버그",
+			"tooltip": "디버그 도구",
+			"header": "디버그"
+		}
+	},
+	"apiConfig": {
+		"planMode": "계획 모드",
+		"actMode": "실행 모드",
+		"separateModelsLabel": "계획 모드와 실행 모드에서 서로 다른 모델 사용",
+		"separateModelsDescription": "계획 모드와 실행 모드를 전환할 때 이전 모드에서 사용한 API와 모델이 유지됩니다. 예를 들어 강력한 추론 모델로 계획을 세우고 더 저렴한 코딩 모델로 실행할 때 유용합니다."
+	},
+	"general": {
+		"preferredLanguage": {
+			"label": "사용 언어",
+			"description": "Cline이 응답할 때 사용할 언어입니다."
+		},
+		"telemetry": {
+			"label": "오류 및 사용 통계 보고 허용",
+			"description": "사용 데이터와 오류 보고를 보내 Cline 개선에 도움을 주세요. 코드, 프롬프트, 개인정보는 전송되지 않습니다. 자세한 내용은 <1>텔레메트리 개요</1>와 <3>개인정보 처리방침</3>을 참조하세요.",
+			"telemetryOverview": "텔레메트리 개요",
+			"privacyPolicy": "개인정보 처리방침",
+			"remoteLockedTooltip": "이 설정은 조직의 원격 구성으로 관리됩니다"
+		}
+	},
+	"browser": {
+		"disableLabel": "브라우저 도구 사용 안 함",
+		"disableDescription": "Cline이 브라우저 작업(실행, 클릭, 입력 등)을 사용하지 못하도록 합니다.",
+		"viewportLabel": "뷰포트 크기",
+		"viewportDescription": "스크린샷과 상호작용에 사용할 브라우저 뷰포트 크기를 설정합니다.",
+		"remoteEnable": "원격 브라우저 연결 사용",
+		"remoteDescriptionPrefix": "Cline이 사용자의 Chrome을 사용할 수 있도록 합니다",
+		"remoteNotDetected": "(시스템에서 감지되지 않음)",
+		"remoteDescriptionSuffix": ". 아래에서 사용자 지정 경로를 지정할 수 있습니다. 원격 브라우저 연결을 사용하려면 Chrome을 디버그 모드로 시작해야 합니다",
+		"remoteDescriptionEnabled": " 수동으로 (<code>--remote-debugging-port=9222</code>) 또는 아래 버튼을 사용해서 시작하세요. 호스트 주소를 입력하거나 자동 감지를 위해 비워두세요.",
+		"remoteHostPlaceholder": "http://localhost:9222",
+		"launchBrowser": "디버그 모드로 브라우저 실행",
+		"launchingBrowser": "브라우저 실행 중...",
+		"chromePathLabel": "Chrome 실행 파일 경로 (선택)",
+		"chromePathPlaceholder": "예: /usr/bin/google-chrome 또는 C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+		"chromePathHint": "자동 감지하려면 비워두세요.",
+		"customArgsLabel": "사용자 지정 브라우저 인수 (선택)",
+		"customArgsPlaceholder": "예: --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu --no-first-run --no-zygote",
+		"customArgsHint": "브라우저 실행 파일에 전달할 공백으로 구분된 인수입니다.",
+		"checking": "연결 확인 중...",
+		"connected": "연결됨",
+		"notConnected": "연결되지 않음"
+	},
+	"terminal": {
+		"defaultProfileLabel": "기본 터미널 프로필",
+		"defaultProfileHint": "Cline이 사용할 기본 터미널을 선택하세요. 'Default'는 VSCode의 전역 설정을 사용합니다.",
+		"shellTimeoutLabel": "셸 통합 타임아웃 (초)",
+		"shellTimeoutPlaceholder": "타임아웃을 초 단위로 입력하세요",
+		"shellTimeoutPositive": "양수를 입력하세요",
+		"shellTimeoutDescription": "Cline이 명령을 실행하기 전에 셸 통합이 활성화될 때까지 기다리는 시간을 설정합니다. 터미널 연결 타임아웃이 발생하면 이 값을 늘리세요.",
+		"reuseLabel": "적극적인 터미널 재사용 사용",
+		"reuseDescription": "활성화하면 Cline이 현재 작업 디렉터리가 아닌 기존 터미널 창도 재사용합니다. 터미널 명령 후 작업 잠김 문제가 발생하면 비활성화하세요.",
+		"executionModeLabel": "터미널 실행 모드",
+		"executionModeVscode": "VS Code 터미널",
+		"executionModeBackground": "백그라운드 실행",
+		"executionModeDescription": "Cline이 VS Code 터미널에서 명령을 실행할지 백그라운드 프로세스에서 실행할지 선택하세요.",
+		"helpPrefix": "터미널 문제가 있으신가요?",
+		"helpQuickFixes": "터미널 빠른 해결",
+		"helpOr": " 또는 ",
+		"helpGuide": "전체 문제 해결 가이드"
+	},
+	"feature": {
+		"groupAgent": "에이전트",
+		"groupEditor": "에디터",
+		"groupExperimental": "실험적",
+		"groupAdvanced": "고급",
+		"remoteLockedTooltip": "이 설정은 조직의 원격 구성으로 관리됩니다",
+		"focusChain": {
+			"intervalLabel": "리마인더 간격 (1-10)"
+		},
+		"mcpDisplayMode": {
+			"label": "MCP 표시 모드",
+			"description": "MCP 응답이 표시되는 방식을 제어합니다",
+			"plain": "일반 텍스트",
+			"rich": "리치 표시",
+			"markdown": "마크다운"
+		},
+		"items": {
+			"subagents": {
+				"label": "서브에이전트",
+				"description": "Cline이 코드베이스를 탐색하기 위해 집중된 서브에이전트를 병렬로 실행하도록 합니다."
+			},
+			"nativeToolCall": {
+				"label": "네이티브 도구 호출",
+				"description": "사용 가능한 경우 네이티브 함수 호출을 사용합니다"
+			},
+			"parallelToolCalling": {
+				"label": "병렬 도구 호출",
+				"description": "여러 도구 호출을 동시에 실행합니다"
+			},
+			"strictPlanMode": {
+				"label": "엄격한 계획 모드",
+				"description": "계획 모드에서 파일 편집을 방지합니다"
+			},
+			"autoCompact": {
+				"label": "자동 압축",
+				"description": "대화 기록을 자동으로 압축합니다."
+			},
+			"focusChain": {
+				"label": "포커스 체인",
+				"description": "상호작용 간 컨텍스트 포커스를 유지합니다"
+			},
+			"showFeatureTips": {
+				"label": "기능 팁",
+				"description": "사고 단계에서 회전하는 팁을 표시하여 Cline 기능을 발견할 수 있도록 합니다."
+			},
+			"backgroundEdit": {
+				"label": "백그라운드 편집",
+				"description": "에디터 포커스를 빼앗지 않고 편집을 허용합니다"
+			},
+			"checkpoints": {
+				"label": "체크포인트",
+				"description": "쉽게 되돌릴 수 있도록 주요 지점에서 진행 상황을 저장합니다"
+			},
+			"clineWebTools": {
+				"label": "Cline 웹 도구",
+				"description": "웹 브라우징 및 검색 기능에 접근합니다"
+			},
+			"worktrees": {
+				"label": "워크트리",
+				"description": "병렬 Cline 작업 실행을 위한 git 워크트리 관리를 활성화합니다."
+			},
+			"yolo": {
+				"label": "Yolo 모드",
+				"description": "사용자 확인 없이 작업을 실행합니다. 계획 모드에서 실행 모드로 자동 전환되며 질문 도구가 비활성화됩니다. 매우 주의해서 사용하세요."
+			},
+			"doubleCheckCompletion": {
+				"label": "완료 이중 확인",
+				"description": "첫 번째 완료 시도를 거부하고 모델이 원래 작업 요구사항에 대해 작업을 다시 검증하도록 요청합니다."
+			},
+			"lazyTeammate": {
+				"label": "게으른 팀원 모드",
+				"description": "가끔 Cline이 오늘은 그냥 기분이 별로일 때가 있습니다. 재미용입니다."
+			},
+			"hooks": {
+				"label": "훅",
+				"description": "작업 실행 중 라이프사이클 및 도구 훅을 활성화합니다."
+			}
+		}
+	},
+	"remote": {
+		"optedOut": "원격 구성을 옵트아웃했습니다. 적용하고 여기서 보려면 다시 옵트인하세요.",
+		"notConfiguredPrefix": "아직 원격 구성을 설정하지 않았습니다. ",
+		"dashboard": "대시보드",
+		"notConfiguredSuffix": "에서 설정하세요.",
+		"managedNotice": "이 설정은 조직의 원격 구성으로 관리됩니다.",
+		"refresh": "새로고침",
+		"retryIn": "({{seconds}}초 후 재시도)",
+		"otelHeader": "OpenTelemetry 구성",
+		"promptHeader": "프롬프트 업로드 구성",
+		"testButton": "테스트",
+		"testUploadButton": "업로드 테스트",
+		"testing": "테스트 중...",
+		"testSuccess": "성공!",
+		"testFailed": "실패",
+		"otelTestSuccess": "버퍼를 플러시했습니다! 더 자세한 내용은 출력 채널을 확인하세요",
+		"row": {
+			"otelEnabled": "활성화됨",
+			"metricsExporter": "메트릭 익스포터",
+			"logsExporter": "로그 익스포터",
+			"otlpProtocol": "OTLP 프로토콜",
+			"otlpEndpoint": "OTLP 엔드포인트",
+			"metricsEndpoint": "메트릭 엔드포인트",
+			"logsEndpoint": "로그 엔드포인트",
+			"otlpHeaders": "OTLP 헤더",
+			"otlpHeadersValue": "{{count}}개 헤더",
+			"metricExportInterval": "메트릭 내보내기 간격",
+			"otlpInsecure": "OTLP 비보안",
+			"logBatchSize": "로그 배치 크기",
+			"logBatchTimeout": "로그 배치 타임아웃",
+			"logMaxQueueSize": "로그 최대 큐 크기",
+			"storageType": "스토리지 유형",
+			"bucket": "버킷",
+			"region": "리전",
+			"endpoint": "엔드포인트",
+			"accountId": "계정 ID",
+			"accessKeyId": "액세스 키 ID",
+			"secretAccessKey": "비밀 액세스 키",
+			"syncInterval": "동기화 간격",
+			"batchSize": "배치 크기",
+			"maxRetries": "최대 재시도",
+			"maxQueueSize": "최대 큐 크기",
+			"backfillEnabled": "백필 활성화"
+		}
+	},
+	"about": {
+		"version": "Cline v{{version}}",
+		"intro": "CLI와 에디터를 사용할 수 있는 AI 어시스턴트입니다. Cline은 파일 생성·편집, 대규모 프로젝트 탐색, 브라우저 사용, 터미널 명령 실행(권한 부여 후) 같은 도구로 복잡한 소프트웨어 개발 작업을 단계별로 처리할 수 있습니다.",
+		"communityHeader": "커뮤니티 및 지원",
+		"developmentHeader": "개발",
+		"resourcesHeader": "리소스",
+		"links": {
+			"x": "X",
+			"discord": "Discord",
+			"reddit": "r/cline",
+			"github": "GitHub",
+			"issues": "이슈",
+			"featureRequests": "기능 요청",
+			"docs": "문서",
+			"home": "https://cline.bot"
+		}
+	},
+	"debug": {
+		"resetWorkspace": "워크스페이스 상태 초기화",
+		"resetGlobal": "전역 상태 초기화",
+		"resetDescription": "확장의 모든 전역 상태와 시크릿 스토리지를 초기화합니다.",
+		"resetOnboarding": "온보딩 상태 초기화"
+	},
+	"account": {
+		"viewBilling": "결제 및 사용량 보기",
+		"signUp": "Cline 가입"
+	},
+	"customPrompt": {
+		"useCompact": "컴팩트 프롬프트 사용",
+		"compactDescription": "작은 컨텍스트 윈도우(예: 8k 이하)에 최적화된 시스템 프롬프트입니다.",
+		"noMcpFocusChain": "MCP와 포커스 체인을 지원하지 않습니다"
+	},
+	"modelInfo": {
+		"context": "컨텍스트: ",
+		"input": "입력: ",
+		"output": "출력: ",
+		"images": "이미지",
+		"browser": "브라우저",
+		"promptCaching": "프롬프트 캐싱",
+		"cacheReads": "캐시 읽기",
+		"cacheWrites": "캐시 쓰기",
+		"price": "가격",
+		"throughput": "처리량",
+		"latency": "지연 시간",
+		"yes": "예",
+		"no": "아니요",
+		"free": "무료",
+		"advanced": "고급",
+		"tieredPricing": "계층별 가격:",
+		"providerRouting": "제공자 라우팅",
+		"providerSorting": {
+			"default": "기본",
+			"price": "가격",
+			"throughput": "처리량",
+			"latency": "지연 시간"
+		},
+		"providerSortingHint": {
+			"default": "여러 제공자(AWS, Google Vertex 등) 간 부하를 분산하며, 가용성을 고려해 가격을 우선시합니다",
+			"price": "가격순으로 정렬, 가장 저렴한 제공자 우선",
+			"throughput": "처리량순으로 정렬, 가장 높은 처리량 우선 (비용 증가 가능)",
+			"latency": "응답 시간순으로 정렬, 가장 낮은 지연 시간 우선"
+		}
+	},
+	"reasoning": {
+		"label": "추론 강도",
+		"description": "강도가 높을수록 깊이가 향상되지만 더 많은 토큰을 사용합니다.",
+		"levels": {
+			"minimal": "최소",
+			"low": "낮음",
+			"medium": "중간",
+			"high": "높음"
+		}
+	},
+	"thinkingBudget": {
+		"label": "사고 예산",
+		"description": "모델이 사고에 사용할 수 있는 최대 토큰 수입니다.",
+		"unlimited": "무제한",
+		"tokens": "토큰",
+		"enableThinking": "사고 사용",
+		"enableThinkingWithTokens": "사고 사용 ({{tokens}} 토큰)",
+		"defaultEnabled": "이 모델은 기본적으로 사고가 활성화되어 있습니다. ({{tokens}} 토큰)",
+		"sliderAriaLabel": "사고 예산: {{tokens}} 토큰"
+	},
+	"apiOptions": {
+		"apiProvider": "API 제공자",
+		"providerLockedTooltip": "제공자 옵션은 조직의 원격 구성에 의해 관리됩니다",
+		"providerSearchPlaceholder": "제공자 검색 및 선택...",
+		"clearSearch": "검색 지우기",
+		"provider": "제공자",
+		"model": "모델",
+		"apiKey": "API 키",
+		"apiKeyPlaceholder": "API 키 입력...",
+		"apiKeyHint": "이 키는 로컬에 저장되며, 이 확장에서 API 요청을 보낼 때만 사용됩니다.",
+		"baseUrl": "Base URL",
+		"customBaseUrl": "사용자 정의 Base URL 사용",
+		"modelId": "모델 ID",
+		"modelIdPlaceholder": "모델 ID 입력...",
+		"modelDescription": "모델 설명",
+		"contextWindow": "컨텍스트 윈도우",
+		"maxTokens": "최대 토큰",
+		"selectModel": "모델 선택...",
+		"searchModels": "모델 검색...",
+		"noModelsFound": "모델을 찾을 수 없음",
+		"loadingModels": "모델 불러오는 중...",
+		"refreshModels": "모델 새로 고침",
+		"getApiKey": "API 키 받기",
+		"getApiKeyAt": "다음에서 가입해 API 키를 받을 수 있습니다",
+		"errorLoadingModels": "모델 로드 오류",
+		"signUp": "가입",
+		"loggedIn": "로그인됨",
+		"searchAndSelectModel": "모델 검색 및 선택...",
+		"searchOrCustomModel": "모델 ID 검색 또는 입력...",
+		"customBaseUrlOptional": "사용자 정의 Base URL 사용",
+		"note": "참고:",
+		"reasoningEffort": "추론 강도",
+		"adaptiveThinking": "적응형 사고",
+		"languageModel": "언어 모델",
+		"contextWindowSize": "컨텍스트 윈도우 크기",
+		"inputPrice": "입력 가격 / 100만 토큰",
+		"outputPrice": "출력 가격 / 100만 토큰",
+		"temperature": "온도",
+		"requestTimeout": "요청 타임아웃 (ms)",
+		"loading": "로딩 중...",
+		"modelSuggestions": "모델 제안"
+	},
+	"providers": {
+		"vertex": {
+			"projectId": "Google Cloud 프로젝트 ID",
+			"projectIdPlaceholder": "프로젝트 ID 입력...",
+			"region": "Google Cloud 리전",
+			"selectRegion": "리전 선택...",
+			"adaptiveThinking": "적응형 사고",
+			"adaptiveThinkingHint": "적응형 사고를 비활성화하려면 None을 사용하세요. 강도가 높을수록 응답 세부 정보와 토큰 사용이 늘어납니다.",
+			"setupHint": "Google Cloud Vertex AI를 사용하려면 다음을 수행하세요.",
+			"setupStep1": "1) Google Cloud 계정 생성 › Vertex AI API 활성화 › 원하는 Claude 모델 활성화,",
+			"setupStep2": "2) Google Cloud CLI 설치 › Application Default Credentials 구성."
+		},
+		"openAiCompatible": {
+			"baseUrl": "Base URL",
+			"baseUrlPlaceholder": "Base URL 입력...",
+			"modelId": "모델 ID",
+			"modelIdPlaceholder": "모델 ID 입력...",
+			"useAzure": "Azure 사용",
+			"apiVersion": "API 버전",
+			"apiVersionPlaceholder": "예: 2024-08-01-preview",
+			"customHeaders": "사용자 정의 헤더",
+			"addHeader": "헤더 추가",
+			"headerName": "헤더 이름",
+			"headerValue": "헤더 값",
+			"removeHeader": "헤더 제거",
+			"reasoningSupport": "추론 지원",
+			"contextWindowSize": "모델 컨텍스트 윈도우 크기",
+			"maxOutputTokens": "최대 출력 토큰",
+			"streamingEnabled": "스트리밍 사용"
+		},
+		"bedrock": {
+			"authMethod": "인증 방식",
+			"apiKey": "API 키",
+			"awsProfile": "AWS 프로필",
+			"awsCredentials": "AWS 자격증명",
+			"profileName": "AWS 프로필 이름",
+			"profileNamePlaceholder": "default",
+			"accessKeyId": "AWS 액세스 키",
+			"accessKeyIdPlaceholder": "액세스 키 입력...",
+			"secretAccessKey": "AWS 비밀 키",
+			"secretAccessKeyPlaceholder": "비밀 키 입력...",
+			"sessionToken": "AWS 세션 토큰",
+			"sessionTokenPlaceholder": "세션 토큰 입력...",
+			"region": "AWS 리전",
+			"selectRegion": "리전 선택...",
+			"useCrossRegion": "교차 리전 추론 사용",
+			"customEndpoint": "사용자 정의 VPC 엔드포인트 사용",
+			"customEndpointPlaceholder": "VPC 엔드포인트 URL 입력...",
+			"useApplicationInferenceProfile": "애플리케이션 추론 프로필 사용",
+			"profileNamePlaceholderDefault": "프로필 이름 입력 (비어있으면 default)",
+			"apiKeyPlaceholder": "Bedrock API 키 입력",
+			"apiKeyLabel": "AWS Bedrock API 키"
+		},
+		"anthropic": {
+			"baseUrlPlaceholder": "기본값: https://api.anthropic.com"
+		},
+		"askSage": {
+			"urlPlaceholder": "AskSage API URL을 입력하세요...",
+			"urlLabel": "AskSage API URL"
+		},
+		"claudeCode": {
+			"pathPlaceholder": "기본값: claude",
+			"pathLabel": "Claude Code CLI 경로"
+		},
+		"dify": {
+			"baseUrl": "Base URL"
+		},
+		"gemini": {
+			"baseUrlPlaceholder": "기본값: https://generativelanguage.googleapis.com"
+		},
+		"hicap": {
+			"apiKeyLabel": "Hicap API 키",
+			"modelId": "모델 ID"
+		},
+		"huggingFace": {
+			"apiKeyLabel": "Hugging Face API 키"
+		},
+		"lmStudio": {
+			"baseUrlPlaceholder": "기본값: http://localhost:1234",
+			"contextWindow": "컨텍스트 윈도우",
+			"contextWindowNotEditable": "편집 불가 - 연결된 엔드포인트에서 반환된 값입니다"
+		},
+		"liteLlm": {
+			"modelPlaceholder": "기본값: noop",
+			"apiKey": "API 키"
+		},
+		"miniMax": {
+			"entrypoint": "MiniMax 엔트리포인트"
+		},
+		"moonshot": {
+			"entrypoint": "Moonshot 엔트리포인트"
+		},
+		"ollama": {
+			"baseUrlPlaceholder": "기본값: http://localhost:11434",
+			"apiKeyPlaceholder": "API 키 입력 (선택사항)...",
+			"modelContextWindow": "모델 컨텍스트 윈도우",
+			"clearSearch": "검색 지우기"
+		},
+		"openAiCompatibleExtra": {
+			"contextWindowSize": "컨텍스트 윈도우 크기",
+			"temperature": "Temperature"
+		},
+		"openAiCodex": {
+			"signedIn": "OpenAI Codex에 로그인됨",
+			"signIn": "OpenAI Codex에 로그인",
+			"signInDescription": "ChatGPT Plus 또는 Pro 구독으로 로그인하면 API 키 없이 GPT-5 모델을 사용할 수 있습니다.",
+			"signOut": "로그아웃"
+		},
+		"openRouter": {
+			"apiKey": "OpenRouter API 키"
+		},
+		"qwenCode": {
+			"title": "Qwen Code API 구성",
+			"credsPlaceholder": "~/.qwen/oauth_creds.json"
+		},
+		"qwen": {
+			"apiLine": "Alibaba API 라인"
+		},
+		"requesty": {
+			"baseUrlPlaceholder": "사용자 정의 base URL"
+		},
+		"sapAiCore": {
+			"clientIdPlaceholder": "AI Core Client ID 입력...",
+			"clientId": "AI Core Client ID",
+			"clientSecretPlaceholder": "AI Core Client Secret 입력..."
+		},
+		"together": {
+			"modelId": "모델 ID"
+		},
+		"vsCodeLm": {
+			"copilotExtension": "Copilot 확장"
+		},
+		"vercelAIGateway": {
+			"apiKey": "Vercel AI Gateway API 키"
+		},
+		"oca": {
+			"connecting": "연결 중…",
+			"oracleEmployment": "Oracle 재직 여부",
+			"oracleEmployeeCheckbox": "저는 Oracle 직원입니다",
+			"signIn": "Oracle Code Assist로 로그인",
+			"itAdminHint": "IT 관리자에게 Oracle Code Assist를 모델 제공자로 설정해 달라고 요청하세요. Oracle 직원의 경우 다음을 참조하세요:",
+			"quickstartGuide": "빠른 시작 가이드",
+			"signedIn": "로그인됨",
+			"unknownUser": "알 수 없는 사용자",
+			"logOut": "로그아웃",
+			"customBaseUrl": "사용자 정의 Base URL (선택)",
+			"refreshFailed": "모델 새로고침에 실패했습니다. 세션이나 네트워크를 확인하세요.",
+			"retry": "재시도",
+			"signInAgain": "다시 로그인",
+			"feedbackTitle": "Oracle Code Assist에 대한 아이디어가 있나요?",
+			"provideFeedback": "피드백 보내기",
+			"model": "모델",
+			"refreshing": "새로고침 중…",
+			"refresh": "새로고침",
+			"lastRefreshedAt": "마지막 새로고침: {{time}}",
+			"reasoningEffort": "추론 강도",
+			"acknowledgementRequired": "동의가 필요합니다",
+			"disclaimer": "주의사항: 데이터 제출 금지",
+			"acknowledge": "동의합니다"
+		}
+	},
+	"remoteConfig": {
+		"managedByOrg": "이 설정은 조직의 원격 구성으로 관리됩니다"
+	}
+}

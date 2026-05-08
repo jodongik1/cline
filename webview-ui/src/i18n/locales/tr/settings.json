@@ -1,0 +1,518 @@
+{
+	"viewTitle": "Ayarlar",
+	"tabs": {
+		"apiConfig": {
+			"name": "API Yapılandırması",
+			"tooltip": "API Yapılandırması",
+			"header": "API Yapılandırması"
+		},
+		"features": {
+			"name": "Özellikler",
+			"tooltip": "Özellik Ayarları",
+			"header": "Özellik Ayarları"
+		},
+		"browser": {
+			"name": "Tarayıcı",
+			"tooltip": "Tarayıcı Ayarları",
+			"header": "Tarayıcı Ayarları"
+		},
+		"terminal": {
+			"name": "Terminal",
+			"tooltip": "Terminal Ayarları",
+			"header": "Terminal Ayarları"
+		},
+		"general": {
+			"name": "Genel",
+			"tooltip": "Genel Ayarlar",
+			"header": "Genel Ayarlar"
+		},
+		"remote": {
+			"name": "Uzak Yapılandırma",
+			"tooltip": "Uzaktan yapılandırılan alanlar",
+			"header": "Uzak Yapılandırma"
+		},
+		"about": {
+			"name": "Hakkında",
+			"tooltip": "Cline Hakkında",
+			"header": "Hakkında"
+		},
+		"debug": {
+			"name": "Hata Ayıklama",
+			"tooltip": "Hata Ayıklama Araçları",
+			"header": "Hata Ayıklama"
+		}
+	},
+	"apiConfig": {
+		"planMode": "Plan Modu",
+		"actMode": "Eylem Modu",
+		"separateModelsLabel": "Plan ve Eylem modları için farklı modeller kullan",
+		"separateModelsDescription": "Plan ve Eylem modları arasında geçiş yapmak, önceki modda kullanılan API ve modeli korur. Bu, örneğin daha güçlü bir akıl yürütme modeli kullanarak bir plan tasarlamak ve daha ucuz bir kodlama modelinin bunu uygulamasını sağlamak için faydalı olabilir."
+	},
+	"general": {
+		"preferredLanguage": {
+			"label": "Tercih edilen dil",
+			"description": "Cline'ın iletişim için kullanması gereken dil."
+		},
+		"telemetry": {
+			"label": "Hata ve kullanım raporlamasına izin ver",
+			"description": "Kullanım verileri ve hata raporları göndererek Cline'ın iyileştirilmesine yardımcı olun. Hiçbir kod, prompt veya kişisel bilgi gönderilmez. Daha fazla ayrıntı için <1>telemetri genel bakışı</1>na ve <3>gizlilik politikası</3>na bakın.",
+			"telemetryOverview": "telemetri genel bakışı",
+			"privacyPolicy": "gizlilik politikası",
+			"remoteLockedTooltip": "Bu ayar kuruluşunuzun uzak yapılandırması tarafından yönetilir"
+		}
+	},
+	"browser": {
+		"disableLabel": "Tarayıcı aracı kullanımını devre dışı bırak",
+		"disableDescription": "Cline'ın tarayıcı eylemlerini (örn. başlatma, tıklama, yazma) kullanmasını engelle.",
+		"viewportLabel": "Görüntüleme alanı boyutu",
+		"viewportDescription": "Ekran görüntüleri ve etkileşimler için tarayıcı görüntüleme alanı boyutunu ayarlayın.",
+		"remoteEnable": "Uzak tarayıcı bağlantısı kullan",
+		"remoteDescriptionPrefix": "Cline'ın Chrome'unuzu kullanmasına izin verin",
+		"remoteNotDetected": "(makinenizde algılanmadı)",
+		"remoteDescriptionSuffix": ". Aşağıda özel bir yol belirtebilirsiniz. Uzak tarayıcı bağlantısı kullanmak için Chrome'u hata ayıklama modunda başlatmanız gerekir",
+		"remoteDescriptionEnabled": " elle (<code>--remote-debugging-port=9222</code>) veya aşağıdaki düğmeyi kullanarak. Ana bilgisayar adresini girin veya otomatik keşif için boş bırakın.",
+		"remoteHostPlaceholder": "http://localhost:9222",
+		"launchBrowser": "Tarayıcıyı Hata Ayıklama Modunda Başlat",
+		"launchingBrowser": "Tarayıcı başlatılıyor...",
+		"chromePathLabel": "Chrome Çalıştırılabilir Dosya Yolu (Opsiyonel)",
+		"chromePathPlaceholder": "örn., /usr/bin/google-chrome veya C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+		"chromePathHint": "Otomatik algılama için boş bırakın.",
+		"customArgsLabel": "Özel Tarayıcı Argümanları (Opsiyonel)",
+		"customArgsPlaceholder": "örn., --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu --no-first-run --no-zygote",
+		"customArgsHint": "Tarayıcı çalıştırılabilir dosyasına geçirilecek boşlukla ayrılmış argümanlar.",
+		"checking": "Bağlantı kontrol ediliyor...",
+		"connected": "Bağlandı",
+		"notConnected": "Bağlanmadı"
+	},
+	"terminal": {
+		"defaultProfileLabel": "Varsayılan Terminal Profili",
+		"defaultProfileHint": "Cline'ın kullanacağı varsayılan terminali seçin. 'Default', VSCode genel ayarınızı kullanır.",
+		"shellTimeoutLabel": "Shell entegrasyon zaman aşımı (saniye)",
+		"shellTimeoutPlaceholder": "Zaman aşımını saniye olarak girin",
+		"shellTimeoutPositive": "Lütfen pozitif bir sayı girin",
+		"shellTimeoutDescription": "Cline'ın komutları çalıştırmadan önce shell entegrasyonunun etkinleştirilmesini ne kadar süre beklediğini ayarlayın. Terminal bağlantı zaman aşımları yaşıyorsanız bu değeri artırın.",
+		"reuseLabel": "Agresif terminal yeniden kullanımını etkinleştir",
+		"reuseDescription": "Etkinleştirildiğinde, Cline geçerli çalışma dizininde olmayan mevcut terminal pencerelerini yeniden kullanır. Terminal komutu sonrası görev kilitlenmesi sorunları yaşıyorsanız bunu devre dışı bırakın.",
+		"executionModeLabel": "Terminal Yürütme Modu",
+		"executionModeVscode": "VS Code Terminali",
+		"executionModeBackground": "Arka Plan Yürütme",
+		"executionModeDescription": "Cline'ın komutları VS Code terminalinde mi yoksa arka plan işleminde mi çalıştıracağını seçin.",
+		"helpPrefix": "Terminal sorunları mı yaşıyorsunuz?",
+		"helpQuickFixes": "Terminal Hızlı Düzeltmeleri",
+		"helpOr": " veya ",
+		"helpGuide": "Tam Sorun Giderme Kılavuzu"
+	},
+	"feature": {
+		"groupAgent": "Aracı",
+		"groupEditor": "Düzenleyici",
+		"groupExperimental": "Deneysel",
+		"groupAdvanced": "Gelişmiş",
+		"remoteLockedTooltip": "Bu ayar kuruluşunuzun uzak yapılandırması tarafından yönetilir",
+		"focusChain": {
+			"intervalLabel": "Hatırlatma Aralığı (1-10)"
+		},
+		"mcpDisplayMode": {
+			"label": "MCP Görüntüleme Modu",
+			"description": "MCP yanıtlarının nasıl görüntüleneceğini kontrol eder",
+			"plain": "Düz Metin",
+			"rich": "Zengin Görüntüleme",
+			"markdown": "Markdown"
+		},
+		"items": {
+			"subagents": {
+				"label": "Alt Aracılar",
+				"description": "Cline'ın kod tabanını sizin için keşfetmek üzere odaklanmış alt aracıları paralel olarak çalıştırmasına izin verin."
+			},
+			"nativeToolCall": {
+				"label": "Yerel Araç Çağrısı",
+				"description": "Mevcut olduğunda yerel fonksiyon çağrısını kullan"
+			},
+			"parallelToolCalling": {
+				"label": "Paralel Araç Çağrısı",
+				"description": "Birden fazla araç çağrısını eş zamanlı olarak yürüt"
+			},
+			"strictPlanMode": {
+				"label": "Katı Plan Modu",
+				"description": "Plan modunda dosya düzenlemelerini önler"
+			},
+			"autoCompact": {
+				"label": "Otomatik Sıkıştırma",
+				"description": "Konuşma geçmişini otomatik olarak sıkıştırır."
+			},
+			"focusChain": {
+				"label": "Odak Zinciri",
+				"description": "Etkileşimler arasında bağlam odağını korur"
+			},
+			"showFeatureTips": {
+				"label": "Özellik İpuçları",
+				"description": "Cline özelliklerini keşfetmenize yardımcı olmak için düşünme aşamasında dönüşümlü ipuçları gösterir."
+			},
+			"backgroundEdit": {
+				"label": "Arka Plan Düzenleme",
+				"description": "Düzenleyici odağını çalmadan düzenlemelere izin verir"
+			},
+			"checkpoints": {
+				"label": "Kontrol Noktaları",
+				"description": "Kolay geri alma için anahtar noktalarda ilerlemeyi kaydet"
+			},
+			"clineWebTools": {
+				"label": "Cline Web Araçları",
+				"description": "Web tarama ve arama yeteneklerine erişim"
+			},
+			"worktrees": {
+				"label": "Worktrees",
+				"description": "Paralel Cline görevlerini çalıştırmak için git worktree yönetimini etkinleştirir."
+			},
+			"yolo": {
+				"label": "Yolo Modu",
+				"description": "Görevleri kullanıcı onayı olmadan yürütür. Plan modundan Eylem moduna otomatik olarak geçer ve soru sorma aracını devre dışı bırakır. Aşırı dikkatle kullanın."
+			},
+			"doubleCheckCompletion": {
+				"label": "Çift Kontrol Tamamlanması",
+				"description": "İlk tamamlama girişimini reddeder ve modelden kabul etmeden önce orijinal görev gereksinimlerine karşı çalışmasını yeniden doğrulamasını ister."
+			},
+			"lazyTeammate": {
+				"label": "Tembel Takım Arkadaşı Modu",
+				"description": "Bazen Cline bugün hissetmiyor. Yalnızca eğlence amaçlı."
+			},
+			"hooks": {
+				"label": "Hooks",
+				"description": "Görev yürütme sırasında yaşam döngüsü ve araç hook'larını etkinleştirir."
+			}
+		}
+	},
+	"remote": {
+		"optedOut": "Uzak yapılandırmadan çıktınız. Uygulamak ve burada görmek için tekrar etkinleştirin.",
+		"notConfiguredPrefix": "Henüz uzak yapılandırma kurmadınız. Bunu ",
+		"dashboard": "panomuz",
+		"notConfiguredSuffix": " aracılığıyla yapın.",
+		"managedNotice": "Bu ayarlar kuruluşunuzun uzak yapılandırması tarafından yönetilir.",
+		"refresh": "Yenile",
+		"retryIn": "({{seconds}} saniye sonra yeniden deneyin)",
+		"otelHeader": "OpenTelemetry Yapılandırması",
+		"promptHeader": "Prompt Yükleme Yapılandırması",
+		"testButton": "Test",
+		"testUploadButton": "Yükleme Testi",
+		"testing": "Test ediliyor...",
+		"testSuccess": "Başarılı!",
+		"testFailed": "Başarısız",
+		"otelTestSuccess": "Tamponlar boşaltıldı! Daha ayrıntılı bilgi için lütfen çıktı kanalını kontrol edin",
+		"row": {
+			"otelEnabled": "Etkin",
+			"metricsExporter": "Metrik Dışa Aktarıcı",
+			"logsExporter": "Günlük Dışa Aktarıcı",
+			"otlpProtocol": "OTLP Protokolü",
+			"otlpEndpoint": "OTLP Uç Noktası",
+			"metricsEndpoint": "Metrik Uç Noktası",
+			"logsEndpoint": "Günlük Uç Noktası",
+			"otlpHeaders": "OTLP Başlıkları",
+			"otlpHeadersValue": "{{count}} başlık",
+			"metricExportInterval": "Metrik Dışa Aktarma Aralığı",
+			"otlpInsecure": "OTLP güvensiz",
+			"logBatchSize": "Günlük Toplu İş Boyutu",
+			"logBatchTimeout": "Günlük Toplu İş Zaman Aşımı",
+			"logMaxQueueSize": "Günlük Maksimum Kuyruk Boyutu",
+			"storageType": "Depolama Türü",
+			"bucket": "Kova",
+			"region": "Bölge",
+			"endpoint": "Uç Nokta",
+			"accountId": "Hesap Kimliği",
+			"accessKeyId": "Erişim Anahtarı Kimliği",
+			"secretAccessKey": "Gizli Erişim Anahtarı",
+			"syncInterval": "Senkronizasyon Aralığı",
+			"batchSize": "Toplu İş Boyutu",
+			"maxRetries": "Maksimum Yeniden Deneme",
+			"maxQueueSize": "Maksimum Kuyruk Boyutu",
+			"backfillEnabled": "Backfill etkin"
+		}
+	},
+	"about": {
+		"version": "Cline v{{version}}",
+		"intro": "CLI'nizi ve Düzenleyicinizi kullanabilen bir AI asistanı. Cline, dosya oluşturmasına ve düzenlemesine, büyük projeleri keşfetmesine, tarayıcıyı kullanmasına ve terminal komutlarını yürütmesine (sizin izin vermenizden sonra) izin veren araçlarla karmaşık yazılım geliştirme görevlerini adım adım ele alabilir.",
+		"communityHeader": "Topluluk ve Destek",
+		"developmentHeader": "Geliştirme",
+		"resourcesHeader": "Kaynaklar",
+		"links": {
+			"x": "X",
+			"discord": "Discord",
+			"reddit": "r/cline",
+			"github": "GitHub",
+			"issues": "Issues",
+			"featureRequests": "Özellik İstekleri",
+			"docs": "Dokümantasyon",
+			"home": "https://cline.bot"
+		}
+	},
+	"debug": {
+		"resetWorkspace": "Çalışma Alanı Durumunu Sıfırla",
+		"resetGlobal": "Genel Durumu Sıfırla",
+		"resetDescription": "Bu, uzantıdaki tüm genel durumu ve gizli depolamayı sıfırlayacaktır.",
+		"resetOnboarding": "Onboarding Durumunu Sıfırla"
+	},
+	"account": {
+		"viewBilling": "View Billing & Usage",
+		"signUp": "Sign Up with Cline"
+	},
+	"customPrompt": {
+		"useCompact": "Use compact prompt",
+		"compactDescription": "A system prompt optimized for smaller context window (e.g. 8k or less).",
+		"noMcpFocusChain": "Does not support Mcp and Focus Chain"
+	},
+	"modelInfo": {
+		"context": "Context: ",
+		"input": "Input: ",
+		"output": "Output: ",
+		"images": "Images",
+		"browser": "Browser",
+		"promptCaching": "Prompt Caching",
+		"cacheReads": "Cache Reads",
+		"cacheWrites": "Cache Writes",
+		"price": "Price",
+		"throughput": "Throughput",
+		"latency": "Latency",
+		"yes": "Yes",
+		"no": "No",
+		"free": "Free",
+		"advanced": "Advanced",
+		"tieredPricing": "Tiered Pricing:",
+		"providerRouting": "Provider Routing",
+		"providerSorting": {
+			"default": "Default",
+			"price": "Price",
+			"throughput": "Throughput",
+			"latency": "Latency"
+		},
+		"providerSortingHint": {
+			"default": "Load balance across providers (AWS, Google Vertex, etc.), prioritizing price while considering uptime",
+			"price": "Sort by price, prioritizing the lowest cost provider",
+			"throughput": "Sort by throughput, prioritizing highest throughput (may increase cost)",
+			"latency": "Sort by response time, prioritizing lowest latency"
+		}
+	},
+	"reasoning": {
+		"label": "Reasoning Effort",
+		"description": "Higher effort improves depth, but uses more tokens.",
+		"levels": {
+			"minimal": "Minimal",
+			"low": "Low",
+			"medium": "Medium",
+			"high": "High"
+		}
+	},
+	"thinkingBudget": {
+		"label": "Thinking Budget",
+		"description": "Maximum number of tokens the model can use for thinking.",
+		"unlimited": "Unlimited",
+		"tokens": "tokens",
+		"enableThinking": "Enable thinking",
+		"enableThinkingWithTokens": "Enable thinking ({{tokens}} tokens)",
+		"defaultEnabled": "Thinking is enabled by default for this model. ({{tokens}} tokens)",
+		"sliderAriaLabel": "Thinking budget: {{tokens}} tokens"
+	},
+	"apiOptions": {
+		"apiProvider": "API Provider",
+		"providerLockedTooltip": "Provider options are managed by your organization's remote configuration",
+		"providerSearchPlaceholder": "Search and select provider...",
+		"clearSearch": "Clear search",
+		"provider": "Provider",
+		"model": "Model",
+		"apiKey": "API Key",
+		"apiKeyPlaceholder": "Enter API Key...",
+		"apiKeyHint": "This key is stored locally and only used to make API requests from this extension.",
+		"baseUrl": "Base URL",
+		"customBaseUrl": "Use custom base URL",
+		"modelId": "Model ID",
+		"modelIdPlaceholder": "Enter Model ID...",
+		"modelDescription": "Model Description",
+		"contextWindow": "Context Window",
+		"maxTokens": "Max Tokens",
+		"selectModel": "Select a model...",
+		"searchModels": "Search models...",
+		"noModelsFound": "No models found",
+		"loadingModels": "Loading models...",
+		"refreshModels": "Refresh models",
+		"getApiKey": "Get API Key",
+		"getApiKeyAt": "You can get an API key by signing up at",
+		"errorLoadingModels": "Error loading models",
+		"signUp": "Sign up",
+		"loggedIn": "Logged in",
+		"searchAndSelectModel": "Search and select a model...",
+		"searchOrCustomModel": "Search or enter a custom model ID...",
+		"customBaseUrlOptional": "Use custom base URL",
+		"note": "Note:",
+		"reasoningEffort": "Reasoning Effort",
+		"adaptiveThinking": "Adaptive Thinking",
+		"languageModel": "Language Model",
+		"contextWindowSize": "Context Window Size",
+		"inputPrice": "Input Price / 1M tokens",
+		"outputPrice": "Output Price / 1M tokens",
+		"temperature": "Temperature",
+		"requestTimeout": "Request Timeout (ms)",
+		"loading": "Loading...",
+		"modelSuggestions": "Model suggestions"
+	},
+	"providers": {
+		"vertex": {
+			"projectId": "Google Cloud Project ID",
+			"projectIdPlaceholder": "Enter Project ID...",
+			"region": "Google Cloud Region",
+			"selectRegion": "Select a region...",
+			"adaptiveThinking": "Adaptive Thinking",
+			"adaptiveThinkingHint": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
+			"setupHint": "To use Google Cloud Vertex AI, you need to",
+			"setupStep1": "1) create a Google Cloud account › enable the Vertex AI API › enable the desired Claude models,",
+			"setupStep2": "2) install the Google Cloud CLI › configure Application Default Credentials."
+		},
+		"openAiCompatible": {
+			"baseUrl": "Base URL",
+			"baseUrlPlaceholder": "Enter base URL...",
+			"modelId": "Model ID",
+			"modelIdPlaceholder": "Enter Model ID...",
+			"useAzure": "Use Azure",
+			"apiVersion": "API Version",
+			"apiVersionPlaceholder": "e.g., 2024-08-01-preview",
+			"customHeaders": "Custom Headers",
+			"addHeader": "Add Header",
+			"headerName": "Header name",
+			"headerValue": "Header value",
+			"removeHeader": "Remove header",
+			"reasoningSupport": "Supports reasoning",
+			"contextWindowSize": "Model Context Window Size",
+			"maxOutputTokens": "Max Output Tokens",
+			"streamingEnabled": "Streaming enabled"
+		},
+		"bedrock": {
+			"authMethod": "Authentication Method",
+			"apiKey": "API Key",
+			"awsProfile": "AWS Profile",
+			"awsCredentials": "AWS Credentials",
+			"profileName": "AWS Profile Name",
+			"profileNamePlaceholder": "default",
+			"accessKeyId": "AWS Access Key",
+			"accessKeyIdPlaceholder": "Enter Access Key...",
+			"secretAccessKey": "AWS Secret Key",
+			"secretAccessKeyPlaceholder": "Enter Secret Key...",
+			"sessionToken": "AWS Session Token",
+			"sessionTokenPlaceholder": "Enter Session Token...",
+			"region": "AWS Region",
+			"selectRegion": "Select a region...",
+			"useCrossRegion": "Use cross-region inference",
+			"customEndpoint": "Use custom VPC endpoint",
+			"customEndpointPlaceholder": "Enter VPC Endpoint URL...",
+			"useApplicationInferenceProfile": "Use application inference profile",
+			"profileNamePlaceholderDefault": "Enter profile name (default if empty)",
+			"apiKeyPlaceholder": "Enter Bedrock Api Key",
+			"apiKeyLabel": "AWS Bedrock Api Key"
+		},
+		"anthropic": {
+			"baseUrlPlaceholder": "Default: https://api.anthropic.com"
+		},
+		"askSage": {
+			"urlPlaceholder": "Enter AskSage API URL...",
+			"urlLabel": "AskSage API URL"
+		},
+		"claudeCode": {
+			"pathPlaceholder": "Default: claude",
+			"pathLabel": "Claude Code CLI Path"
+		},
+		"dify": {
+			"baseUrl": "Base URL"
+		},
+		"gemini": {
+			"baseUrlPlaceholder": "Default: https://generativelanguage.googleapis.com"
+		},
+		"hicap": {
+			"apiKeyLabel": "Hicap API Key",
+			"modelId": "Model ID"
+		},
+		"huggingFace": {
+			"apiKeyLabel": "Hugging Face API Key"
+		},
+		"lmStudio": {
+			"baseUrlPlaceholder": "Default: http://localhost:1234",
+			"contextWindow": "Context Window",
+			"contextWindowNotEditable": "Not editable - the value is returned by the connected endpoint"
+		},
+		"liteLlm": {
+			"modelPlaceholder": "Default: noop",
+			"apiKey": "API Key"
+		},
+		"miniMax": {
+			"entrypoint": "MiniMax Entrypoint"
+		},
+		"moonshot": {
+			"entrypoint": "Moonshot Entrypoint"
+		},
+		"ollama": {
+			"baseUrlPlaceholder": "Default: http://localhost:11434",
+			"apiKeyPlaceholder": "Enter API Key (optional)...",
+			"modelContextWindow": "Model Context Window",
+			"clearSearch": "Clear search"
+		},
+		"openAiCompatibleExtra": {
+			"contextWindowSize": "Context Window Size",
+			"temperature": "Temperature"
+		},
+		"openAiCodex": {
+			"signedIn": "Signed in to OpenAI Codex",
+			"signIn": "Sign in to OpenAI Codex",
+			"signInDescription": "Sign in with your ChatGPT Plus or Pro subscription to use GPT-5 models without an API key.",
+			"signOut": "Sign Out"
+		},
+		"openRouter": {
+			"apiKey": "OpenRouter API Key"
+		},
+		"qwenCode": {
+			"title": "Qwen Code API Configuration",
+			"credsPlaceholder": "~/.qwen/oauth_creds.json"
+		},
+		"qwen": {
+			"apiLine": "Alibaba API Line"
+		},
+		"requesty": {
+			"baseUrlPlaceholder": "Custom base URL"
+		},
+		"sapAiCore": {
+			"clientIdPlaceholder": "Enter AI Core Client Id...",
+			"clientId": "AI Core Client Id",
+			"clientSecretPlaceholder": "Enter AI Core Client Secret..."
+		},
+		"together": {
+			"modelId": "Model ID"
+		},
+		"vsCodeLm": {
+			"copilotExtension": "Copilot extension"
+		},
+		"vercelAIGateway": {
+			"apiKey": "Vercel AI Gateway API Key"
+		},
+		"oca": {
+			"connecting": "Connecting…",
+			"oracleEmployment": "Oracle employment",
+			"oracleEmployeeCheckbox": "I'm an Oracle Employee",
+			"signIn": "Sign in with Oracle Code Assist",
+			"itAdminHint": "Please ask your IT administrator to set up Oracle Code Assist as a model provider. Oracle Employees, please see the",
+			"quickstartGuide": "quickstart guide",
+			"signedIn": "Signed in",
+			"unknownUser": "Unknown User",
+			"logOut": "Log out",
+			"customBaseUrl": "Custom Base URL (optional)",
+			"refreshFailed": "Failed to refresh models. Check your session or network.",
+			"retry": "Retry",
+			"signInAgain": "Sign in again",
+			"feedbackTitle": "Have an idea for Oracle Code Assist?",
+			"provideFeedback": "Provide feedback",
+			"model": "Model",
+			"refreshing": "Refreshing…",
+			"refresh": "Refresh",
+			"lastRefreshedAt": "Last refreshed at {{time}}",
+			"reasoningEffort": "Reasoning Effort",
+			"acknowledgementRequired": "Acknowledgement Required",
+			"disclaimer": "Disclaimer: Prohibited Data Submission",
+			"acknowledge": "I acknowledge and agree"
+		}
+	},
+	"remoteConfig": {
+		"managedByOrg": "This setting is managed by your organization's remote configuration"
+	}
+}

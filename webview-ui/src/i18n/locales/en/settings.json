@@ -1,0 +1,518 @@
+{
+	"viewTitle": "Settings",
+	"tabs": {
+		"apiConfig": {
+			"name": "API Configuration",
+			"tooltip": "API Configuration",
+			"header": "API Configuration"
+		},
+		"features": {
+			"name": "Features",
+			"tooltip": "Feature Settings",
+			"header": "Feature Settings"
+		},
+		"browser": {
+			"name": "Browser",
+			"tooltip": "Browser Settings",
+			"header": "Browser Settings"
+		},
+		"terminal": {
+			"name": "Terminal",
+			"tooltip": "Terminal Settings",
+			"header": "Terminal Settings"
+		},
+		"general": {
+			"name": "General",
+			"tooltip": "General Settings",
+			"header": "General Settings"
+		},
+		"remote": {
+			"name": "Remote Config",
+			"tooltip": "Remotely configured fields",
+			"header": "Remote Config"
+		},
+		"about": {
+			"name": "About",
+			"tooltip": "About Cline",
+			"header": "About"
+		},
+		"debug": {
+			"name": "Debug",
+			"tooltip": "Debug Tools",
+			"header": "Debug"
+		}
+	},
+	"apiConfig": {
+		"planMode": "Plan Mode",
+		"actMode": "Act Mode",
+		"separateModelsLabel": "Use different models for Plan and Act modes",
+		"separateModelsDescription": "Switching between Plan and Act mode will persist the API and model used in the previous mode. This may be helpful e.g. when using a strong reasoning model to architect a plan for a cheaper coding model to act on."
+	},
+	"general": {
+		"preferredLanguage": {
+			"label": "Preferred Language",
+			"description": "The language that Cline should use for communication."
+		},
+		"telemetry": {
+			"label": "Allow error and usage reporting",
+			"description": "Help improve Cline by sending usage data and error reports. No code, prompts, or personal information are ever sent. See our <1>telemetry overview</1> and <3>privacy policy</3> for more details.",
+			"telemetryOverview": "telemetry overview",
+			"privacyPolicy": "privacy policy",
+			"remoteLockedTooltip": "This setting is managed by your organization's remote configuration"
+		}
+	},
+	"browser": {
+		"disableLabel": "Disable browser tool usage",
+		"disableDescription": "Prevent Cline from using browser actions (e.g. launch, click, type).",
+		"viewportLabel": "Viewport size",
+		"viewportDescription": "Set the size of the browser viewport for screenshots and interactions.",
+		"remoteEnable": "Use remote browser connection",
+		"remoteDescriptionPrefix": "Enable Cline to use your Chrome",
+		"remoteNotDetected": "(not detected on your machine)",
+		"remoteDescriptionSuffix": ". You can specify a custom path below. Using a remote browser connection requires starting Chrome in debug mode",
+		"remoteDescriptionEnabled": " manually (<code>--remote-debugging-port=9222</code>) or using the button below. Enter the host address or leave it blank for automatic discovery.",
+		"remoteHostPlaceholder": "http://localhost:9222",
+		"launchBrowser": "Launch Browser with Debug Mode",
+		"launchingBrowser": "Launching Browser...",
+		"chromePathLabel": "Chrome Executable Path (Optional)",
+		"chromePathPlaceholder": "e.g., /usr/bin/google-chrome or C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+		"chromePathHint": "Leave blank to auto-detect.",
+		"customArgsLabel": "Custom Browser Arguments (Optional)",
+		"customArgsPlaceholder": "e.g., --no-sandbox --disable-setuid-sandbox --disable-dev-shm-usage --disable-gpu --no-first-run --no-zygote",
+		"customArgsHint": "Space-separated arguments to pass to the browser executable.",
+		"checking": "Checking connection...",
+		"connected": "Connected",
+		"notConnected": "Not connected"
+	},
+	"terminal": {
+		"defaultProfileLabel": "Default Terminal Profile",
+		"defaultProfileHint": "Select the default terminal Cline will use. 'Default' uses your VSCode global setting.",
+		"shellTimeoutLabel": "Shell integration timeout (seconds)",
+		"shellTimeoutPlaceholder": "Enter timeout in seconds",
+		"shellTimeoutPositive": "Please enter a positive number",
+		"shellTimeoutDescription": "Set how long Cline waits for shell integration to activate before executing commands. Increase this value if you experience terminal connection timeouts.",
+		"reuseLabel": "Enable aggressive terminal reuse",
+		"reuseDescription": "When enabled, Cline will reuse existing terminal windows that aren't in the current working directory. Disable this if you experience issues with task lockout after a terminal command.",
+		"executionModeLabel": "Terminal Execution Mode",
+		"executionModeVscode": "VS Code Terminal",
+		"executionModeBackground": "Background Exec",
+		"executionModeDescription": "Choose whether Cline runs commands in the VS Code terminal or a background process.",
+		"helpPrefix": "Having terminal issues?",
+		"helpQuickFixes": "Terminal Quick Fixes",
+		"helpOr": " or the ",
+		"helpGuide": "Complete Troubleshooting Guide"
+	},
+	"feature": {
+		"groupAgent": "Agent",
+		"groupEditor": "Editor",
+		"groupExperimental": "Experimental",
+		"groupAdvanced": "Advanced",
+		"remoteLockedTooltip": "This setting is managed by your organization's remote configuration",
+		"focusChain": {
+			"intervalLabel": "Reminder Interval (1-10)"
+		},
+		"mcpDisplayMode": {
+			"label": "MCP Display Mode",
+			"description": "Controls how MCP responses are displayed",
+			"plain": "Plain Text",
+			"rich": "Rich Display",
+			"markdown": "Markdown"
+		},
+		"items": {
+			"subagents": {
+				"label": "Subagents",
+				"description": "Let Cline run focused subagents in parallel to explore the codebase for you."
+			},
+			"nativeToolCall": {
+				"label": "Native Tool Call",
+				"description": "Use native function calling when available"
+			},
+			"parallelToolCalling": {
+				"label": "Parallel Tool Calling",
+				"description": "Execute multiple tool calls simultaneously"
+			},
+			"strictPlanMode": {
+				"label": "Strict Plan Mode",
+				"description": "Prevents file edits while in Plan mode"
+			},
+			"autoCompact": {
+				"label": "Auto Compact",
+				"description": "Automatically compress conversation history."
+			},
+			"focusChain": {
+				"label": "Focus Chain",
+				"description": "Maintain context focus across interactions"
+			},
+			"showFeatureTips": {
+				"label": "Feature Tips",
+				"description": "Show rotating tips during the thinking phase to help you discover Cline features."
+			},
+			"backgroundEdit": {
+				"label": "Background Edit",
+				"description": "Allow edits without stealing editor focus"
+			},
+			"checkpoints": {
+				"label": "Checkpoints",
+				"description": "Save progress at key points for easy rollback"
+			},
+			"clineWebTools": {
+				"label": "Cline Web Tools",
+				"description": "Access web browsing and search capabilities"
+			},
+			"worktrees": {
+				"label": "Worktrees",
+				"description": "Enables git worktree management for running parallel Cline tasks."
+			},
+			"yolo": {
+				"label": "Yolo Mode",
+				"description": "Execute tasks without user's confirmation. Auto-switches from Plan to Act mode and disables the ask question tool. Use with extreme caution."
+			},
+			"doubleCheckCompletion": {
+				"label": "Double-Check Completion",
+				"description": "Rejects the first completion attempt and asks the model to re-verify its work against the original task requirements before accepting."
+			},
+			"lazyTeammate": {
+				"label": "Lazy Teammate Mode",
+				"description": "Sometimes Cline just isn't feeling it today. For entertainment purposes only."
+			},
+			"hooks": {
+				"label": "Hooks",
+				"description": "Enable lifecycle and tool hooks during task execution."
+			}
+		}
+	},
+	"remote": {
+		"optedOut": "You have opted out of remote config. Opt back in to apply it and see it here.",
+		"notConfiguredPrefix": "You haven't configured remote config yet. Do so through our ",
+		"dashboard": "dashboard",
+		"notConfiguredSuffix": ".",
+		"managedNotice": "These settings are managed by your organization's remote configuration.",
+		"refresh": "Refresh",
+		"retryIn": "(Retry in: {{seconds}} seconds)",
+		"otelHeader": "OpenTelemetry Configuration",
+		"promptHeader": "Prompt Uploading Configuration",
+		"testButton": "Test",
+		"testUploadButton": "Test Upload",
+		"testing": "Testing...",
+		"testSuccess": "Success!",
+		"testFailed": "Failed",
+		"otelTestSuccess": "Flushed buffers! Please check the output channel for more detailed information",
+		"row": {
+			"otelEnabled": "Enabled",
+			"metricsExporter": "Metrics Exporter",
+			"logsExporter": "Logs Exporter",
+			"otlpProtocol": "OTLP Protocol",
+			"otlpEndpoint": "OTLP Endpoint",
+			"metricsEndpoint": "Metrics Endpoint",
+			"logsEndpoint": "Logs Endpoint",
+			"otlpHeaders": "OTLP Headers",
+			"otlpHeadersValue": "{{count}} header(s)",
+			"metricExportInterval": "Metric Export Interval",
+			"otlpInsecure": "OTLP Insecure",
+			"logBatchSize": "Log Batch Size",
+			"logBatchTimeout": "Log Batch Timeout",
+			"logMaxQueueSize": "Log Max Queue Size",
+			"storageType": "Storage Type",
+			"bucket": "Bucket",
+			"region": "Region",
+			"endpoint": "Endpoint",
+			"accountId": "Account ID",
+			"accessKeyId": "Access Key ID",
+			"secretAccessKey": "Secret Access Key",
+			"syncInterval": "Sync Interval",
+			"batchSize": "Batch Size",
+			"maxRetries": "Max Retries",
+			"maxQueueSize": "Max Queue Size",
+			"backfillEnabled": "Backfill Enabled"
+		}
+	},
+	"about": {
+		"version": "Cline v{{version}}",
+		"intro": "An AI assistant that can use your CLI and Editor. Cline can handle complex software development tasks step-by-step with tools that let him create & edit files, explore large projects, use the browser, and execute terminal commands (after you grant permission).",
+		"communityHeader": "Community & Support",
+		"developmentHeader": "Development",
+		"resourcesHeader": "Resources",
+		"links": {
+			"x": "X",
+			"discord": "Discord",
+			"reddit": "r/cline",
+			"github": "GitHub",
+			"issues": "Issues",
+			"featureRequests": "Feature Requests",
+			"docs": "Documentation",
+			"home": "https://cline.bot"
+		}
+	},
+	"debug": {
+		"resetWorkspace": "Reset Workspace State",
+		"resetGlobal": "Reset Global State",
+		"resetDescription": "This will reset all global state and secret storage in the extension.",
+		"resetOnboarding": "Reset Onboarding State"
+	},
+	"account": {
+		"viewBilling": "View Billing & Usage",
+		"signUp": "Sign Up with Cline"
+	},
+	"customPrompt": {
+		"useCompact": "Use compact prompt",
+		"compactDescription": "A system prompt optimized for smaller context window (e.g. 8k or less).",
+		"noMcpFocusChain": "Does not support Mcp and Focus Chain"
+	},
+	"modelInfo": {
+		"context": "Context: ",
+		"input": "Input: ",
+		"output": "Output: ",
+		"images": "Images",
+		"browser": "Browser",
+		"promptCaching": "Prompt Caching",
+		"cacheReads": "Cache Reads",
+		"cacheWrites": "Cache Writes",
+		"price": "Price",
+		"throughput": "Throughput",
+		"latency": "Latency",
+		"yes": "Yes",
+		"no": "No",
+		"free": "Free",
+		"advanced": "Advanced",
+		"tieredPricing": "Tiered Pricing:",
+		"providerRouting": "Provider Routing",
+		"providerSorting": {
+			"default": "Default",
+			"price": "Price",
+			"throughput": "Throughput",
+			"latency": "Latency"
+		},
+		"providerSortingHint": {
+			"default": "Load balance across providers (AWS, Google Vertex, etc.), prioritizing price while considering uptime",
+			"price": "Sort by price, prioritizing the lowest cost provider",
+			"throughput": "Sort by throughput, prioritizing highest throughput (may increase cost)",
+			"latency": "Sort by response time, prioritizing lowest latency"
+		}
+	},
+	"reasoning": {
+		"label": "Reasoning Effort",
+		"description": "Higher effort improves depth, but uses more tokens.",
+		"levels": {
+			"minimal": "Minimal",
+			"low": "Low",
+			"medium": "Medium",
+			"high": "High"
+		}
+	},
+	"thinkingBudget": {
+		"label": "Thinking Budget",
+		"description": "Maximum number of tokens the model can use for thinking.",
+		"unlimited": "Unlimited",
+		"tokens": "tokens",
+		"enableThinking": "Enable thinking",
+		"enableThinkingWithTokens": "Enable thinking ({{tokens}} tokens)",
+		"defaultEnabled": "Thinking is enabled by default for this model. ({{tokens}} tokens)",
+		"sliderAriaLabel": "Thinking budget: {{tokens}} tokens"
+	},
+	"apiOptions": {
+		"apiProvider": "API Provider",
+		"providerLockedTooltip": "Provider options are managed by your organization's remote configuration",
+		"providerSearchPlaceholder": "Search and select provider...",
+		"clearSearch": "Clear search",
+		"provider": "Provider",
+		"model": "Model",
+		"apiKey": "API Key",
+		"apiKeyPlaceholder": "Enter API Key...",
+		"apiKeyHint": "This key is stored locally and only used to make API requests from this extension.",
+		"baseUrl": "Base URL",
+		"customBaseUrl": "Use custom base URL",
+		"modelId": "Model ID",
+		"modelIdPlaceholder": "Enter Model ID...",
+		"modelDescription": "Model Description",
+		"contextWindow": "Context Window",
+		"maxTokens": "Max Tokens",
+		"selectModel": "Select a model...",
+		"searchModels": "Search models...",
+		"noModelsFound": "No models found",
+		"loadingModels": "Loading models...",
+		"refreshModels": "Refresh models",
+		"getApiKey": "Get API Key",
+		"getApiKeyAt": "You can get an API key by signing up at",
+		"errorLoadingModels": "Error loading models",
+		"signUp": "Sign up",
+		"loggedIn": "Logged in",
+		"searchAndSelectModel": "Search and select a model...",
+		"searchOrCustomModel": "Search or enter a custom model ID...",
+		"customBaseUrlOptional": "Use custom base URL",
+		"note": "Note:",
+		"reasoningEffort": "Reasoning Effort",
+		"adaptiveThinking": "Adaptive Thinking",
+		"languageModel": "Language Model",
+		"contextWindowSize": "Context Window Size",
+		"inputPrice": "Input Price / 1M tokens",
+		"outputPrice": "Output Price / 1M tokens",
+		"temperature": "Temperature",
+		"requestTimeout": "Request Timeout (ms)",
+		"loading": "Loading...",
+		"modelSuggestions": "Model suggestions"
+	},
+	"providers": {
+		"vertex": {
+			"projectId": "Google Cloud Project ID",
+			"projectIdPlaceholder": "Enter Project ID...",
+			"region": "Google Cloud Region",
+			"selectRegion": "Select a region...",
+			"adaptiveThinking": "Adaptive Thinking",
+			"adaptiveThinkingHint": "Use None to disable adaptive thinking. Higher effort increases response detail and token usage.",
+			"setupHint": "To use Google Cloud Vertex AI, you need to",
+			"setupStep1": "1) create a Google Cloud account › enable the Vertex AI API › enable the desired Claude models,",
+			"setupStep2": "2) install the Google Cloud CLI › configure Application Default Credentials."
+		},
+		"openAiCompatible": {
+			"baseUrl": "Base URL",
+			"baseUrlPlaceholder": "Enter base URL...",
+			"modelId": "Model ID",
+			"modelIdPlaceholder": "Enter Model ID...",
+			"useAzure": "Use Azure",
+			"apiVersion": "API Version",
+			"apiVersionPlaceholder": "e.g., 2024-08-01-preview",
+			"customHeaders": "Custom Headers",
+			"addHeader": "Add Header",
+			"headerName": "Header name",
+			"headerValue": "Header value",
+			"removeHeader": "Remove header",
+			"reasoningSupport": "Supports reasoning",
+			"contextWindowSize": "Model Context Window Size",
+			"maxOutputTokens": "Max Output Tokens",
+			"streamingEnabled": "Streaming enabled"
+		},
+		"bedrock": {
+			"authMethod": "Authentication Method",
+			"apiKey": "API Key",
+			"awsProfile": "AWS Profile",
+			"awsCredentials": "AWS Credentials",
+			"profileName": "AWS Profile Name",
+			"profileNamePlaceholder": "default",
+			"accessKeyId": "AWS Access Key",
+			"accessKeyIdPlaceholder": "Enter Access Key...",
+			"secretAccessKey": "AWS Secret Key",
+			"secretAccessKeyPlaceholder": "Enter Secret Key...",
+			"sessionToken": "AWS Session Token",
+			"sessionTokenPlaceholder": "Enter Session Token...",
+			"region": "AWS Region",
+			"selectRegion": "Select a region...",
+			"useCrossRegion": "Use cross-region inference",
+			"customEndpoint": "Use custom VPC endpoint",
+			"customEndpointPlaceholder": "Enter VPC Endpoint URL...",
+			"useApplicationInferenceProfile": "Use application inference profile",
+			"profileNamePlaceholderDefault": "Enter profile name (default if empty)",
+			"apiKeyPlaceholder": "Enter Bedrock Api Key",
+			"apiKeyLabel": "AWS Bedrock Api Key"
+		},
+		"anthropic": {
+			"baseUrlPlaceholder": "Default: https://api.anthropic.com"
+		},
+		"askSage": {
+			"urlPlaceholder": "Enter AskSage API URL...",
+			"urlLabel": "AskSage API URL"
+		},
+		"claudeCode": {
+			"pathPlaceholder": "Default: claude",
+			"pathLabel": "Claude Code CLI Path"
+		},
+		"dify": {
+			"baseUrl": "Base URL"
+		},
+		"gemini": {
+			"baseUrlPlaceholder": "Default: https://generativelanguage.googleapis.com"
+		},
+		"hicap": {
+			"apiKeyLabel": "Hicap API Key",
+			"modelId": "Model ID"
+		},
+		"huggingFace": {
+			"apiKeyLabel": "Hugging Face API Key"
+		},
+		"lmStudio": {
+			"baseUrlPlaceholder": "Default: http://localhost:1234",
+			"contextWindow": "Context Window",
+			"contextWindowNotEditable": "Not editable - the value is returned by the connected endpoint"
+		},
+		"liteLlm": {
+			"modelPlaceholder": "Default: noop",
+			"apiKey": "API Key"
+		},
+		"miniMax": {
+			"entrypoint": "MiniMax Entrypoint"
+		},
+		"moonshot": {
+			"entrypoint": "Moonshot Entrypoint"
+		},
+		"ollama": {
+			"baseUrlPlaceholder": "Default: http://localhost:11434",
+			"apiKeyPlaceholder": "Enter API Key (optional)...",
+			"modelContextWindow": "Model Context Window",
+			"clearSearch": "Clear search"
+		},
+		"openAiCompatibleExtra": {
+			"contextWindowSize": "Context Window Size",
+			"temperature": "Temperature"
+		},
+		"openAiCodex": {
+			"signedIn": "Signed in to OpenAI Codex",
+			"signIn": "Sign in to OpenAI Codex",
+			"signInDescription": "Sign in with your ChatGPT Plus or Pro subscription to use GPT-5 models without an API key.",
+			"signOut": "Sign Out"
+		},
+		"openRouter": {
+			"apiKey": "OpenRouter API Key"
+		},
+		"qwenCode": {
+			"title": "Qwen Code API Configuration",
+			"credsPlaceholder": "~/.qwen/oauth_creds.json"
+		},
+		"qwen": {
+			"apiLine": "Alibaba API Line"
+		},
+		"requesty": {
+			"baseUrlPlaceholder": "Custom base URL"
+		},
+		"sapAiCore": {
+			"clientIdPlaceholder": "Enter AI Core Client Id...",
+			"clientId": "AI Core Client Id",
+			"clientSecretPlaceholder": "Enter AI Core Client Secret..."
+		},
+		"together": {
+			"modelId": "Model ID"
+		},
+		"vsCodeLm": {
+			"copilotExtension": "Copilot extension"
+		},
+		"vercelAIGateway": {
+			"apiKey": "Vercel AI Gateway API Key"
+		},
+		"oca": {
+			"connecting": "Connecting…",
+			"oracleEmployment": "Oracle employment",
+			"oracleEmployeeCheckbox": "I'm an Oracle Employee",
+			"signIn": "Sign in with Oracle Code Assist",
+			"itAdminHint": "Please ask your IT administrator to set up Oracle Code Assist as a model provider. Oracle Employees, please see the",
+			"quickstartGuide": "quickstart guide",
+			"signedIn": "Signed in",
+			"unknownUser": "Unknown User",
+			"logOut": "Log out",
+			"customBaseUrl": "Custom Base URL (optional)",
+			"refreshFailed": "Failed to refresh models. Check your session or network.",
+			"retry": "Retry",
+			"signInAgain": "Sign in again",
+			"feedbackTitle": "Have an idea for Oracle Code Assist?",
+			"provideFeedback": "Provide feedback",
+			"model": "Model",
+			"refreshing": "Refreshing…",
+			"refresh": "Refresh",
+			"lastRefreshedAt": "Last refreshed at {{time}}",
+			"reasoningEffort": "Reasoning Effort",
+			"acknowledgementRequired": "Acknowledgement Required",
+			"disclaimer": "Disclaimer: Prohibited Data Submission",
+			"acknowledge": "I acknowledge and agree"
+		}
+	},
+	"remoteConfig": {
+		"managedByOrg": "This setting is managed by your organization's remote configuration"
+	}
+}

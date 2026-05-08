@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
-import { ThinkingRow } from "./ThinkingRow"
+import { ThinkingRow } from "../ThinkingRow"
 
 describe("ThinkingRow", () => {
 	it("renders streaming title styling and expanded reasoning content", () => {

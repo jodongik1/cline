@@ -1,0 +1,50 @@
+{
+	"viewTitle": "Account",
+	"personal": "Personal",
+	"role": "Role",
+	"dashboard": "Dashboard",
+	"logOut": "Log out",
+	"environment": "Cline Environment",
+	"orgDropdownLockedTooltip": "This cannot be changed while your organization has remote configuration enabled.",
+	"creditBalance": {
+		"label": "Credit Balance",
+		"currentBalance": "CURRENT BALANCE",
+		"addCredits": "Add Credits",
+		"buyCredits": "Buy Credits",
+		"loading": "Loading credits...",
+		"refresh": "Refresh credits",
+		"lastUpdated": "Last updated: {{time}}"
+	},
+	"remoteConfigToggle": {
+		"optOut": "Opt out of remote config"
+	},
+	"signupCta": {
+		"description": "Sign up for an account to get access to the latest models, billing dashboard to view usage and credits, and more upcoming features.",
+		"signUp": "Sign up with Cline",
+		"agreementPrefix": "By continuing, you agree to the ",
+		"termsOfService": "Terms of Service",
+		"agreementMiddle": " and ",
+		"privacyPolicy": "Privacy Policy."
+	},
+	"creditsHistory": {
+		"usageTab": "USAGE HISTORY",
+		"paymentsTab": "PAYMENTS HISTORY",
+		"loading": "Loading...",
+		"date": "Date",
+		"model": "Model",
+		"creditsUsed": "Credits Used",
+		"totalCost": "Total Cost",
+		"credits": "Credits",
+		"noUsageHistory": "No usage history",
+		"noPaymentHistory": "No payment history",
+		"webSearch": "Web Search",
+		"webFetch": "Web Fetch",
+		"webFetchLlm": "Web Fetch (LLM)"
+	},
+	"welcome": {
+		"title": "Get Started with Cline",
+		"description": "Sign in to access your account, manage organizations, and track your usage.",
+		"signIn": "Sign in to Cline",
+		"signingIn": "Signing in..."
+	}
+}

@@ -1,0 +1,101 @@
+{
+	"done": "完成",
+	"cancel": "取消",
+	"save": "保存",
+	"reset": "重置",
+	"refresh": "刷新",
+	"loading": "加载中...",
+	"environmentSuffix": "{{env}} 环境",
+	"notConfigured": "未配置",
+	"enabled": "已启用",
+	"disabled": "已禁用",
+	"close": "关闭",
+	"copy": "复制",
+	"copied": "已复制",
+	"copyCode": "Copy Code",
+	"banner": {
+		"announcements": "Announcements",
+		"dismiss": "Dismiss banner",
+		"previous": "Previous banner",
+		"next": "Next banner"
+	},
+	"checkpoint": {
+		"compare": "Compare",
+		"restore": "Restore",
+		"compareTooltip": "Restores the task and your project's files back to a snapshot taken at this point",
+		"restoreTaskOnly": "Deletes messages after this point (does not affect workspace)",
+		"restoreFilesOnly": "Restores your project's files to a snapshot taken at this point (task may become out of sync)",
+		"revertAndClear": "Revert files and clear messages after this point",
+		"revertFilesOnly": "Revert files to this checkpoint",
+		"clearMessages": "Clear messages after this point",
+		"label": "Checkpoint",
+		"restoredLabel": "Checkpoint (restored)",
+		"restoreFilesAndTask": "Restore Files & Task",
+		"restoreTaskOnlyButton": "Restore Task Only",
+		"restoreFilesOnlyButton": "Restore Files Only",
+		"restoreWorkspaceOnly": "Restore Workspace Only",
+		"restoreTaskAndWorkspace": "Restore Task and Workspace",
+		"moreOptions": "More options"
+	},
+	"mermaid": {
+		"generating": "Generating mermaid diagram..."
+	},
+	"unsafeImage": {
+		"blocked": "External image blocked pending consent",
+		"source": "Source:",
+		"alt": "Alt:",
+		"loadImage": "Load image"
+	},
+	"userEdits": "User Edits",
+	"consoleLogs": "Console Logs",
+	"collapseCodeBlock": "Collapse code block",
+	"expandCodeBlock": "Expand code block",
+	"confirm": "确认",
+	"discard": "放弃",
+	"delete": "删除",
+	"edit": "编辑",
+	"add": "添加",
+	"remove": "移除",
+	"create": "创建",
+	"submit": "提交",
+	"continue": "继续",
+	"back": "返回",
+	"next": "下一步",
+	"yes": "是",
+	"no": "否",
+	"ok": "确定",
+	"unsavedChanges": {
+		"title": "未保存的更改",
+		"description": "您有未保存的更改。确定要放弃吗?",
+		"discardChanges": "放弃更改",
+		"saveAndContinue": "保存并继续"
+	},
+	"telemetryBanner": {
+		"heading": "帮助改进 Cline",
+		"experimentalAccess": "(并访问实验性功能)",
+		"description": "Cline 收集错误和使用数据以帮助修复错误并改进扩展。不会发送任何代码、提示或个人信息。",
+		"settingsPrefix": "您可以在 ",
+		"settingsLink": "设置",
+		"settingsSuffix": " 中关闭此设置。",
+		"closeAriaLabel": "关闭横幅并启用遥测"
+	},
+	"whatsNewModal": {
+		"heading": "🎉 v{{version}} 新功能",
+		"socialIcons": {
+			"x": "在 X 关注我们",
+			"discord": "加入 Discord",
+			"github": "在 GitHub 给我们点星",
+			"reddit": "加入 subreddit",
+			"linkedin": "在 LinkedIn 关注我们"
+		},
+		"starCta": "请通过<1>在 GitHub 给我们点星</1>来支持 Cline。"
+	},
+	"clineKanbanModal": {
+		"title": "介绍 Cline Kanban",
+		"description": "更适合并行运行多个代理和审查差异的 IDE 替代品。启用自动提交并将卡片链接在一起以创建依赖链,自主完成大量工作。",
+		"runInTerminal": "在终端运行",
+		"runningInstall": "正在运行安装命令...",
+		"copyCommand": "复制命令",
+		"doNotShowAgain": "不再显示"
+	}
+}

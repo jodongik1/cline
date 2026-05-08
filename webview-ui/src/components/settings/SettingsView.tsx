@@ -13,6 +13,7 @@ import {
 	Wrench,
 } from "lucide-react"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useEvent } from "react-use"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useClineAuth } from "@/context/ClineAuthContext"
@@ -36,76 +37,33 @@ const IS_DEV = process.env.IS_DEV
 
 // Tab definitions
 type SettingsTabID = "api-config" | "features" | "browser" | "terminal" | "general" | "about" | "debug" | "remote-config"
-interface SettingsTab {
+interface SettingsTabDef {
 	id: SettingsTabID
-	name: string
-	tooltipText: string
-	headerText: string
+	i18nKey: string
 	icon: LucideIcon
 	hidden?: (params?: { activeOrganization: UserOrganization | null }) => boolean
 }
+interface SettingsTab extends SettingsTabDef {
+	name: string
+	tooltipText: string
+	headerText: string
+}
 
-export const SETTINGS_TABS: SettingsTab[] = [
-	{
-		id: "api-config",
-		name: "API Configuration",
-		tooltipText: "API Configuration",
-		headerText: "API Configuration",
-		icon: SlidersHorizontal,
-	},
-	{
-		id: "features",
-		name: "Features",
-		tooltipText: "Feature Settings",
-		headerText: "Feature Settings",
-		icon: CheckCheck,
-	},
-	{
-		id: "browser",
-		name: "Browser",
-		tooltipText: "Browser Settings",
-		headerText: "Browser Settings",
-		icon: SquareMousePointer,
-	},
-	{
-		id: "terminal",
-		name: "Terminal",
-		tooltipText: "Terminal Settings",
-		headerText: "Terminal Settings",
-		icon: SquareTerminal,
-	},
-	{
-		id: "general",
-		name: "General",
-		tooltipText: "General Settings",
-		headerText: "General Settings",
-		icon: Wrench,
-	},
+const TAB_DEFS: ReadonlyArray<SettingsTabDef> = [
+	{ id: "api-config", i18nKey: "apiConfig", icon: SlidersHorizontal },
+	{ id: "features", i18nKey: "features", icon: CheckCheck },
+	{ id: "browser", i18nKey: "browser", icon: SquareMousePointer },
+	{ id: "terminal", i18nKey: "terminal", icon: SquareTerminal },
+	{ id: "general", i18nKey: "general", icon: Wrench },
 	{
 		id: "remote-config",
-		name: "Remote Config",
-		tooltipText: "Remotely configured fields",
-		headerText: "Remote Config",
+		i18nKey: "remote",
 		icon: HardDriveDownload,
 		hidden: ({ activeOrganization } = { activeOrganization: null }) =>
 			!activeOrganization || !isAdminOrOwner(activeOrganization),
 	},
-	{
-		id: "about",
-		name: "About",
-		tooltipText: "About Cline",
-		headerText: "About",
-		icon: Info,
-	},
-	// Only show in dev mode
-	{
-		id: "debug",
-		name: "Debug",
-		tooltipText: "Debug Tools",
-		headerText: "Debug",
-		icon: FlaskConical,
-		hidden: () => !IS_DEV,
-	},
+	{ id: "about", i18nKey: "about", icon: Info },
+	{ id: "debug", i18nKey: "debug", icon: FlaskConical, hidden: () => !IS_DEV },
 ]
 
 type SettingsViewProps = {
@@ -113,24 +71,40 @@ type SettingsViewProps = {
 	targetSection?: string
 }
 
-// Helper to render section header - moved outside component for better performance
-const renderSectionHeader = (tabId: string) => {
-	const tab = SETTINGS_TABS.find((t) => t.id === tabId)
-	if (!tab) {
-		return null
-	}
-
-	return (
-		<SectionHeader>
-			<div className="flex items-center gap-2">
-				<tab.icon className="w-4" />
-				<div>{tab.headerText}</div>
-			</div>
-		</SectionHeader>
-	)
-}
-
 const SettingsView = ({ onDone, targetSection }: SettingsViewProps) => {
+	const { t } = useTranslation("settings")
+
+	const SETTINGS_TABS: SettingsTab[] = useMemo(
+		() =>
+			TAB_DEFS.map((def) => ({
+				...def,
+				name: t(`tabs.${def.i18nKey}.name`),
+				tooltipText: t(`tabs.${def.i18nKey}.tooltip`),
+				headerText: t(`tabs.${def.i18nKey}.header`),
+			})),
+		[t],
+	)
+
+	// Helper to render section header — depends on translated SETTINGS_TABS
+	const renderSectionHeader = useCallback(
+		(tabId: string) => {
+			const tab = SETTINGS_TABS.find((t) => t.id === tabId)
+			if (!tab) {
+				return null
+			}
+
+			return (
+				<SectionHeader>
+					<div className="flex items-center gap-2">
+						<tab.icon className="w-4" />
+						<div>{tab.headerText}</div>
+					</div>
+				</SectionHeader>
+			)
+		},
+		[SETTINGS_TABS],
+	)
+
 	// Memoize to avoid recreation
 	const TAB_CONTENT_MAP: Record<SettingsTabID, React.FC<any>> = useMemo(
 		() => ({
@@ -149,7 +123,7 @@ const SettingsView = ({ onDone, targetSection }: SettingsViewProps) => {
 	const { version, environment, settingsInitialModelTab } = useExtensionState()
 	const { activeOrganization } = useClineAuth()
 
-	const [activeTab, setActiveTab] = useState<string>(targetSection || SETTINGS_TABS[0].id)
+	const [activeTab, setActiveTab] = useState<string>(targetSection || TAB_DEFS[0].id)
 
 	// Optimized message handler with early returns
 	const handleMessage = useCallback((event: MessageEvent) => {
@@ -169,7 +143,7 @@ const SettingsView = ({ onDone, targetSection }: SettingsViewProps) => {
 		}
 
 		// Check if valid tab ID
-		if (SETTINGS_TABS.some((tab) => tab.id === tabId)) {
+		if (TAB_DEFS.some((tab) => tab.id === tabId)) {
 			setActiveTab(tabId)
 			return
 		}
@@ -211,7 +185,7 @@ const SettingsView = ({ onDone, targetSection }: SettingsViewProps) => {
 
 	// Memoized tab item renderer
 	const renderTabItem = useCallback(
-		(tab: (typeof SETTINGS_TABS)[0]) => {
+		(tab: SettingsTab) => {
 			return (
 				<TabTrigger className="flex justify-baseline" data-testid={`tab-${tab.id}`} key={tab.id} value={tab.id}>
 					<Tooltip key={tab.id}>
@@ -254,11 +228,11 @@ const SettingsView = ({ onDone, targetSection }: SettingsViewProps) => {
 		}
 
 		return <Component {...props} />
-	}, [activeTab, handleResetState, settingsInitialModelTab, version])
+	}, [activeTab, handleResetState, settingsInitialModelTab, version, renderSectionHeader, TAB_CONTENT_MAP])
 
 	return (
 		<Tab>
-			<ViewHeader environment={environment} onDone={onDone} title="Settings" />
+			<ViewHeader environment={environment} onDone={onDone} title={t("viewTitle")} />
 
 			<div className="flex flex-1 overflow-hidden">
 				<TabList

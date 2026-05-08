@@ -3,6 +3,7 @@ import { CreateWorktreeRequest, SwitchWorktreeRequest } from "@shared/proto/clin
 import { VSCodeButton, VSCodeTextField } from "@vscode/webview-ui-toolkit/react"
 import { AlertCircle, AlertTriangle, Loader2, X } from "lucide-react"
 import { memo, useCallback, useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { WorktreeServiceClient } from "@/services/grpc-client"
 
 interface CreateWorktreeModalProps {
@@ -15,6 +16,7 @@ interface CreateWorktreeModalProps {
 }
 
 const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess }: CreateWorktreeModalProps) => {
+	const { t } = useTranslation("worktrees")
 	const [newWorktreePath, setNewWorktreePath] = useState("")
 	const [newBranchName, setNewBranchName] = useState("")
 	const [isCreating, setIsCreating] = useState(false)
@@ -88,22 +90,20 @@ const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess
 				onClose()
 			}
 		} catch (err) {
-			setCreateError(err instanceof Error ? err.message : "Failed to create worktree")
+			setCreateError(err instanceof Error ? err.message : t("create.failedFallback"))
 		} finally {
 			setIsCreating(false)
 		}
-	}, [newWorktreePath, newBranchName, openAfterCreate, onSuccess, onClose])
+	}, [newWorktreePath, newBranchName, openAfterCreate, onSuccess, onClose, t])
 
 	if (!open) {
 		return null
 	}
 
-	const title = openAfterCreate ? "New Worktree" : "Create New Worktree"
-	const buttonText = openAfterCreate ? "Create & Open" : "Create Worktree"
-	const creatingText = openAfterCreate ? "Creating & Opening..." : "Creating..."
-	const description = openAfterCreate
-		? "This will create a copy of your project on a new branch and open in a separate window."
-		: "This will create a copy of your project on a new branch."
+	const title = openAfterCreate ? t("create.titleAndOpen") : t("create.title")
+	const buttonText = openAfterCreate ? t("create.buttonAndOpen") : t("create.button")
+	const creatingText = openAfterCreate ? t("create.creatingAndOpening") : t("create.creating")
+	const description = openAfterCreate ? t("create.descriptionAndOpen") : t("create.description")
 
 	return (
 		<div
@@ -129,29 +129,29 @@ const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess
 						style={{ backgroundColor: "var(--vscode-inputValidation-warningBackground)" }}>
 						<AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5 text-[var(--vscode-editorWarning-foreground)]" />
 						<p className="text-xs text-[var(--vscode-foreground)] m-0">
-							No .worktreeinclude detected.{" "}
+							{t("create.noWorktreeIncludePrefix")}{" "}
 							<a
 								className="text-[var(--vscode-textLink-foreground)] hover:text-[var(--vscode-textLink-activeForeground)]"
 								href="https://docs.cline.bot/features/worktrees#worktreeinclude"
 								rel="noopener noreferrer"
 								style={{ fontSize: "inherit" }}
 								target="_blank">
-								Learn more
+								{t("learnMore")}
 							</a>
 						</p>
 					</div>
 				)}
 				<div className="flex flex-col">
 					<div>
-						<label className="block text-sm font-medium mb-1">Branch Name *</label>
+						<label className="block text-sm font-medium mb-1">{t("create.branchNameLabel")}</label>
 						<VSCodeTextField
 							className="w-full"
 							onInput={(e) => setNewBranchName((e.target as HTMLInputElement).value)}
-							placeholder="feature/my-feature"
+							placeholder={t("create.branchNamePlaceholder")}
 							value={newBranchName}>
 							{newBranchName && (
 								<div
-									aria-label="Clear"
+									aria-label={t("create.clearAriaLabel")}
 									className="input-icon-button codicon codicon-close"
 									onClick={() => setNewBranchName("")}
 									slot="end"
@@ -164,20 +164,18 @@ const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess
 								/>
 							)}
 						</VSCodeTextField>
-						<p className="text-xs text-[var(--vscode-descriptionForeground)] mt-1">
-							Your new copy will be checked out to this branch.
-						</p>
+						<p className="text-xs text-[var(--vscode-descriptionForeground)] mt-1">{t("create.branchNameHint")}</p>
 					</div>
 					<div>
-						<label className="block text-sm font-medium mb-1">Folder Path *</label>
+						<label className="block text-sm font-medium mb-1">{t("create.folderPathLabel")}</label>
 						<VSCodeTextField
 							className="w-full"
 							onInput={(e) => setNewWorktreePath((e.target as HTMLInputElement).value)}
-							placeholder="../my-feature-worktree"
+							placeholder={t("create.folderPathPlaceholder")}
 							value={newWorktreePath}>
 							{newWorktreePath && (
 								<div
-									aria-label="Clear"
+									aria-label={t("create.clearAriaLabel")}
 									className="input-icon-button codicon codicon-close"
 									onClick={() => setNewWorktreePath("")}
 									slot="end"
@@ -190,9 +188,7 @@ const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess
 								/>
 							)}
 						</VSCodeTextField>
-						<p className="text-xs text-[var(--vscode-descriptionForeground)] mt-1">
-							Where the project will be copied for the worktree.
-						</p>
+						<p className="text-xs text-[var(--vscode-descriptionForeground)] mt-1">{t("create.folderPathHint")}</p>
 					</div>
 					{createError && (
 						<div className="flex items-start gap-2 p-3 rounded bg-[var(--vscode-inputValidation-errorBackground)] border border-[var(--vscode-inputValidation-errorBorder)]">
@@ -207,7 +203,7 @@ const CreateWorktreeModal = ({ open, onClose, openAfterCreate = false, onSuccess
 							{isLoadingDefaults ? (
 								<>
 									<Loader2 className="w-4 h-4 mr-1 animate-spin" />
-									Loading...
+									{t("create.loading")}
 								</>
 							) : isCreating ? (
 								<>

@@ -1,7 +1,7 @@
 import type { ClineMessage } from "@shared/ExtensionMessage"
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
-import ErrorRow from "./ErrorRow"
+import ErrorRow from "../ErrorRow"
 
 // Mock the auth context
 vi.mock("@/context/ClineAuthContext", () => ({
@@ -20,7 +20,7 @@ vi.mock("@/components/chat/CreditLimitError", () => ({
 }))
 
 // Mock ClineError
-vi.mock("../../../../src/services/error/ClineError", () => ({
+vi.mock("../../../../../src/services/error/ClineError", () => ({
 	ClineError: {
 		parse: vi.fn(),
 	},
@@ -88,7 +88,7 @@ describe("ErrorRow", () => {
 				},
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(<ErrorRow apiRequestFailedMessage="Insufficient credits error" errorType="error" message={mockMessage} />)
@@ -106,7 +106,7 @@ describe("ErrorRow", () => {
 				},
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(<ErrorRow apiRequestFailedMessage="Rate limit exceeded" errorType="error" message={mockMessage} />)
@@ -121,7 +121,7 @@ describe("ErrorRow", () => {
 				isErrorType: vi.fn((type) => type === "quotaexceeded"),
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(<ErrorRow apiRequestFailedMessage="The message" errorType="error" message="" />)
@@ -136,7 +136,7 @@ describe("ErrorRow", () => {
 				_error: {},
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(<ErrorRow apiRequestFailedMessage="Authentication failed" errorType="error" message={mockMessage} />)
@@ -153,7 +153,7 @@ describe("ErrorRow", () => {
 				_error: {},
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(
@@ -179,7 +179,7 @@ describe("ErrorRow", () => {
 				_error: {},
 			}
 
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(mockClineError as any)
 
 			render(<ErrorRow apiReqStreamingFailedMessage="Streaming failed" errorType="error" message={mockMessage} />)
@@ -188,7 +188,7 @@ describe("ErrorRow", () => {
 		})
 
 		it("falls back to regular error message when ClineError.parse returns null", async () => {
-			const { ClineError } = await import("../../../../src/services/error/ClineError")
+			const { ClineError } = await import("../../../../../src/services/error/ClineError")
 			vi.mocked(ClineError.parse).mockReturnValue(undefined)
 
 			render(<ErrorRow apiRequestFailedMessage="Some API error" errorType="error" message={mockMessage} />)

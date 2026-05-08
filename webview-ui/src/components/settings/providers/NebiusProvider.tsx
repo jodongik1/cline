@@ -1,5 +1,6 @@
 import { nebiusModels } from "@shared/api"
 import { Mode } from "@shared/storage/types"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { ApiKeyField } from "../common/ApiKeyField"
 import { ModelInfoView } from "../common/ModelInfoView"
@@ -20,6 +21,7 @@ interface NebiusProviderProps {
  * The Nebius AI Studio provider configuration component
  */
 export const NebiusProvider = ({ showModelOptions, isPopup, currentMode }: NebiusProviderProps) => {
+	const { t } = useTranslation("settings")
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange, handleModeFieldChange } = useApiConfigurationHandlers()
 
@@ -38,7 +40,7 @@ export const NebiusProvider = ({ showModelOptions, isPopup, currentMode }: Nebiu
 			{showModelOptions && (
 				<>
 					<ModelSelector
-						label="Model"
+						label={t("apiOptions.model")}
 						models={nebiusModels}
 						onChange={(e: any) =>
 							handleModeFieldChange(

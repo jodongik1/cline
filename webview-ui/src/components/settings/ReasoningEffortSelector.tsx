@@ -1,5 +1,6 @@
 import { isOpenaiReasoningEffort, Mode, OPENAI_REASONING_EFFORT_OPTIONS, OpenaiReasoningEffort } from "@shared/storage/types"
 import { memo } from "react"
+import { useTranslation } from "react-i18next"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -16,11 +17,12 @@ interface ReasoningEffortSelectorProps {
 
 const ReasoningEffortSelector = ({
 	currentMode,
-	label = "Reasoning Effort",
-	description = "Higher effort improves depth, but uses more tokens.",
+	label,
+	description,
 	allowedEfforts = OPENAI_REASONING_EFFORT_OPTIONS,
 	defaultEffort = "medium",
 }: ReasoningEffortSelectorProps) => {
+	const { t } = useTranslation("settings")
 	const { apiConfiguration } = useExtensionState()
 	const { handleModeFieldChange } = useApiConfigurationHandlers()
 	const modeFields = getModeSpecificFields(apiConfiguration, currentMode)
@@ -29,9 +31,12 @@ const ReasoningEffortSelector = ({
 			? modeFields.reasoningEffort
 			: defaultEffort
 
+	const resolvedLabel = label ?? t("reasoning.label")
+	const resolvedDescription = description ?? t("reasoning.description")
+
 	return (
 		<div style={{ marginTop: 10, marginBottom: 5 }}>
-			<Label className="text-xs font-medium">{label}</Label>
+			<Label className="text-xs font-medium">{resolvedLabel}</Label>
 			<Select
 				onValueChange={(value) =>
 					handleModeFieldChange({ plan: "planModeReasoningEffort", act: "actModeReasoningEffort" }, value, currentMode)
@@ -43,7 +48,9 @@ const ReasoningEffortSelector = ({
 				<SelectContent>
 					{allowedEfforts.map((effort) => (
 						<SelectItem key={effort} value={effort}>
-							{effort.charAt(0).toUpperCase() + effort.slice(1)}
+							{t(`reasoning.levels.${effort}` as const, {
+								defaultValue: effort.charAt(0).toUpperCase() + effort.slice(1),
+							})}
 						</SelectItem>
 					))}
 				</SelectContent>
@@ -55,7 +62,7 @@ const ReasoningEffortSelector = ({
 					marginBottom: 0,
 					color: "var(--vscode-descriptionForeground)",
 				}}>
-				{description}
+				{resolvedDescription}
 			</p>
 		</div>
 	)

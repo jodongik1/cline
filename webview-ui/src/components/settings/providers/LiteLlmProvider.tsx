@@ -4,6 +4,7 @@ import { Mode } from "@shared/storage/types"
 import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
 import { RefreshCwIcon } from "lucide-react"
 import { useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { ModelsServiceClient } from "@/services/grpc-client"
 import { DebouncedTextField } from "../common/DebouncedTextField"
@@ -24,6 +25,7 @@ interface LiteLlmProviderProps {
 }
 
 export const LiteLlmProvider = ({ showModelOptions, isPopup, currentMode }: LiteLlmProviderProps) => {
+	const { t } = useTranslation("settings")
 	const { apiConfiguration, remoteConfigSettings, liteLlmModels, refreshLiteLlmModels } = useExtensionState()
 	const { handleModeFieldsChange } = useApiConfigurationHandlers()
 
@@ -98,11 +100,11 @@ export const LiteLlmProvider = ({ showModelOptions, isPopup, currentMode }: Lite
 							}),
 						)
 					}}
-					placeholder="Default: noop"
+					placeholder={t("providers.liteLlm.modelPlaceholder")}
 					style={{ width: "100%" }}
 					type="password">
 					<div className="flex items-center gap-2 mb-1">
-						<span style={{ fontWeight: 500 }}>API Key</span>
+						<span style={{ fontWeight: 500 }}>{t("providers.liteLlm.apiKey")}</span>
 						{remoteConfigSettings?.configuredApiKeys?.litellm && <LockIcon />}
 					</div>
 				</DebouncedTextField>
@@ -110,10 +112,10 @@ export const LiteLlmProvider = ({ showModelOptions, isPopup, currentMode }: Lite
 			{showModelOptions && (
 				<>
 					<ModelAutocomplete
-						label="Model"
+						label={t("apiOptions.model")}
 						models={liteLlmModels}
 						onChange={handleModelChange}
-						placeholder="Search or enter a custom model ID..."
+						placeholder={t("apiOptions.searchOrCustomModel")}
 						selectedModelId={selectedModelId}
 					/>
 					<VSCodeButton

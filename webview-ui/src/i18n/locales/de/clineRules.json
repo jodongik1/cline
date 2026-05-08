@@ -1,0 +1,93 @@
+{
+	"manageTooltip": "Manage Cline Rules & Workflows",
+	"hideAriaLabel": "Hide Cline Rules & Workflows",
+	"showAriaLabel": "Show Cline Rules & Workflows",
+	"tabs": {
+		"rules": "Rules",
+		"workflows": "Workflows",
+		"hooks": "Hooks",
+		"skills": "Skills"
+	},
+	"sections": {
+		"enterpriseRules": "Enterprise Rules",
+		"globalRules": "Global Rules",
+		"workspaceRules": "Workspace Rules",
+		"enterpriseWorkflows": "Enterprise Workflows",
+		"globalWorkflows": "Global Workflows",
+		"workspaceWorkflows": "Workspace Workflows",
+		"enterpriseSkills": "Enterprise Skills",
+		"globalSkills": "Global Skills",
+		"workspaceSkills": "Workspace Skills",
+		"globalHooks": "Global Hooks",
+		"workspaceHooks": "Workspace Hooks",
+		"workspaceHooksPath": "{{workspace}}/.clinerules/hooks/",
+		"remoteRules": "Remote Rules",
+		"remoteWorkflows": "Remote Workflows"
+	},
+	"banners": {
+		"orgManagesRules": "Your organization manages some rules",
+		"orgManagesWorkflows": "Your organization manages some workflows",
+		"windowsHooksWarning": "Hook toggling is not yet supported on Windows in this foundation PR. Hooks can be created, edited, and deleted, and execute whenever the hook file exists. Coming next: JSON-backed hook enabled/disabled state across platforms."
+	},
+	"descriptions": {
+		"rulesPrefix": "Rules allow you to provide Cline with system-level guidance. Think of them as a persistent way to include context and preferences for your projects or globally for every conversation. ",
+		"workflows": "Workflows allow you to define a series of steps to guide Cline through a repetitive set of tasks, such as deploying a service or submitting a PR. To invoke a workflow, type <1>/workflow-name</1> in the chat. <3>Docs</3>",
+		"skills": "Skills are reusable instruction sets that Cline can activate on-demand. When a task matches a skill's description, Cline uses the <1>use_skill</1> tool to load the full instructions.",
+		"hooksWindows": "On Windows, hooks execute whenever the hook file exists. ",
+		"hooksUnix": "Toggle to enable/disable (chmod +x/-x). ",
+		"hooksGeneric": "Hooks allow you to execute custom scripts at specific points in Cline's execution lifecycle, enabling automation and integration with external tools.",
+		"docs": "Docs"
+	},
+	"newRule": {
+		"placeholder": "Rule filename",
+		"create": "Create",
+		"creating": "Creating..."
+	},
+	"empty": {
+		"rules": "No rules yet",
+		"workflows": "No workflows yet",
+		"hooks": "No hooks yet",
+		"skills": "No skills yet"
+	},
+	"actions": {
+		"open": "Open",
+		"delete": "Delete",
+		"toggle": "Toggle",
+		"edit": "Edit"
+	},
+	"hooks": {
+		"editAriaLabel": "Edit hook file",
+		"editTitle": "Edit hook file",
+		"deleteAriaLabel": "Delete hook file",
+		"deleteTitle": "Delete hook file",
+		"windowsToggleDisabled": "Hook toggling is not yet supported on Windows in this foundation PR. Hooks execute when the hook file exists."
+	},
+	"rules": {
+		"viewFile": "View {{ruleType}} file",
+		"editFile": "Edit {{ruleType}} file",
+		"deleteFile": "Delete {{ruleType}} file",
+		"viewFileReadOnly": "View {{ruleType}} file (read-only)",
+		"requiredCannotDisable": "This rule is required and cannot be disabled"
+	},
+	"newRuleRow": {
+		"selectHookType": "Select hook type to create",
+		"hookSelectDescription": "Choose a hook type to create. Hooks execute at specific points in Cline's lifecycle. Available: {{names}}",
+		"allHooksCreated": "All hooks created",
+		"newHook": "New hook...",
+		"newWorkflowFile": "New workflow file...",
+		"newSkill": "New skill...",
+		"newRuleFile": "New rule file...",
+		"createSkill": "Create skill",
+		"createFile": "Create file",
+		"placeholders": {
+			"workflowExpanded": "workflow-name (.md, .txt, or no extension)",
+			"skillExpanded": "skill-name (letters, numbers, dashes, underscores)",
+			"ruleExpanded": "rule-name (.md, .txt, or no extension)"
+		},
+		"errors": {
+			"failedCreateSkill": "Failed to create skill",
+			"invalidExtension": "Only .md, .txt, or no file extension allowed"
+		}
+	},
+	"hooksDisabled": "Hooks are disabled. Enable them in Settings → Features → Hooks."
+}

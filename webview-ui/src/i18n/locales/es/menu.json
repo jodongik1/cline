@@ -1,0 +1,24 @@
+{
+	"navbar": {
+		"chat": {
+			"name": "Chat",
+			"tooltip": "New Task"
+		},
+		"mcp": {
+			"name": "MCP",
+			"tooltip": "MCP Servers"
+		},
+		"history": {
+			"name": "History",
+			"tooltip": "History"
+		},
+		"account": {
+			"name": "Account",
+			"tooltip": "Account"
+		},
+		"settings": {
+			"name": "Settings",
+			"tooltip": "Settings"
+		}
+	}
+}

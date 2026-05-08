@@ -1,0 +1,424 @@
+{
+	"errorBoundary": {
+		"defaultTitle": "Something went wrong displaying this content",
+		"defaultBody": "Error: {{message}}"
+	},
+	"errorRow": {
+		"loggedOutPrompt": "Whoops looks like you're logged out – click below to sign in",
+		"signInToCline": "Sign in to Cline",
+		"requestId": "Request ID: {{requestId}}",
+		"clickRetry": "(Click \"Retry\" below)",
+		"diffMismatch": "The model used search patterns that don't match anything in the file. Retrying...",
+		"clineignoreBlockedPrefix": "Cline tried to access ",
+		"clineignoreBlockedMiddle": " which is blocked by the ",
+		"clineignoreBlockedSuffix": " file.",
+		"clineignoreFile": ".clineignore",
+		"powershellIssuePrefix": "It seems like you're having Windows PowerShell issues, please see this ",
+		"powershellTroubleshootingGuide": "troubleshooting guide",
+		"powershellSuffix": "."
+	},
+	"creditLimitError": {
+		"defaultMessage": "You have run out of credits.",
+		"currentBalance": "Current Balance",
+		"totalSpent": "Total Spent",
+		"totalPromotions": "Total Promotions",
+		"buyCredits": "Buy Credits",
+		"retryRequest": "Retry Request"
+	},
+	"spendLimitError": {
+		"limitReached": "${{limit}} {{period}} limit has been reached.",
+		"usageLabel": "{{period}} usage",
+		"usageGenericLabel": "Usage",
+		"resetsLabel": "Resets",
+		"limitsByOrg": "Limits set by your organization.",
+		"sending": "Sending…",
+		"requestSent": "Request Sent",
+		"requestIncrease": "Request Increase"
+	},
+	"completionOutputRow": {
+		"taskCompleted": "Task Completed",
+		"viewChanges": "View Changes",
+		"explainChanges": "Explain Changes",
+		"explaining": "Explaining..."
+	},
+	"commandOutputRow": {
+		"running": "Running",
+		"pending": "Pending",
+		"completed": "Completed",
+		"skipped": "Skipped",
+		"cancel": "cancel",
+		"stop": "stop",
+		"vscodeStopHint": "This command is running in the VSCode terminal. You can manually stop it using Ctrl+C in the terminal, or switch to Background Execution mode in settings for cancellable commands.",
+		"requiresApproval": "The model has determined this command requires explicit approval.",
+		"loggingTo": "📋 Output is being logged to:",
+		"clickToOpen": "Click to open: {{path}}"
+	},
+	"thinking": {
+		"defaultTitle": "Thinking"
+	},
+	"featureTip": {
+		"label": "Tip:",
+		"tips": {
+			"doubleCheck": "Enable \"Double-Check Completion\" in settings to have Cline verify its work before finishing a task.",
+			"clinerules": "Add a .clinerules file to your project root to give Cline project-specific instructions.",
+			"planMode": "Switch to Plan Mode to discuss and plan an approach before Cline takes action.",
+			"atMention": "Use @ in the chat input to add files, folders, or URLs as context for your task.",
+			"mcp": "Set up MCP Servers to give Cline access to external tools and APIs.",
+			"checkpoints": "Cline creates checkpoints after changes — you can always restore to a previous state.",
+			"compact": "Use /compact to condense long conversations and free up context window space.",
+			"autoApprove": "Enable auto-approve for read-only tools like file reads to speed up exploration.",
+			"quote": "Use the quote button to select text from Cline's response and reference it in your reply.",
+			"images": "You can drag and drop images into the chat to share screenshots with Cline.",
+			"browse": "Cline can browse websites — ask it to test your local dev server in the browser.",
+			"reportBug": "Use /reportbug to quickly file a GitHub issue with diagnostic context included.",
+			"disableTips": "You can disable these tips in Settings → Features → \"Feature Tips\"."
+		}
+	},
+	"slashCommandMenu": {
+		"defaultCommands": "Default Commands",
+		"workflowCommands": "Workflow Commands",
+		"mcpPrompts": "MCP Prompts",
+		"noMatching": "No matching commands found",
+		"ariaLabel": "Slash commands"
+	},
+	"quoteButton": {
+		"selection": "Quote selection",
+		"selectionTitle": "Quote selection in reply"
+	},
+	"quotedMessagePreview": {
+		"removeQuote": "Remove quote",
+		"dismissQuote": "Dismiss quote"
+	},
+	"reportBugPreview": {
+		"removeReport": "Remove bug report",
+		"defaultTitle": "Bug Report",
+		"whatHappened": "What Happened?",
+		"stepsToReproduce": "Steps to Reproduce",
+		"apiOutput": "Relevant API Request Output",
+		"providerModel": "Provider/Model",
+		"operatingSystem": "Operating System",
+		"systemInfo": "System Info",
+		"clineVersion": "Cline Version",
+		"additionalContext": "Additional Context"
+	},
+	"newTaskPreview": {
+		"removeTask": "Remove new task preview",
+		"taskLabel": "Task"
+	},
+	"taskFeedback": {
+		"helpful": "This was helpful",
+		"notHelpful": "This wasn't helpful"
+	},
+	"userMessage": {
+		"restoreAll": "Restore All",
+		"restoreChat": "Restore Chat",
+		"restoreAllTitle": "Restore both the chat and workspace files to this checkpoint and send your edited message",
+		"restoreChatTitle": "Restore just the chat to this checkpoint and send your edited message"
+	},
+	"hookMessage": {
+		"hookExecuted": "Hook executed",
+		"hookFailed": "Hook failed",
+		"label": "Hook:",
+		"running": "Running",
+		"failed": "Failed",
+		"aborted": "Aborted",
+		"completed": "Completed",
+		"unknown": "Unknown",
+		"cancel": "Cancel",
+		"exitCode": "(exit: {{code}})"
+	},
+	"errorBlockTitle": {
+		"apiRequestEllipsis": "API Request...",
+		"apiRequestCancelled": "API Request Cancelled",
+		"apiRequestFailed": "API Request Failed",
+		"apiRequest": "API Request",
+		"creditLimitReached": "Credit Limit Reached",
+		"spendLimitReached": "Spend Limit Reached"
+	},
+	"requestStart": {
+		"thinking": "Thinking",
+		"thinkingEllipsis": "Thinking...",
+		"sending": "Sending",
+		"reading": "Reading {{path}}...",
+		"exploring": "Exploring {{path}}/...",
+		"searching": "Searching {{query}}...",
+		"analyzing": "Analyzing {{path}}/..."
+	},
+	"chatTextArea": {
+		"placeholder": "Type your task here...",
+		"sendButton": "Send message",
+		"stopButton": "Stop",
+		"addContext": "Add Context",
+		"addFilesImages": "Add Files & Images",
+		"openApiSettings": "Open API Settings",
+		"selectFiles": "Select files",
+		"attach": "Attach",
+		"planModeLabel": "Plan",
+		"actModeLabel": "Act",
+		"imageDimensionsExceed": "Image dimensions exceed 7500px",
+		"unsupportedFiles": "Files other than images are currently disabled",
+		"actModeTooltip": "In Act mode, Cline will complete the task immediately",
+		"planModeTooltip": "In Plan mode, Cline will gather information to architect a plan"
+	},
+	"scrollToBottom": "Scroll to bottom",
+	"scrollToTop": "Scroll to top",
+	"actionButtons": {
+		"retry": "Retry",
+		"startNewTask": "Start New Task",
+		"proceedAnyways": "Proceed Anyways",
+		"approve": "Approve",
+		"reject": "Reject",
+		"save": "Save",
+		"runCommand": "Run Command",
+		"proceedWhileRunning": "Proceed While Running",
+		"resumeTask": "Resume Task",
+		"startNewTaskWithContext": "Start New Task with Context",
+		"condenseConversation": "Condense Conversation",
+		"reportGithubIssue": "Report GitHub issue",
+		"cancel": "Cancel"
+	},
+	"chatRow": {
+		"clineHavingTrouble": "Cline is having trouble...",
+		"mcpUseTool": "Cline wants to use a tool on the <1>{{serverName}}</1> MCP server:",
+		"mcpAccessResource": "Cline wants to access a resource on the <1>{{serverName}}</1> MCP server:",
+		"executeCommand": "Cline wants to execute this command:",
+		"hasQuestion": "Cline has a question:",
+		"creatingPatches": "Cline is creating patches to edit this file:",
+		"wantsToEdit": "Cline wants to edit this file:",
+		"wantsToDelete": "Cline wants to delete this file:",
+		"wantsToCreate": "Cline wants to create a new file:",
+		"wantsToRead": "Cline wants to read this file:",
+		"wantsViewTopLevel": "Cline wants to view the top level files in this directory:",
+		"wantsViewRecursive": "Cline wants to recursively view all files in this directory:",
+		"wantsViewDefinitions": "Cline wants to view source code definition names used in this directory:",
+		"isCondensing": "Cline is condensing the conversation:",
+		"wantsFetchUrl": "Cline wants to fetch content from this URL:",
+		"wantsSearchWeb": "Cline wants to search the web for:",
+		"loadedSkill": "Cline loaded the skill:",
+		"wantsStartNewTask": "Cline wants to start a new task:",
+		"wantsCondense": "Cline wants to condense your conversation:",
+		"wantsCreateGithubIssue": "Cline wants to create a Github issue:",
+		"taskCompleted": "Task Completed",
+		"arguments": "Arguments",
+		"shellIntegration": {
+			"unavailable": "Shell Integration Unavailable",
+			"unavailableBodyPrefix": "Cline may have trouble viewing the command's output. Please update VSCode (",
+			"unavailableBodyMiddle": " → \"Update\") and make sure you're using a supported shell: zsh, bash, fish, or PowerShell (",
+			"unavailableBodySuffix": " → \"Terminal: Select Default Profile\").",
+			"stillHavingTrouble": "Still having trouble?",
+			"issuesTitle": "Shell integration issues",
+			"issuesBody": "Since you're experiencing repeated shell integration issues, we recommend switching to Background Terminal mode for better reliability.",
+			"backgroundTerminalEnabled": "Background Terminal Enabled",
+			"enableBackgroundTerminalRecommended": "Enable Background Terminal (Recommended)"
+		},
+		"autoRetry": {
+			"failed": "Auto-Retry Failed",
+			"inProgress": "Auto-Retry in Progress",
+			"failedBody": "Auto-retry failed after {{count}} attempts. Manual intervention required.",
+			"retryingProgress": "Attempt {{attempt}} of {{maxAttempts}} - Retrying in {{delaySeconds}} seconds..."
+		}
+	},
+	"chatView": {
+		"emptyState": "Start a new task by typing in the chat below.",
+		"resumeTask": "Resume Task",
+		"resumeCompletedTask": "Start New Task with Context",
+		"approve": "Approve",
+		"reject": "Reject",
+		"retry": "Retry",
+		"proceed": "Proceed",
+		"saveChanges": "Save Changes",
+		"yesButton": "Yes",
+		"noButton": "No"
+	},
+	"contextMenu": {
+		"problems": "Problems",
+		"terminal": "Terminal",
+		"gitChanges": "Git Changes",
+		"files": "Files",
+		"folders": "Folders",
+		"url": "URL",
+		"pasteUrl": "Paste URL to fetch contents",
+		"noResults": "No results found",
+		"searching": "Searching...",
+		"gitCommits": "Git Commits",
+		"addFile": "Add File",
+		"addFolder": "Add Folder",
+		"contextMentionsAriaLabel": "Context mentions"
+	},
+	"autoApprove": {
+		"title": "Auto-approve:",
+		"yoloLabel": "Auto-approve: YOLO",
+		"yoloEnabledPrefix": "YOLO mode is enabled. ",
+		"yoloDisableLink": "Disable it in Settings",
+		"yoloDisableSuffix": ".",
+		"openSettingsAriaLabel": "Open auto-approve settings",
+		"closeSettingsAriaLabel": "Close auto-approve settings",
+		"enabled": "{{count}} enabled",
+		"manage": "Manage",
+		"all": "All",
+		"none": "None",
+		"description": "Let Cline take these actions without asking for approval. ",
+		"docs": "Docs",
+		"enableNotifications": "Enable notifications",
+		"notificationsHint": "Notifications may show abbreviated tool details for safety and privacy.",
+		"actions": {
+			"readFiles": {
+				"label": "Read project files",
+				"shortName": "Read"
+			},
+			"readFilesExternally": {
+				"label": "Read all files",
+				"shortName": "Read (all)"
+			},
+			"editFiles": {
+				"label": "Edit project files",
+				"shortName": "Edit"
+			},
+			"editFilesExternally": {
+				"label": "Edit all files",
+				"shortName": "Edit (all)"
+			},
+			"executeSafeCommands": {
+				"label": "Execute safe commands",
+				"shortName": "Safe Commands"
+			},
+			"executeAllCommands": {
+				"label": "Execute all commands",
+				"shortName": "All Commands"
+			},
+			"useBrowser": {
+				"label": "Use the browser",
+				"shortName": "Browser"
+			},
+			"useMcp": {
+				"label": "Use MCP servers",
+				"shortName": "MCP"
+			},
+			"enableNotifications": {
+				"label": "Enable notifications",
+				"shortName": "Notifications"
+			}
+		}
+	},
+	"taskHeader": {
+		"task": "Task",
+		"tokens": "Tokens",
+		"cost": "Cost",
+		"contextWindow": "Context Window",
+		"contextWindowTitle": "Context Window",
+		"newTask": "New Task",
+		"showFullTask": "Show Full Task",
+		"hideFullTask": "Hide Full Task",
+		"collapseTask": "Collapse task header",
+		"expandTask": "Expand task header",
+		"compactPrompt": "Compact the current task?",
+		"keepTaskTitle": "No, keep the task as is",
+		"compactTaskTitle": "Yes, compact the task",
+		"currentTokensTitle": "Current tokens used in this request",
+		"contextWindowProgressAriaLabel": "Context window usage progress",
+		"maxContextWindowTitle": "Maximum context window size for this model",
+		"noTokenUsage": "No token usage data available",
+		"autoCondenseTitle": "Auto Condense Threshold",
+		"autoCondenseDescription1": "Click on the context window bar to set a new threshold.",
+		"autoCondenseDescription2": "When the context window usage exceeds this threshold, the task will be automatically condensed.",
+		"used": "Used:",
+		"total": "Total:",
+		"remaining": "Remaining:",
+		"tokenUsageTitle": "Token Usage",
+		"promptTokens": "Prompt Tokens",
+		"completionTokens": "Completion Tokens",
+		"cacheWrites": "Cache Writes",
+		"cacheReads": "Cache Reads",
+		"checkpoint": {
+			"disable": "Disable Checkpoints",
+			"seeInstructions": "See instructions"
+		},
+		"focusChain": {
+			"completed": "All tasks have been completed!",
+			"todoListLabel": "To-Do list",
+			"newSteps": "New steps will be generated if you continue the task",
+			"clickToEdit": "Click to edit to-do list in file",
+			"collapse": "Collapse focus chain",
+			"expand": "Expand focus chain"
+		},
+		"stickyMessage": {
+			"scrollAriaLabel": "Scroll to your message: {{text}}",
+			"scrollTitle": "Click to scroll to your message"
+		},
+		"buttons": {
+			"compactTask": "Compact Task",
+			"copyText": "Copy Text",
+			"copy": "Copy",
+			"deleteTaskWithSize": "Delete Task (size: {{size}})",
+			"deleteTask": "Delete Task",
+			"newTask": "New Task",
+			"startNewTask": "Start a New Task",
+			"openConversationHistoryFile": "Open Conversation History File",
+			"openDiskConversationHistory": "Open Disk Conversation History"
+		}
+	},
+	"browserSession": {
+		"step": "Step",
+		"of": "of",
+		"stepOfTotal": "Step {{current}} of {{total}}",
+		"previous": "Previous",
+		"next": "Next",
+		"console": "Console",
+		"consoleLogs": "Console Logs",
+		"noNewLogs": "(No new logs)",
+		"showOutput": "Show Output",
+		"hideOutput": "Hide Output",
+		"isUsingBrowser": "Cline is using the browser:",
+		"wantsToUseBrowser": "Cline wants to use the browser:",
+		"sessionStarted": "Browser Session Started",
+		"browserScreenshotAlt": "Browser screenshot",
+		"cursorAlt": "cursor",
+		"action": "Browse Action: ",
+		"actions": {
+			"launch": "Launch browser at {{url}}",
+			"click": "Click ({{coordinate}})",
+			"type": "Type \"{{text}}\"",
+			"scrollDown": "Scroll down",
+			"scrollUp": "Scroll up",
+			"close": "Close browser"
+		}
+	},
+	"diffEdit": {
+		"viewDiff": "View Diff",
+		"hideDiff": "Hide Diff",
+		"changes": "Changes"
+	},
+	"subagentStatus": {
+		"running": "Running subagent",
+		"completed": "Subagent completed",
+		"failed": "Subagent failed",
+		"unavailable": "Subagent status update unavailable.",
+		"wantsToUseSingular": "Cline wants to use a subagent:",
+		"wantsToUsePlural": "Cline wants to use subagents:",
+		"showFullPrompt": "Show full subagent prompt",
+		"hideOutput": "Hide subagent output",
+		"showOutput": "Show subagent output",
+		"hideOutputShort": "Hide output",
+		"showOutputShort": "Show output",
+		"toolsCalled": "{{count}} tools called",
+		"tokens": "{{count}} tokens"
+	},
+	"servers": {
+		"manage": "Manage MCP Servers",
+		"title": "MCP Servers",
+		"goToSettings": "Go to MCP server settings",
+		"hideServers": "Hide MCP Servers",
+		"showServers": "Show MCP Servers"
+	},
+	"diffEditRow": {
+		"openInEditor": "Open file in editor"
+	},
+	"planCompletion": {
+		"planCreated": "Plan Created"
+	},
+	"welcomeSection": {
+		"current": "Current:",
+		"viewWorktreesTooltip": "View and manage git worktrees. Great for running parallel Cline tasks.",
+		"detachedHead": "detached HEAD"
+	}
+}

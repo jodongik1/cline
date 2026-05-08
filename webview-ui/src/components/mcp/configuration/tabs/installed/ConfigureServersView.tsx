@@ -1,10 +1,12 @@
 import { EmptyRequest } from "@shared/proto/cline/common"
 import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
+import { Trans, useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { McpServiceClient } from "@/services/grpc-client"
 import ServersToggleList from "./ServersToggleList"
 
 const ConfigureServersView = () => {
+	const { t } = useTranslation("mcp")
 	const { mcpServers: servers, navigateToSettings, remoteConfigSettings } = useExtensionState()
 
 	// Check if there are remote MCP servers configured
@@ -19,26 +21,22 @@ const ConfigureServersView = () => {
 					marginBottom: "16px",
 					marginTop: "5px",
 				}}>
-				The{" "}
-				<VSCodeLink href="https://github.com/modelcontextprotocol" style={{ display: "inline" }}>
-					Model Context Protocol
-				</VSCodeLink>{" "}
-				enables communication with locally running MCP servers that provide additional tools and resources to extend
-				Cline's capabilities. You can use{" "}
-				<VSCodeLink href="https://github.com/modelcontextprotocol/servers" style={{ display: "inline" }}>
-					community-made servers
-				</VSCodeLink>{" "}
-				or ask Cline to create new tools specific to your workflow (e.g., "add a tool that gets the latest npm docs").{" "}
-				<VSCodeLink href="https://x.com/sdrzn/status/1867271665086074969" style={{ display: "inline" }}>
-					See a demo here.
-				</VSCodeLink>
+				<Trans
+					components={{
+						1: <VSCodeLink href="https://github.com/modelcontextprotocol" style={{ display: "inline" }} />,
+						2: <VSCodeLink href="https://github.com/modelcontextprotocol/servers" style={{ display: "inline" }} />,
+						3: <VSCodeLink href="https://x.com/sdrzn/status/1867271665086074969" style={{ display: "inline" }} />,
+					}}
+					i18nKey="configureServers.fullDescription"
+					ns="mcp"
+				/>
 			</div>
 
 			{/* Remote config banner */}
 			{hasRemoteMCPServers && (
 				<div className="flex items-center gap-2 px-5 py-3 mb-4 bg-vscode-textBlockQuote-background border-l-[3px] border-vscode-textLink-foreground">
 					<i className="codicon codicon-lock text-sm" />
-					<span className="text-base">Your organization manages some MCP servers</span>
+					<span className="text-base">{t("configureServers.orgManagedNotice")}</span>
 				</div>
 			)}
 
@@ -54,13 +52,13 @@ const ConfigureServersView = () => {
 						})
 					}}
 					style={{ width: "100%", marginBottom: "5px" }}>
-					<span className="codicon codicon-server" style={{ marginRight: "6px" }}></span>
-					Configure MCP Servers
+					<span className="codicon codicon-server" style={{ marginRight: "6px" }} />
+					{t("configureServers.configureMcpServers")}
 				</VSCodeButton>
 
 				<div style={{ textAlign: "center" }}>
 					<VSCodeLink onClick={() => navigateToSettings("features")} style={{ fontSize: "12px" }}>
-						Advanced MCP Settings
+						{t("configureServers.advancedSettings")}
 					</VSCodeLink>
 				</div>
 			</div>

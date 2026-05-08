@@ -1,8 +1,10 @@
 import type { ClineMessage, ClineSayTool } from "@shared/ExtensionMessage"
 import type { Mode } from "@shared/storage/types"
+import i18next from "i18next"
 import type { LucideIcon } from "lucide-react"
 import type React from "react"
 import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
 import { cleanPathPrefix } from "../common/CodeAccordian"
 import { getIconByToolName } from "./chat-view"
 import { isApiReqAbsorbable, isLowStakesTool } from "./chat-view/utils/messageUtils"
@@ -39,17 +41,20 @@ const formatSearchRegex = (regex: string, path: string, filePattern?: string): s
 }
 // Format activity text based on tool type
 const getActivityText = (tool: ClineSayTool): string | null => {
+	const t = i18next.getFixedT(null, "chat")
 	const cleanedPath = cleanPathPrefix(tool.path || "")
 	switch (tool.tool) {
 		case "readFile":
-			return tool.path ? `Reading ${cleanedPath}...` : null
+			return tool.path ? t("requestStart.reading", { path: cleanedPath }) : null
 		case "listFilesTopLevel":
 		case "listFilesRecursive":
-			return tool.path ? `Exploring ${cleanedPath}/...` : null
+			return tool.path ? t("requestStart.exploring", { path: cleanedPath }) : null
 		case "searchFiles":
-			return tool.regex && tool.path ? `Searching ${formatSearchRegex(tool.regex, tool.path, tool.filePattern)}...` : null
+			return tool.regex && tool.path
+				? t("requestStart.searching", { query: formatSearchRegex(tool.regex, tool.path, tool.filePattern) })
+				: null
 		case "listCodeDefinitionNames":
-			return tool.path ? `Analyzing ${cleanedPath}/...` : null
+			return tool.path ? t("requestStart.analyzing", { path: cleanedPath }) : null
 		default:
 			return null
 	}
@@ -140,6 +145,7 @@ export const RequestStartRow: React.FC<RequestStartRowProps> = ({
 	isExpanded,
 	message,
 }) => {
+	const { t } = useTranslation("chat")
 	// Derive explicit state
 	const hasError = !!(apiRequestFailedMessage || apiReqStreamingFailedMessage)
 	const hasCost = cost != null
@@ -232,7 +238,7 @@ export const RequestStartRow: React.FC<RequestStartRowProps> = ({
 					<div className="ml-1 pl-0 mb-1 -mt-1.25 pt-1">
 						<div className="inline-flex justify-baseline gap-0.5 text-left select-none px-0 w-full">
 							<span className="animate-shimmer bg-linear-90 from-foreground to-description bg-[length:200%_100%] bg-clip-text text-transparent text-[13px] leading-none">
-								Thinking...
+								{t("requestStart.thinkingEllipsis")}
 							</span>
 						</div>
 					</div>

@@ -1,0 +1,424 @@
+{
+	"errorBoundary": {
+		"defaultTitle": "이 콘텐츠를 표시하는 중 오류가 발생했습니다",
+		"defaultBody": "오류: {{message}}"
+	},
+	"errorRow": {
+		"loggedOutPrompt": "로그아웃 상태입니다 – 아래에서 로그인하세요",
+		"signInToCline": "Cline에 로그인",
+		"requestId": "요청 ID: {{requestId}}",
+		"clickRetry": "(아래 \"재시도\" 클릭)",
+		"diffMismatch": "모델이 사용한 검색 패턴이 파일과 일치하지 않습니다. 재시도 중...",
+		"clineignoreBlockedPrefix": "Cline이 ",
+		"clineignoreBlockedMiddle": " 에 접근하려 했으나 ",
+		"clineignoreBlockedSuffix": " 파일에 의해 차단되었습니다.",
+		"clineignoreFile": ".clineignore",
+		"powershellIssuePrefix": "Windows PowerShell 문제가 발생한 것 같습니다. 이 ",
+		"powershellTroubleshootingGuide": "문제 해결 가이드",
+		"powershellSuffix": "를 참고하세요."
+	},
+	"creditLimitError": {
+		"defaultMessage": "크레딧이 부족합니다.",
+		"currentBalance": "현재 잔액",
+		"totalSpent": "총 사용액",
+		"totalPromotions": "총 프로모션",
+		"buyCredits": "크레딧 구매",
+		"retryRequest": "요청 재시도"
+	},
+	"spendLimitError": {
+		"limitReached": "${{limit}} {{period}} 한도에 도달했습니다.",
+		"usageLabel": "{{period}} 사용량",
+		"usageGenericLabel": "사용량",
+		"resetsLabel": "초기화",
+		"limitsByOrg": "조직에서 설정한 한도입니다.",
+		"sending": "전송 중…",
+		"requestSent": "요청 완료",
+		"requestIncrease": "한도 상향 요청"
+	},
+	"completionOutputRow": {
+		"taskCompleted": "작업 완료",
+		"viewChanges": "변경 사항 보기",
+		"explainChanges": "변경 사항 설명",
+		"explaining": "설명 중..."
+	},
+	"commandOutputRow": {
+		"running": "실행 중",
+		"pending": "대기 중",
+		"completed": "완료됨",
+		"skipped": "건너뜀",
+		"cancel": "취소",
+		"stop": "중지",
+		"vscodeStopHint": "이 명령은 VSCode 터미널에서 실행 중입니다. 터미널에서 Ctrl+C로 직접 중지하거나, 설정에서 백그라운드 실행 모드로 전환하면 취소 가능합니다.",
+		"requiresApproval": "이 명령은 명시적인 승인이 필요한 것으로 판단되었습니다.",
+		"loggingTo": "📋 출력이 다음 위치에 기록되고 있습니다:",
+		"clickToOpen": "클릭하여 열기: {{path}}"
+	},
+	"thinking": {
+		"defaultTitle": "생각 중"
+	},
+	"featureTip": {
+		"label": "팁:",
+		"tips": {
+			"doubleCheck": "설정에서 \"완료 재확인\"을 활성화하면 작업을 마치기 전에 Cline이 결과를 검증합니다.",
+			"clinerules": "프로젝트 루트에 .clinerules 파일을 추가하면 Cline에 프로젝트별 지침을 줄 수 있습니다.",
+			"planMode": "Plan 모드로 전환해 Cline이 행동하기 전에 접근 방식을 함께 의논할 수 있습니다.",
+			"atMention": "채팅 입력에서 @를 사용해 파일, 폴더, URL을 작업 컨텍스트로 추가하세요.",
+			"mcp": "MCP 서버를 설정하면 Cline이 외부 도구와 API에 접근할 수 있습니다.",
+			"checkpoints": "Cline은 변경 후 체크포인트를 만들어 언제든 이전 상태로 복원할 수 있습니다.",
+			"compact": "/compact를 사용해 긴 대화를 압축하고 컨텍스트 윈도우 공간을 확보하세요.",
+			"autoApprove": "파일 읽기 같은 읽기 전용 도구에 자동 승인을 켜면 탐색 속도가 빨라집니다.",
+			"quote": "인용 버튼으로 Cline 응답에서 텍스트를 선택해 답글에 참조하세요.",
+			"images": "채팅에 이미지를 끌어다 놓으면 Cline에 스크린샷을 공유할 수 있습니다.",
+			"browse": "Cline은 웹사이트를 탐색할 수 있습니다 — 로컬 개발 서버 테스트도 가능합니다.",
+			"reportBug": "/reportbug로 진단 컨텍스트를 포함한 GitHub 이슈를 빠르게 등록하세요.",
+			"disableTips": "이 팁은 설정 → 기능 → \"기능 팁\"에서 끌 수 있습니다."
+		}
+	},
+	"slashCommandMenu": {
+		"defaultCommands": "기본 명령",
+		"workflowCommands": "워크플로 명령",
+		"mcpPrompts": "MCP 프롬프트",
+		"noMatching": "일치하는 명령이 없습니다",
+		"ariaLabel": "슬래시 명령"
+	},
+	"quoteButton": {
+		"selection": "선택 인용",
+		"selectionTitle": "답글에 선택 인용"
+	},
+	"quotedMessagePreview": {
+		"removeQuote": "인용 제거",
+		"dismissQuote": "인용 닫기"
+	},
+	"reportBugPreview": {
+		"removeReport": "버그 리포트 제거",
+		"defaultTitle": "버그 리포트",
+		"whatHappened": "무슨 일이 있었나요?",
+		"stepsToReproduce": "재현 단계",
+		"apiOutput": "관련 API 요청 출력",
+		"providerModel": "제공자/모델",
+		"operatingSystem": "운영 체제",
+		"systemInfo": "시스템 정보",
+		"clineVersion": "Cline 버전",
+		"additionalContext": "추가 컨텍스트"
+	},
+	"newTaskPreview": {
+		"removeTask": "새 작업 미리보기 제거",
+		"taskLabel": "작업"
+	},
+	"taskFeedback": {
+		"helpful": "도움이 되었습니다",
+		"notHelpful": "도움이 되지 않았습니다"
+	},
+	"userMessage": {
+		"restoreAll": "전체 복원",
+		"restoreChat": "채팅 복원",
+		"restoreAllTitle": "이 체크포인트로 채팅과 워크스페이스 파일 모두 복원 후 수정한 메시지를 전송",
+		"restoreChatTitle": "이 체크포인트로 채팅만 복원 후 수정한 메시지를 전송"
+	},
+	"hookMessage": {
+		"hookExecuted": "훅 실행됨",
+		"hookFailed": "훅 실패",
+		"label": "훅:",
+		"running": "실행 중",
+		"failed": "실패",
+		"aborted": "중단됨",
+		"completed": "완료",
+		"unknown": "알 수 없음",
+		"cancel": "취소",
+		"exitCode": "(종료 코드: {{code}})"
+	},
+	"errorBlockTitle": {
+		"apiRequestEllipsis": "API 요청 중...",
+		"apiRequestCancelled": "API 요청 취소됨",
+		"apiRequestFailed": "API 요청 실패",
+		"apiRequest": "API 요청",
+		"creditLimitReached": "크레딧 한도 도달",
+		"spendLimitReached": "지출 한도 도달"
+	},
+	"requestStart": {
+		"thinking": "생각 중",
+		"thinkingEllipsis": "생각 중...",
+		"sending": "전송 중",
+		"reading": "{{path}} 읽는 중...",
+		"exploring": "{{path}}/ 탐색 중...",
+		"searching": "{{query}} 검색 중...",
+		"analyzing": "{{path}}/ 분석 중..."
+	},
+	"chatTextArea": {
+		"placeholder": "여기에 작업을 입력하세요...",
+		"sendButton": "메시지 전송",
+		"stopButton": "중지",
+		"addContext": "컨텍스트 추가",
+		"addFilesImages": "파일 및 이미지 추가",
+		"openApiSettings": "API 설정 열기",
+		"selectFiles": "파일 선택",
+		"attach": "첨부",
+		"planModeLabel": "계획",
+		"actModeLabel": "실행",
+		"imageDimensionsExceed": "이미지 크기가 7500px를 초과합니다",
+		"unsupportedFiles": "이미지 외 파일은 현재 지원되지 않습니다",
+		"actModeTooltip": "실행 모드에서는 Cline이 즉시 작업을 수행합니다",
+		"planModeTooltip": "계획 모드에서는 Cline이 계획을 세우기 위해 정보를 수집합니다"
+	},
+	"scrollToBottom": "맨 아래로 스크롤",
+	"scrollToTop": "맨 위로 스크롤",
+	"actionButtons": {
+		"retry": "재시도",
+		"startNewTask": "새 작업 시작",
+		"proceedAnyways": "그래도 계속",
+		"approve": "승인",
+		"reject": "거부",
+		"save": "저장",
+		"runCommand": "명령 실행",
+		"proceedWhileRunning": "실행 중 계속 진행",
+		"resumeTask": "작업 재개",
+		"startNewTaskWithContext": "컨텍스트로 새 작업 시작",
+		"condenseConversation": "대화 압축",
+		"reportGithubIssue": "GitHub 이슈 보고",
+		"cancel": "취소"
+	},
+	"chatRow": {
+		"clineHavingTrouble": "Cline에 문제가 발생했습니다...",
+		"mcpUseTool": "Cline이 <1>{{serverName}}</1> MCP 서버에서 도구를 사용하려고 합니다:",
+		"mcpAccessResource": "Cline이 <1>{{serverName}}</1> MCP 서버에서 리소스에 접근하려고 합니다:",
+		"executeCommand": "Cline이 이 명령을 실행하려고 합니다:",
+		"hasQuestion": "Cline의 질문:",
+		"creatingPatches": "Cline이 이 파일을 편집하기 위해 패치를 생성 중입니다:",
+		"wantsToEdit": "Cline이 이 파일을 편집하려고 합니다:",
+		"wantsToDelete": "Cline이 이 파일을 삭제하려고 합니다:",
+		"wantsToCreate": "Cline이 새 파일을 생성하려고 합니다:",
+		"wantsToRead": "Cline이 이 파일을 읽으려고 합니다:",
+		"wantsViewTopLevel": "Cline이 이 디렉토리의 최상위 파일들을 보려고 합니다:",
+		"wantsViewRecursive": "Cline이 이 디렉토리의 모든 파일을 재귀적으로 보려고 합니다:",
+		"wantsViewDefinitions": "Cline이 이 디렉토리에 사용된 소스 코드 정의 이름을 보려고 합니다:",
+		"isCondensing": "Cline이 대화를 압축하고 있습니다:",
+		"wantsFetchUrl": "Cline이 이 URL의 콘텐츠를 가져오려고 합니다:",
+		"wantsSearchWeb": "Cline이 웹에서 검색하려고 합니다:",
+		"loadedSkill": "Cline이 스킬을 불러왔습니다:",
+		"wantsStartNewTask": "Cline이 새 작업을 시작하려고 합니다:",
+		"wantsCondense": "Cline이 대화를 압축하려고 합니다:",
+		"wantsCreateGithubIssue": "Cline이 GitHub 이슈를 생성하려고 합니다:",
+		"taskCompleted": "작업 완료",
+		"arguments": "인수",
+		"shellIntegration": {
+			"unavailable": "셸 통합을 사용할 수 없습니다",
+			"unavailableBodyPrefix": "Cline이 명령 출력을 확인하지 못할 수 있습니다. VSCode를 업데이트하고 (",
+			"unavailableBodyMiddle": " → \"Update\") 지원되는 셸을 사용하고 있는지 확인하세요: zsh, bash, fish 또는 PowerShell (",
+			"unavailableBodySuffix": " → \"Terminal: Select Default Profile\").",
+			"stillHavingTrouble": "여전히 문제가 있나요?",
+			"issuesTitle": "셸 통합 문제",
+			"issuesBody": "셸 통합 문제가 반복적으로 발생하므로 안정성을 위해 백그라운드 터미널 모드로 전환하는 것을 권장합니다.",
+			"backgroundTerminalEnabled": "백그라운드 터미널 활성화됨",
+			"enableBackgroundTerminalRecommended": "백그라운드 터미널 사용 (권장)"
+		},
+		"autoRetry": {
+			"failed": "자동 재시도 실패",
+			"inProgress": "자동 재시도 진행 중",
+			"failedBody": "{{count}}회 시도 후 자동 재시도가 실패했습니다. 수동 조치가 필요합니다.",
+			"retryingProgress": "{{attempt}}/{{maxAttempts}} 시도 - {{delaySeconds}}초 후 재시도..."
+		}
+	},
+	"chatView": {
+		"emptyState": "아래 채팅에 입력하여 새 작업을 시작하세요.",
+		"resumeTask": "작업 재개",
+		"resumeCompletedTask": "컨텍스트로 새 작업 시작",
+		"approve": "승인",
+		"reject": "거부",
+		"retry": "재시도",
+		"proceed": "계속",
+		"saveChanges": "변경 사항 저장",
+		"yesButton": "예",
+		"noButton": "아니요"
+	},
+	"contextMenu": {
+		"problems": "문제",
+		"terminal": "터미널",
+		"gitChanges": "Git 변경 사항",
+		"files": "파일",
+		"folders": "폴더",
+		"url": "URL",
+		"pasteUrl": "콘텐츠를 가져올 URL 붙여넣기",
+		"noResults": "결과를 찾을 수 없음",
+		"searching": "검색 중...",
+		"gitCommits": "Git 커밋",
+		"addFile": "파일 추가",
+		"addFolder": "폴더 추가",
+		"contextMentionsAriaLabel": "컨텍스트 멘션"
+	},
+	"autoApprove": {
+		"title": "자동 승인",
+		"yoloLabel": "자동 승인: YOLO",
+		"yoloEnabledPrefix": "YOLO 모드가 활성화되었습니다. ",
+		"yoloDisableLink": "설정에서 비활성화",
+		"yoloDisableSuffix": ".",
+		"openSettingsAriaLabel": "자동 승인 설정 열기",
+		"closeSettingsAriaLabel": "자동 승인 설정 닫기",
+		"enabled": "{{count}}개 활성화됨",
+		"manage": "관리",
+		"all": "전체",
+		"none": "없음",
+		"description": "Cline이 승인 요청 없이 다음 작업을 수행하도록 허용합니다. ",
+		"docs": "문서",
+		"enableNotifications": "알림 사용",
+		"notificationsHint": "안전과 개인정보 보호를 위해 알림에는 도구의 축약된 정보만 표시될 수 있습니다.",
+		"actions": {
+			"readFiles": {
+				"label": "프로젝트 파일 읽기",
+				"shortName": "읽기"
+			},
+			"readFilesExternally": {
+				"label": "모든 파일 읽기",
+				"shortName": "읽기 (전체)"
+			},
+			"editFiles": {
+				"label": "프로젝트 파일 편집",
+				"shortName": "편집"
+			},
+			"editFilesExternally": {
+				"label": "모든 파일 편집",
+				"shortName": "편집 (전체)"
+			},
+			"executeSafeCommands": {
+				"label": "안전한 명령 실행",
+				"shortName": "안전한 명령"
+			},
+			"executeAllCommands": {
+				"label": "모든 명령 실행",
+				"shortName": "모든 명령"
+			},
+			"useBrowser": {
+				"label": "브라우저 사용",
+				"shortName": "브라우저"
+			},
+			"useMcp": {
+				"label": "MCP 서버 사용",
+				"shortName": "MCP"
+			},
+			"enableNotifications": {
+				"label": "알림 사용",
+				"shortName": "알림"
+			}
+		}
+	},
+	"taskHeader": {
+		"task": "작업",
+		"tokens": "토큰",
+		"cost": "비용",
+		"contextWindow": "컨텍스트 윈도우",
+		"contextWindowTitle": "컨텍스트 윈도우",
+		"newTask": "새 작업",
+		"showFullTask": "전체 작업 보기",
+		"hideFullTask": "전체 작업 숨기기",
+		"collapseTask": "작업 헤더 접기",
+		"expandTask": "작업 헤더 펼치기",
+		"compactPrompt": "현재 작업을 압축하시겠습니까?",
+		"keepTaskTitle": "아니요, 작업 유지",
+		"compactTaskTitle": "예, 작업 압축",
+		"currentTokensTitle": "이 요청에서 사용 중인 현재 토큰",
+		"contextWindowProgressAriaLabel": "컨텍스트 윈도우 사용량 진행률",
+		"maxContextWindowTitle": "이 모델의 최대 컨텍스트 윈도우 크기",
+		"noTokenUsage": "토큰 사용 데이터를 사용할 수 없음",
+		"autoCondenseTitle": "자동 압축 임계값",
+		"autoCondenseDescription1": "컨텍스트 윈도우 바를 클릭해 새 임계값을 설정하세요.",
+		"autoCondenseDescription2": "컨텍스트 윈도우 사용량이 이 임계값을 초과하면 작업이 자동으로 압축됩니다.",
+		"used": "사용됨:",
+		"total": "총합:",
+		"remaining": "남음:",
+		"tokenUsageTitle": "토큰 사용량",
+		"promptTokens": "프롬프트 토큰",
+		"completionTokens": "완성 토큰",
+		"cacheWrites": "캐시 쓰기",
+		"cacheReads": "캐시 읽기",
+		"checkpoint": {
+			"disable": "체크포인트 비활성화",
+			"seeInstructions": "안내 보기"
+		},
+		"focusChain": {
+			"completed": "모든 작업이 완료되었습니다!",
+			"todoListLabel": "할 일 목록",
+			"newSteps": "작업을 계속하면 새 단계가 생성됩니다",
+			"clickToEdit": "할 일 목록을 파일에서 편집하려면 클릭",
+			"collapse": "포커스 체인 접기",
+			"expand": "포커스 체인 펼치기"
+		},
+		"stickyMessage": {
+			"scrollAriaLabel": "메시지로 스크롤: {{text}}",
+			"scrollTitle": "메시지로 스크롤하려면 클릭"
+		},
+		"buttons": {
+			"compactTask": "작업 압축",
+			"copyText": "텍스트 복사",
+			"copy": "복사",
+			"deleteTaskWithSize": "작업 삭제 (크기: {{size}})",
+			"deleteTask": "작업 삭제",
+			"newTask": "새 작업",
+			"startNewTask": "새 작업 시작",
+			"openConversationHistoryFile": "대화 기록 파일 열기",
+			"openDiskConversationHistory": "디스크의 대화 기록 열기"
+		}
+	},
+	"browserSession": {
+		"step": "단계",
+		"of": "/",
+		"stepOfTotal": "{{total}}단계 중 {{current}}단계",
+		"previous": "이전",
+		"next": "다음",
+		"console": "콘솔",
+		"consoleLogs": "콘솔 로그",
+		"noNewLogs": "(새 로그 없음)",
+		"showOutput": "출력 보기",
+		"hideOutput": "출력 숨기기",
+		"isUsingBrowser": "Cline이 브라우저를 사용 중입니다:",
+		"wantsToUseBrowser": "Cline이 브라우저를 사용하려고 합니다:",
+		"sessionStarted": "브라우저 세션 시작됨",
+		"browserScreenshotAlt": "브라우저 스크린샷",
+		"cursorAlt": "커서",
+		"action": "브라우저 액션: ",
+		"actions": {
+			"launch": "{{url}}에서 브라우저 실행",
+			"click": "클릭 ({{coordinate}})",
+			"type": "입력 \"{{text}}\"",
+			"scrollDown": "아래로 스크롤",
+			"scrollUp": "위로 스크롤",
+			"close": "브라우저 닫기"
+		}
+	},
+	"diffEdit": {
+		"viewDiff": "Diff 보기",
+		"hideDiff": "Diff 숨기기",
+		"changes": "변경 사항"
+	},
+	"subagentStatus": {
+		"running": "서브에이전트 실행 중",
+		"completed": "서브에이전트 완료",
+		"failed": "서브에이전트 실패",
+		"unavailable": "서브에이전트 상태 업데이트를 사용할 수 없습니다.",
+		"wantsToUseSingular": "Cline이 서브에이전트를 사용하려고 합니다:",
+		"wantsToUsePlural": "Cline이 서브에이전트들을 사용하려고 합니다:",
+		"showFullPrompt": "전체 서브에이전트 프롬프트 표시",
+		"hideOutput": "서브에이전트 출력 숨기기",
+		"showOutput": "서브에이전트 출력 표시",
+		"hideOutputShort": "출력 숨기기",
+		"showOutputShort": "출력 표시",
+		"toolsCalled": "{{count}}개 도구 호출됨",
+		"tokens": "{{count}} 토큰"
+	},
+	"servers": {
+		"manage": "MCP 서버 관리",
+		"title": "MCP 서버",
+		"goToSettings": "MCP 서버 설정으로 이동",
+		"hideServers": "MCP 서버 숨기기",
+		"showServers": "MCP 서버 표시"
+	},
+	"diffEditRow": {
+		"openInEditor": "에디터에서 파일 열기"
+	},
+	"planCompletion": {
+		"planCreated": "계획 생성됨"
+	},
+	"welcomeSection": {
+		"current": "현재:",
+		"viewWorktreesTooltip": "git worktree를 조회하고 관리합니다. 여러 Cline 작업을 병렬로 실행하기에 좋습니다.",
+		"detachedHead": "분리된 HEAD"
+	}
+}

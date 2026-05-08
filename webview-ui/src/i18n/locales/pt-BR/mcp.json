@@ -1,0 +1,99 @@
+{
+	"viewTitle": "MCP Servers",
+	"tabs": {
+		"servers": "Installed",
+		"marketplace": "Marketplace",
+		"remote": "Remote Servers",
+		"configure": "Configure"
+	},
+	"server": {
+		"enable": "Enable",
+		"disable": "Disable",
+		"restart": "Restart",
+		"delete": "Delete",
+		"settings": "Settings",
+		"tools": "Tools",
+		"resources": "Resources",
+		"prompts": "Prompts",
+		"connected": "Connected",
+		"disconnected": "Disconnected",
+		"connecting": "Connecting...",
+		"error": "Error",
+		"noTools": "No tools available",
+		"noResources": "No resources available",
+		"restartServer": "Restart Server",
+		"restarting": "Restarting...",
+		"deleteServer": "Delete Server",
+		"deleting": "Deleting...",
+		"retryConnection": "Retry Connection",
+		"retrying": "Retrying...",
+		"requiresApiKey": "Requires API key"
+	},
+	"marketplace": {
+		"search": "Search marketplace...",
+		"searchMcps": "Search MCPs...",
+		"clearSearch": "Clear search",
+		"filter": "Filter:",
+		"install": "Install",
+		"installing": "Installing...",
+		"installed": "Installed",
+		"empty": "No servers found",
+		"allCategories": "All Categories",
+		"sortLabel": "Sort:",
+		"sortMostInstalls": "Most Installs",
+		"sortNewest": "Newest",
+		"sortGitHubStars": "GitHub Stars",
+		"sortName": "Name"
+	},
+	"remote": {
+		"addServer": "Add Server",
+		"serverName": "Server name",
+		"serverNamePlaceholder": "mcp-server",
+		"serverUrl": "Server URL",
+		"serverUrlPlaceholder": "https://example.com/mcp-server",
+		"transportType": "Transport Type",
+		"transportStreamable": "Streamable HTTP",
+		"transportSse": "SSE (Legacy)",
+		"add": "Add",
+		"connecting": "Connecting...",
+		"editConfiguration": "Edit Configuration",
+		"errorNameRequired": "Server name is required",
+		"errorUrlRequired": "Server URL is required",
+		"errorInvalidUrl": "Invalid URL format",
+		"errorAddFailed": "Failed to add server",
+		"description": "Add a remote MCP server by providing a name and its URL endpoint. Learn more <1>here.</1>"
+	},
+	"display": {
+		"plain": "Plain Text",
+		"rich": "Rich Display",
+		"markdown": "Markdown"
+	},
+	"response": {
+		"empty": "No response",
+		"loading": "Waiting for response...",
+		"header": "Response",
+		"errorHeader": "Response (Error)",
+		"parsingError": "Error parsing response:"
+	},
+	"imagePreview": {
+		"failedToLoad": "Failed to load image",
+		"clickToOpen": "Click to open in browser"
+	},
+	"configureServers": {
+		"fullDescription": "The <1>Model Context Protocol</1> enables communication with locally running MCP servers that provide additional tools and resources to extend Cline's capabilities. You can use <2>community-made servers</2> or ask Cline to create new tools specific to your workflow (e.g., \"add a tool that gets the latest npm docs\"). <3>See a demo here.</3>",
+		"orgManagedNotice": "Your organization manages some MCP servers",
+		"configureMcpServers": "Configure MCP Servers",
+		"advancedSettings": "Advanced MCP Settings"
+	},
+	"resourceRow": {
+		"noDescription": "No description",
+		"returns": "Returns",
+		"unknownMimeType": "Unknown"
+	},
+	"serverRow": {
+		"noToolsFound": "No tools found",
+		"noResourcesFound": "No resources found",
+		"noPromptsFound": "No prompts found",
+		"requestTimeout": "Request Timeout"
+	}
+}

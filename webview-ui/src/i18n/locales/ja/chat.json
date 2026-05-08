@@ -1,0 +1,424 @@
+{
+	"errorBoundary": {
+		"defaultTitle": "このコンテンツの表示中にエラーが発生しました",
+		"defaultBody": "エラー: {{message}}"
+	},
+	"errorRow": {
+		"loggedOutPrompt": "ログアウト状態です – 下からサインインしてください",
+		"signInToCline": "Cline にサインイン",
+		"requestId": "リクエスト ID: {{requestId}}",
+		"clickRetry": "(下の \"再試行\" をクリック)",
+		"diffMismatch": "モデルが使用した検索パターンがファイル内のどれとも一致しません。再試行中...",
+		"clineignoreBlockedPrefix": "Cline が ",
+		"clineignoreBlockedMiddle": " にアクセスしようとしましたが、",
+		"clineignoreBlockedSuffix": " ファイルによりブロックされました。",
+		"clineignoreFile": ".clineignore",
+		"powershellIssuePrefix": "Windows PowerShell の問題が発生しているようです。この ",
+		"powershellTroubleshootingGuide": "トラブルシューティングガイド",
+		"powershellSuffix": " を参照してください。"
+	},
+	"creditLimitError": {
+		"defaultMessage": "クレジットがなくなりました。",
+		"currentBalance": "現在の残高",
+		"totalSpent": "合計支出",
+		"totalPromotions": "プロモーション合計",
+		"buyCredits": "クレジット購入",
+		"retryRequest": "リクエストを再試行"
+	},
+	"spendLimitError": {
+		"limitReached": "${{limit}} {{period}} の上限に達しました。",
+		"usageLabel": "{{period}} 使用量",
+		"usageGenericLabel": "使用量",
+		"resetsLabel": "リセット",
+		"limitsByOrg": "組織によって設定された上限です。",
+		"sending": "送信中…",
+		"requestSent": "リクエスト送信済み",
+		"requestIncrease": "上限引き上げをリクエスト"
+	},
+	"completionOutputRow": {
+		"taskCompleted": "タスク完了",
+		"viewChanges": "変更を表示",
+		"explainChanges": "変更を説明",
+		"explaining": "説明中..."
+	},
+	"commandOutputRow": {
+		"running": "実行中",
+		"pending": "保留中",
+		"completed": "完了",
+		"skipped": "スキップ",
+		"cancel": "キャンセル",
+		"stop": "停止",
+		"vscodeStopHint": "このコマンドは VSCode ターミナルで実行中です。ターミナルで Ctrl+C を使用して手動で停止するか、設定でバックグラウンド実行モードに切り替えてキャンセル可能なコマンドにしてください。",
+		"requiresApproval": "このコマンドは明示的な承認が必要と判断されました。",
+		"loggingTo": "📋 出力は次の場所に記録されています:",
+		"clickToOpen": "クリックして開く: {{path}}"
+	},
+	"thinking": {
+		"defaultTitle": "思考中"
+	},
+	"featureTip": {
+		"label": "ヒント:",
+		"tips": {
+			"doubleCheck": "設定で「完了の再確認」を有効にすると、Cline がタスクを終える前に作業を検証します。",
+			"clinerules": "プロジェクトルートに .clinerules ファイルを追加すると、Cline にプロジェクト固有の指示を与えられます。",
+			"planMode": "Cline が行動する前に Plan モードに切り替えてアプローチを話し合いましょう。",
+			"atMention": "チャット入力で @ を使ってファイル、フォルダ、URL をタスクのコンテキストに追加できます。",
+			"mcp": "MCP サーバーをセットアップすると、Cline が外部ツールや API にアクセスできます。",
+			"checkpoints": "Cline は変更後にチェックポイントを作成します — いつでも以前の状態に復元できます。",
+			"compact": "/compact を使うと長い会話を圧縮してコンテキストウィンドウを解放できます。",
+			"autoApprove": "ファイル読み取りなどの読み取り専用ツールに自動承認を有効にすると、探索が高速化します。",
+			"quote": "引用ボタンを使って Cline の応答からテキストを選択し、返信で参照できます。",
+			"images": "画像をチャットにドラッグ&ドロップしてスクリーンショットを Cline と共有できます。",
+			"browse": "Cline はウェブサイトを閲覧できます — ローカル開発サーバーをブラウザでテストするよう依頼できます。",
+			"reportBug": "/reportbug で診断コンテキストを含む GitHub Issue を素早く作成できます。",
+			"disableTips": "これらのヒントは 設定 → 機能 → 「機能のヒント」 で無効化できます。"
+		}
+	},
+	"slashCommandMenu": {
+		"defaultCommands": "デフォルトコマンド",
+		"workflowCommands": "ワークフローコマンド",
+		"mcpPrompts": "MCP プロンプト",
+		"noMatching": "一致するコマンドが見つかりません",
+		"ariaLabel": "スラッシュコマンド"
+	},
+	"quoteButton": {
+		"selection": "選択を引用",
+		"selectionTitle": "返信で選択を引用"
+	},
+	"quotedMessagePreview": {
+		"removeQuote": "引用を削除",
+		"dismissQuote": "引用を閉じる"
+	},
+	"reportBugPreview": {
+		"removeReport": "バグレポートを削除",
+		"defaultTitle": "バグレポート",
+		"whatHappened": "何が起こりましたか?",
+		"stepsToReproduce": "再現手順",
+		"apiOutput": "関連 API リクエスト出力",
+		"providerModel": "プロバイダー/モデル",
+		"operatingSystem": "OS",
+		"systemInfo": "システム情報",
+		"clineVersion": "Cline バージョン",
+		"additionalContext": "追加コンテキスト"
+	},
+	"newTaskPreview": {
+		"removeTask": "新規タスクプレビューを削除",
+		"taskLabel": "タスク"
+	},
+	"taskFeedback": {
+		"helpful": "役に立った",
+		"notHelpful": "役に立たなかった"
+	},
+	"userMessage": {
+		"restoreAll": "Restore All",
+		"restoreChat": "Restore Chat",
+		"restoreAllTitle": "Restore both the chat and workspace files to this checkpoint and send your edited message",
+		"restoreChatTitle": "Restore just the chat to this checkpoint and send your edited message"
+	},
+	"hookMessage": {
+		"hookExecuted": "フック実行済み",
+		"hookFailed": "フック失敗",
+		"label": "Hook:",
+		"running": "Running",
+		"failed": "Failed",
+		"aborted": "Aborted",
+		"completed": "Completed",
+		"unknown": "Unknown",
+		"cancel": "Cancel",
+		"exitCode": "(exit: {{code}})"
+	},
+	"errorBlockTitle": {
+		"apiRequestEllipsis": "API Request...",
+		"apiRequestCancelled": "API Request Cancelled",
+		"apiRequestFailed": "API Request Failed",
+		"apiRequest": "API Request",
+		"creditLimitReached": "Credit Limit Reached",
+		"spendLimitReached": "Spend Limit Reached"
+	},
+	"requestStart": {
+		"thinking": "思考中",
+		"thinkingEllipsis": "Thinking...",
+		"sending": "送信中",
+		"reading": "Reading {{path}}...",
+		"exploring": "Exploring {{path}}/...",
+		"searching": "Searching {{query}}...",
+		"analyzing": "Analyzing {{path}}/..."
+	},
+	"chatTextArea": {
+		"placeholder": "ここにタスクを入力...",
+		"sendButton": "メッセージ送信",
+		"stopButton": "停止",
+		"addContext": "コンテキスト追加",
+		"addFilesImages": "Add Files & Images",
+		"openApiSettings": "Open API Settings",
+		"selectFiles": "ファイル選択",
+		"attach": "添付",
+		"planModeLabel": "Plan",
+		"actModeLabel": "Act",
+		"imageDimensionsExceed": "Image dimensions exceed 7500px",
+		"unsupportedFiles": "Files other than images are currently disabled",
+		"actModeTooltip": "In Act mode, Cline will complete the task immediately",
+		"planModeTooltip": "In Plan mode, Cline will gather information to architect a plan"
+	},
+	"scrollToBottom": "Scroll to bottom",
+	"scrollToTop": "Scroll to top",
+	"actionButtons": {
+		"retry": "Retry",
+		"startNewTask": "Start New Task",
+		"proceedAnyways": "Proceed Anyways",
+		"approve": "Approve",
+		"reject": "Reject",
+		"save": "Save",
+		"runCommand": "Run Command",
+		"proceedWhileRunning": "Proceed While Running",
+		"resumeTask": "Resume Task",
+		"startNewTaskWithContext": "Start New Task with Context",
+		"condenseConversation": "Condense Conversation",
+		"reportGithubIssue": "Report GitHub issue",
+		"cancel": "Cancel"
+	},
+	"chatRow": {
+		"clineHavingTrouble": "Cline is having trouble...",
+		"mcpUseTool": "Cline wants to use a tool on the <1>{{serverName}}</1> MCP server:",
+		"mcpAccessResource": "Cline wants to access a resource on the <1>{{serverName}}</1> MCP server:",
+		"executeCommand": "Cline wants to execute this command:",
+		"hasQuestion": "Cline has a question:",
+		"creatingPatches": "Cline is creating patches to edit this file:",
+		"wantsToEdit": "Cline wants to edit this file:",
+		"wantsToDelete": "Cline wants to delete this file:",
+		"wantsToCreate": "Cline wants to create a new file:",
+		"wantsToRead": "Cline wants to read this file:",
+		"wantsViewTopLevel": "Cline wants to view the top level files in this directory:",
+		"wantsViewRecursive": "Cline wants to recursively view all files in this directory:",
+		"wantsViewDefinitions": "Cline wants to view source code definition names used in this directory:",
+		"isCondensing": "Cline is condensing the conversation:",
+		"wantsFetchUrl": "Cline wants to fetch content from this URL:",
+		"wantsSearchWeb": "Cline wants to search the web for:",
+		"loadedSkill": "Cline loaded the skill:",
+		"wantsStartNewTask": "Cline wants to start a new task:",
+		"wantsCondense": "Cline wants to condense your conversation:",
+		"wantsCreateGithubIssue": "Cline wants to create a Github issue:",
+		"taskCompleted": "Task Completed",
+		"arguments": "Arguments",
+		"shellIntegration": {
+			"unavailable": "Shell Integration Unavailable",
+			"unavailableBodyPrefix": "Cline may have trouble viewing the command's output. Please update VSCode (",
+			"unavailableBodyMiddle": " → \"Update\") and make sure you're using a supported shell: zsh, bash, fish, or PowerShell (",
+			"unavailableBodySuffix": " → \"Terminal: Select Default Profile\").",
+			"stillHavingTrouble": "Still having trouble?",
+			"issuesTitle": "Shell integration issues",
+			"issuesBody": "Since you're experiencing repeated shell integration issues, we recommend switching to Background Terminal mode for better reliability.",
+			"backgroundTerminalEnabled": "Background Terminal Enabled",
+			"enableBackgroundTerminalRecommended": "Enable Background Terminal (Recommended)"
+		},
+		"autoRetry": {
+			"failed": "Auto-Retry Failed",
+			"inProgress": "Auto-Retry in Progress",
+			"failedBody": "Auto-retry failed after {{count}} attempts. Manual intervention required.",
+			"retryingProgress": "Attempt {{attempt}} of {{maxAttempts}} - Retrying in {{delaySeconds}} seconds..."
+		}
+	},
+	"chatView": {
+		"emptyState": "下のチャットに入力して新しいタスクを開始します。",
+		"resumeTask": "タスク再開",
+		"resumeCompletedTask": "コンテキストで新規タスク開始",
+		"approve": "承認",
+		"reject": "拒否",
+		"retry": "再試行",
+		"proceed": "続行",
+		"saveChanges": "変更を保存",
+		"yesButton": "はい",
+		"noButton": "いいえ"
+	},
+	"contextMenu": {
+		"problems": "問題",
+		"terminal": "ターミナル",
+		"gitChanges": "Git の変更",
+		"files": "ファイル",
+		"folders": "フォルダ",
+		"url": "URL",
+		"pasteUrl": "Paste URL to fetch contents",
+		"noResults": "結果が見つかりません",
+		"searching": "検索中...",
+		"gitCommits": "Git Commits",
+		"addFile": "Add File",
+		"addFolder": "Add Folder",
+		"contextMentionsAriaLabel": "Context mentions"
+	},
+	"autoApprove": {
+		"title": "自動承認",
+		"yoloLabel": "Auto-approve: YOLO",
+		"yoloEnabledPrefix": "YOLO mode is enabled. ",
+		"yoloDisableLink": "Disable it in Settings",
+		"yoloDisableSuffix": ".",
+		"openSettingsAriaLabel": "Open auto-approve settings",
+		"closeSettingsAriaLabel": "Close auto-approve settings",
+		"enabled": "{{count}}件 有効",
+		"manage": "管理",
+		"all": "すべて",
+		"none": "なし",
+		"description": "Let Cline take these actions without asking for approval. ",
+		"docs": "Docs",
+		"enableNotifications": "Enable notifications",
+		"notificationsHint": "Notifications may show abbreviated tool details for safety and privacy.",
+		"actions": {
+			"readFiles": {
+				"label": "Read project files",
+				"shortName": "Read"
+			},
+			"readFilesExternally": {
+				"label": "Read all files",
+				"shortName": "Read (all)"
+			},
+			"editFiles": {
+				"label": "Edit project files",
+				"shortName": "Edit"
+			},
+			"editFilesExternally": {
+				"label": "Edit all files",
+				"shortName": "Edit (all)"
+			},
+			"executeSafeCommands": {
+				"label": "Execute safe commands",
+				"shortName": "Safe Commands"
+			},
+			"executeAllCommands": {
+				"label": "Execute all commands",
+				"shortName": "All Commands"
+			},
+			"useBrowser": {
+				"label": "Use the browser",
+				"shortName": "Browser"
+			},
+			"useMcp": {
+				"label": "Use MCP servers",
+				"shortName": "MCP"
+			},
+			"enableNotifications": {
+				"label": "Enable notifications",
+				"shortName": "Notifications"
+			}
+		}
+	},
+	"taskHeader": {
+		"task": "タスク",
+		"tokens": "トークン",
+		"cost": "コスト",
+		"contextWindow": "コンテキストウィンドウ",
+		"contextWindowTitle": "Context Window",
+		"newTask": "新規タスク",
+		"showFullTask": "全タスクを表示",
+		"hideFullTask": "全タスクを非表示",
+		"collapseTask": "Collapse task header",
+		"expandTask": "Expand task header",
+		"compactPrompt": "Compact the current task?",
+		"keepTaskTitle": "No, keep the task as is",
+		"compactTaskTitle": "Yes, compact the task",
+		"currentTokensTitle": "Current tokens used in this request",
+		"contextWindowProgressAriaLabel": "Context window usage progress",
+		"maxContextWindowTitle": "Maximum context window size for this model",
+		"noTokenUsage": "No token usage data available",
+		"autoCondenseTitle": "Auto Condense Threshold",
+		"autoCondenseDescription1": "Click on the context window bar to set a new threshold.",
+		"autoCondenseDescription2": "When the context window usage exceeds this threshold, the task will be automatically condensed.",
+		"used": "Used:",
+		"total": "Total:",
+		"remaining": "Remaining:",
+		"tokenUsageTitle": "Token Usage",
+		"promptTokens": "Prompt Tokens",
+		"completionTokens": "Completion Tokens",
+		"cacheWrites": "Cache Writes",
+		"cacheReads": "Cache Reads",
+		"checkpoint": {
+			"disable": "Disable Checkpoints",
+			"seeInstructions": "See instructions"
+		},
+		"focusChain": {
+			"completed": "All tasks have been completed!",
+			"todoListLabel": "To-Do list",
+			"newSteps": "New steps will be generated if you continue the task",
+			"clickToEdit": "Click to edit to-do list in file",
+			"collapse": "Collapse focus chain",
+			"expand": "Expand focus chain"
+		},
+		"stickyMessage": {
+			"scrollAriaLabel": "Scroll to your message: {{text}}",
+			"scrollTitle": "Click to scroll to your message"
+		},
+		"buttons": {
+			"compactTask": "Compact Task",
+			"copyText": "Copy Text",
+			"copy": "Copy",
+			"deleteTaskWithSize": "Delete Task (size: {{size}})",
+			"deleteTask": "Delete Task",
+			"newTask": "New Task",
+			"startNewTask": "Start a New Task",
+			"openConversationHistoryFile": "Open Conversation History File",
+			"openDiskConversationHistory": "Open Disk Conversation History"
+		}
+	},
+	"browserSession": {
+		"step": "ステップ",
+		"of": "/",
+		"stepOfTotal": "Step {{current}} of {{total}}",
+		"previous": "Previous",
+		"next": "Next",
+		"console": "コンソール",
+		"consoleLogs": "Console Logs",
+		"noNewLogs": "(No new logs)",
+		"showOutput": "出力を表示",
+		"hideOutput": "出力を非表示",
+		"isUsingBrowser": "Cline is using the browser:",
+		"wantsToUseBrowser": "Cline wants to use the browser:",
+		"sessionStarted": "Browser Session Started",
+		"browserScreenshotAlt": "Browser screenshot",
+		"cursorAlt": "cursor",
+		"action": "Browse Action: ",
+		"actions": {
+			"launch": "Launch browser at {{url}}",
+			"click": "Click ({{coordinate}})",
+			"type": "Type \"{{text}}\"",
+			"scrollDown": "Scroll down",
+			"scrollUp": "Scroll up",
+			"close": "Close browser"
+		}
+	},
+	"diffEdit": {
+		"viewDiff": "差分を表示",
+		"hideDiff": "差分を非表示",
+		"changes": "変更"
+	},
+	"subagentStatus": {
+		"running": "サブエージェント実行中",
+		"completed": "サブエージェント完了",
+		"failed": "サブエージェント失敗",
+		"unavailable": "Subagent status update unavailable.",
+		"wantsToUseSingular": "Cline wants to use a subagent:",
+		"wantsToUsePlural": "Cline wants to use subagents:",
+		"showFullPrompt": "Show full subagent prompt",
+		"hideOutput": "Hide subagent output",
+		"showOutput": "Show subagent output",
+		"hideOutputShort": "Hide output",
+		"showOutputShort": "Show output",
+		"toolsCalled": "{{count}} tools called",
+		"tokens": "{{count}} tokens"
+	},
+	"servers": {
+		"manage": "Manage MCP Servers",
+		"title": "MCP Servers",
+		"goToSettings": "Go to MCP server settings",
+		"hideServers": "Hide MCP Servers",
+		"showServers": "Show MCP Servers"
+	},
+	"diffEditRow": {
+		"openInEditor": "Open file in editor"
+	},
+	"planCompletion": {
+		"planCreated": "Plan Created"
+	},
+	"welcomeSection": {
+		"current": "Current:",
+		"viewWorktreesTooltip": "View and manage git worktrees. Great for running parallel Cline tasks.",
+		"detachedHead": "detached HEAD"
+	}
+}

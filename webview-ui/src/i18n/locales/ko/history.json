@@ -1,0 +1,50 @@
+{
+	"viewTitle": "기록",
+	"searchPlaceholder": "기록 퍼지 검색...",
+	"clearSearch": "검색 지우기",
+	"groups": {
+		"today": "오늘",
+		"older": "이전"
+	},
+	"filters": {
+		"newest": "최신순",
+		"oldest": "오래된순",
+		"mostExpensive": "비용순",
+		"mostTokens": "토큰 사용량순",
+		"mostRelevant": "관련도순",
+		"workspaceOnly": "워크스페이스만",
+		"favoritesOnly": "즐겨찾기만"
+	},
+	"selectAll": "모두 선택",
+	"selectNone": "선택 해제",
+	"deleteSelected": "선택 항목 {{count}}개 삭제",
+	"deleteSelectedSingle": "선택 항목 삭제",
+	"deleteAll": "모든 기록 삭제",
+	"deleteSelectedAriaLabel": "선택 항목 삭제",
+	"deleteAllAriaLabel": "모든 기록 삭제",
+	"item": {
+		"copyTask": "작업 복사",
+		"deleteTask": "작업 삭제",
+		"showTask": "작업 보기",
+		"favorite": "즐겨찾기",
+		"unfavorite": "즐겨찾기 해제",
+		"tokens": "토큰:",
+		"tokensIn": "입력 토큰",
+		"tokensOut": "출력 토큰",
+		"model": "모델:",
+		"cost": "비용",
+		"size": "크기:",
+		"delete": "삭제",
+		"export": "내보내기",
+		"removeFromFavorites": "즐겨찾기에서 제거",
+		"addToFavorites": "즐겨찾기에 추가"
+	},
+	"preview": {
+		"recent": "최근 작업",
+		"recentTasks": "최근 작업",
+		"viewAll": "모든 기록 보기",
+		"viewAllAriaLabel": "모든 기록 보기",
+		"empty": "최근 작업이 없습니다",
+		"favoritedAriaLabel": "즐겨찾기"
+	}
+}

@@ -12,6 +12,7 @@ import {
 } from "@vscode/webview-ui-toolkit/react"
 import Fuse from "fuse.js"
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import styled from "styled-components"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { useExtensionState } from "@/context/ExtensionStateContext"
@@ -48,6 +49,7 @@ interface BedrockProviderProps {
 }
 
 export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: BedrockProviderProps) => {
+	const { t } = useTranslation("settings")
 	const { apiConfiguration, remoteConfigSettings } = useExtensionState()
 	const { handleFieldChange, handleModeFieldChange, handleModeFieldsChange } = useApiConfigurationHandlers()
 
@@ -168,9 +170,9 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 					handleFieldChange("awsAuthentication", value)
 				}}
 				value={apiConfiguration?.awsAuthentication ?? (apiConfiguration?.awsProfile ? "profile" : "credentials")}>
-				<VSCodeRadio value="apikey">API Key</VSCodeRadio>
-				<VSCodeRadio value="profile">AWS Profile</VSCodeRadio>
-				<VSCodeRadio value="credentials">AWS Credentials</VSCodeRadio>
+				<VSCodeRadio value="apikey">{t("providers.bedrock.apiKey")}</VSCodeRadio>
+				<VSCodeRadio value="profile">{t("providers.bedrock.awsProfile")}</VSCodeRadio>
+				<VSCodeRadio value="credentials">{t("providers.bedrock.awsCredentials")}</VSCodeRadio>
 			</VSCodeRadioGroup>
 
 			{(apiConfiguration?.awsAuthentication === undefined && apiConfiguration?.awsUseProfile) ||
@@ -180,8 +182,8 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 					initialValue={apiConfiguration?.awsProfile ?? ""}
 					key="profile"
 					onChange={(value) => handleFieldChange("awsProfile", value)}
-					placeholder="Enter profile name (default if empty)">
-					<span className="font-medium">AWS Profile Name</span>
+					placeholder={t("providers.bedrock.profileNamePlaceholderDefault")}>
+					<span className="font-medium">{t("providers.bedrock.profileName")}</span>
 				</DebouncedTextField>
 			) : apiConfiguration?.awsAuthentication === "apikey" ? (
 				<DebouncedTextField
@@ -189,9 +191,9 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 					initialValue={apiConfiguration?.awsBedrockApiKey ?? ""}
 					key="apikey"
 					onChange={(value) => handleFieldChange("awsBedrockApiKey", value)}
-					placeholder="Enter Bedrock Api Key"
+					placeholder={t("providers.bedrock.apiKeyPlaceholder")}
 					type="password">
-					<span className="font-medium">AWS Bedrock Api Key</span>
+					<span className="font-medium">{t("providers.bedrock.apiKeyLabel")}</span>
 				</DebouncedTextField>
 			) : (
 				<>
@@ -202,7 +204,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 						onChange={(value) => handleFieldChange("awsAccessKey", value)}
 						placeholder="Enter Access Key..."
 						type="password">
-						<span className="font-medium">AWS Access Key</span>
+						<span className="font-medium">{t("providers.bedrock.accessKeyId")}</span>
 					</DebouncedTextField>
 					<DebouncedTextField
 						className="w-full"
@@ -210,7 +212,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 						onChange={(value) => handleFieldChange("awsSecretKey", value)}
 						placeholder="Enter Secret Key..."
 						type="password">
-						<span className="font-medium">AWS Secret Key</span>
+						<span className="font-medium">{t("providers.bedrock.secretAccessKey")}</span>
 					</DebouncedTextField>
 					<DebouncedTextField
 						className="w-full"
@@ -218,7 +220,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 						onChange={(value) => handleFieldChange("awsSessionToken", value)}
 						placeholder="Enter Session Token..."
 						type="password">
-						<span className="font-medium">AWS Session Token</span>
+						<span className="font-medium">{t("providers.bedrock.sessionToken")}</span>
 					</DebouncedTextField>
 				</>
 			)}
@@ -231,7 +233,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 					<DropdownContainer className="dropdown-container mb-2.5" zIndex={DROPDOWN_Z_INDEX - 1}>
 						<div className="flex items-center gap-2 mb-1">
 							<label htmlFor="aws-region">
-								<span className="font-medium">AWS Region</span>
+								<span className="font-medium">{t("providers.bedrock.region")}</span>
 							</label>
 							{remoteConfigSettings?.awsRegion !== undefined && (
 								<i className="codicon codicon-lock text-description text-sm flex items-center" />
@@ -269,7 +271,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 								value={searchTerm}>
 								{searchTerm && searchTerm !== currentRegion && (
 									<div
-										aria-label="Clear search"
+										aria-label={t("apiOptions.clearSearch")}
 										className="input-icon-button codicon codicon-close"
 										onClick={() => {
 											setSearchTerm("")
@@ -463,7 +465,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 								)
 							}}
 							value={modeFields.awsBedrockCustomSelected ? "custom" : selectedModelId}>
-							<VSCodeOption value="">Select a model...</VSCodeOption>
+							<VSCodeOption value="">{t("apiOptions.selectModel")}</VSCodeOption>
 							{Object.keys(bedrockModels).map((modelId) => (
 								<VSCodeOption
 									className="whitespace-normal wrap-break-word max-w-full"
@@ -514,7 +516,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 										)
 									}
 									value={modeFields.awsBedrockCustomModelBaseId || bedrockDefaultModelId}>
-									<VSCodeOption value="">Select a model...</VSCodeOption>
+									<VSCodeOption value="">{t("apiOptions.selectModel")}</VSCodeOption>
 									{Object.keys(bedrockModels).map((modelId) => (
 										<VSCodeOption
 											className="whitespace-normal wrap-break-word max-w-full"
@@ -534,7 +536,7 @@ export const BedrockProvider = ({ showModelOptions, isPopup, currentMode }: Bedr
 							currentMode={currentMode}
 							defaultEffort={adaptiveThinkingDefaultEffort}
 							description="Use None to disable adaptive thinking. Higher effort increases response detail and token usage."
-							label="Adaptive Thinking"
+							label={t("providers.vertex.adaptiveThinking")}
 						/>
 					) : SUPPORTED_BEDROCK_THINKING_MODELS.includes(selectedModelId) ||
 						(modeFields.awsBedrockCustomSelected &&

@@ -1,0 +1,101 @@
+{
+	"done": "Kész",
+	"cancel": "Mégse",
+	"save": "Mentés",
+	"reset": "Visszaállítás",
+	"refresh": "Frissítés",
+	"loading": "Betöltés...",
+	"environmentSuffix": "{{env}} környezet",
+	"notConfigured": "Nincs konfigurálva",
+	"enabled": "Engedélyezve",
+	"disabled": "Letiltva",
+	"close": "Close",
+	"copy": "Copy",
+	"copied": "Copied",
+	"copyCode": "Copy Code",
+	"banner": {
+		"announcements": "Announcements",
+		"dismiss": "Dismiss banner",
+		"previous": "Previous banner",
+		"next": "Next banner"
+	},
+	"checkpoint": {
+		"compare": "Compare",
+		"restore": "Restore",
+		"compareTooltip": "Restores the task and your project's files back to a snapshot taken at this point",
+		"restoreTaskOnly": "Deletes messages after this point (does not affect workspace)",
+		"restoreFilesOnly": "Restores your project's files to a snapshot taken at this point (task may become out of sync)",
+		"revertAndClear": "Revert files and clear messages after this point",
+		"revertFilesOnly": "Revert files to this checkpoint",
+		"clearMessages": "Clear messages after this point",
+		"label": "Checkpoint",
+		"restoredLabel": "Checkpoint (restored)",
+		"restoreFilesAndTask": "Restore Files & Task",
+		"restoreTaskOnlyButton": "Restore Task Only",
+		"restoreFilesOnlyButton": "Restore Files Only",
+		"restoreWorkspaceOnly": "Restore Workspace Only",
+		"restoreTaskAndWorkspace": "Restore Task and Workspace",
+		"moreOptions": "More options"
+	},
+	"mermaid": {
+		"generating": "Generating mermaid diagram..."
+	},
+	"unsafeImage": {
+		"blocked": "External image blocked pending consent",
+		"source": "Source:",
+		"alt": "Alt:",
+		"loadImage": "Load image"
+	},
+	"userEdits": "User Edits",
+	"consoleLogs": "Console Logs",
+	"collapseCodeBlock": "Collapse code block",
+	"expandCodeBlock": "Expand code block",
+	"confirm": "Confirm",
+	"discard": "Discard",
+	"delete": "Delete",
+	"edit": "Edit",
+	"add": "Add",
+	"remove": "Remove",
+	"create": "Create",
+	"submit": "Submit",
+	"continue": "Continue",
+	"back": "Back",
+	"next": "Next",
+	"yes": "Yes",
+	"no": "No",
+	"ok": "OK",
+	"unsavedChanges": {
+		"title": "Unsaved Changes",
+		"description": "You have unsaved changes. Are you sure you want to discard them?",
+		"discardChanges": "Discard Changes",
+		"saveAndContinue": "Save & Continue"
+	},
+	"telemetryBanner": {
+		"heading": "Help Improve Cline",
+		"experimentalAccess": "(and access experimental features)",
+		"description": "Cline collects error and usage data to help us fix bugs and improve the extension. No code, prompts, or personal information is ever sent.",
+		"settingsPrefix": "You can turn this setting off in ",
+		"settingsLink": "settings",
+		"settingsSuffix": ".",
+		"closeAriaLabel": "Close banner and enable telemetry"
+	},
+	"whatsNewModal": {
+		"heading": "🎉 New in v{{version}}",
+		"socialIcons": {
+			"x": "Follow us on X",
+			"discord": "Join our Discord",
+			"github": "Star us on GitHub",
+			"reddit": "Join our subreddit",
+			"linkedin": "Follow us on LinkedIn"
+		},
+		"starCta": "Please support Cline by <1>starring us on GitHub</1>."
+	},
+	"clineKanbanModal": {
+		"title": "Introducing Cline Kanban",
+		"description": "A replacement for your IDE better suited for running many agents in parallel and reviewing diffs. Enable auto-commit and link cards together to create dependency chains that complete large amounts of work autonomously.",
+		"runInTerminal": "Run in terminal",
+		"runningInstall": "Running install command...",
+		"copyCommand": "Copy command",
+		"doNotShowAgain": "Do not show again"
+	}
+}

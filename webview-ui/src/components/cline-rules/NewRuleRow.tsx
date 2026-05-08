@@ -1,6 +1,7 @@
 import { CreateHookRequest, CreateSkillRequest, RuleFileRequest } from "@shared/proto/index.cline"
 import { PlusIcon } from "lucide-react"
 import { useEffect, useMemo, useRef, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useClickAway } from "react-use"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -25,6 +26,7 @@ const HOOK_TYPES = [
 ]
 
 const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHooks = [], workspaceName }) => {
+	const { t } = useTranslation("clineRules")
 	const [isExpanded, setIsExpanded] = useState(false)
 	const [filename, setFilename] = useState("")
 	const inputRef = useRef<HTMLInputElement>(null)
@@ -103,7 +105,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 					setError(null)
 					setIsExpanded(false)
 				} catch (err) {
-					setError(err instanceof Error ? err.message : "Failed to create skill")
+					setError(err instanceof Error ? err.message : t("newRuleRow.errors.failedCreateSkill"))
 				}
 				return
 			}
@@ -111,7 +113,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 			const extension = getExtension(trimmedFilename)
 
 			if (!isValidExtension(extension)) {
-				setError("Only .md, .txt, or no file extension allowed")
+				setError(t("newRuleRow.errors.invalidExtension"))
 				return
 			}
 
@@ -164,15 +166,16 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 					{ruleType === "hook" ? (
 						<>
 							<label className="sr-only" htmlFor="hook-type-select">
-								Select hook type to create
+								{t("newRuleRow.selectHookType")}
 							</label>
 							<span className="sr-only" id="hook-select-description">
-								Choose a hook type to create. Hooks execute at specific points in Cline's lifecycle. Available:{" "}
-								{availableHookTypes.map((h) => h.name).join(", ")}
+								{t("newRuleRow.hookSelectDescription", {
+									names: availableHookTypes.map((h) => h.name).join(", "),
+								})}
 							</span>
 							<select
 								aria-describedby="hook-select-description"
-								aria-label="Select hook type to create"
+								aria-label={t("newRuleRow.selectHookType")}
 								className="flex-1 bg-input-background text-input-foreground border-0 outline-0 rounded focus:outline-none focus:ring-0 focus:border-transparent px-2 cursor-pointer"
 								disabled={availableHookTypes.length === 0}
 								id="hook-type-select"
@@ -193,7 +196,7 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								}}
 								value="">
 								<option disabled value="">
-									{availableHookTypes.length === 0 ? "All hooks created" : "New hook..."}
+									{availableHookTypes.length === 0 ? t("newRuleRow.allHooksCreated") : t("newRuleRow.newHook")}
 								</option>
 								{availableHookTypes.map((hook) => (
 									<option key={hook.name} title={hook.description} value={hook.name}>
@@ -215,15 +218,15 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								placeholder={
 									isExpanded
 										? ruleType === "workflow"
-											? "workflow-name (.md, .txt, or no extension)"
+											? t("newRuleRow.placeholders.workflowExpanded")
 											: ruleType === "skill"
-												? "skill-name (letters, numbers, dashes, underscores)"
-												: "rule-name (.md, .txt, or no extension)"
+												? t("newRuleRow.placeholders.skillExpanded")
+												: t("newRuleRow.placeholders.ruleExpanded")
 										: ruleType === "workflow"
-											? "New workflow file..."
+											? t("newRuleRow.newWorkflowFile")
 											: ruleType === "skill"
-												? "New skill..."
-												: "New rule file..."
+												? t("newRuleRow.newSkill")
+												: t("newRuleRow.newRuleFile")
 								}
 								ref={inputRef}
 								type="text"
@@ -234,13 +237,13 @@ const NewRuleRow: React.FC<NewRuleRowProps> = ({ isGlobal, ruleType, existingHoo
 								aria-label={
 									isExpanded
 										? ruleType === "skill"
-											? "Create skill"
-											: "Create file"
+											? t("newRuleRow.createSkill")
+											: t("newRuleRow.createFile")
 										: ruleType === "workflow"
-											? "New workflow file..."
+											? t("newRuleRow.newWorkflowFile")
 											: ruleType === "skill"
-												? "New skill..."
-												: "New rule file..."
+												? t("newRuleRow.newSkill")
+												: t("newRuleRow.newRuleFile")
 								}
 								className="mx-0.5"
 								onClick={(e) => {

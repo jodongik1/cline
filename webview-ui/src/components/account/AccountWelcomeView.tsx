@@ -1,12 +1,11 @@
 import { VSCodeButton, VSCodeLink } from "@vscode/webview-ui-toolkit/react"
+import { useTranslation } from "react-i18next"
 import { useClineSignIn } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import ClineLogoVariable from "../../assets/ClineLogoVariable"
 
-// export const AccountWelcomeView = () => (
-// 	<div className="flex flex-col items-center pr-3 gap-2.5">
-// 		<ClineLogoWhite className="size-16 mb-4" />
 export const AccountWelcomeView = () => {
+	const { t } = useTranslation("account")
 	const { environment } = useExtensionState()
 	const { isLoginLoading, handleSignIn } = useClineSignIn()
 
@@ -14,23 +13,22 @@ export const AccountWelcomeView = () => {
 		<div className="flex flex-col items-center gap-2.5">
 			<ClineLogoVariable className="size-16 mb-4" environment={environment} />
 
-			<p>
-				Sign up for an account to get access to the latest models, billing dashboard to view usage and credits, and more
-				upcoming features.
-			</p>
+			<p>{t("signupCta.description")}</p>
 
 			<VSCodeButton className="w-full mb-4" disabled={isLoginLoading} onClick={handleSignIn}>
-				Sign up with Cline
+				{t("signupCta.signUp")}
 				{isLoginLoading && (
 					<span className="ml-1 animate-spin">
-						<span className="codicon codicon-refresh"></span>
+						<span className="codicon codicon-refresh" />
 					</span>
 				)}
 			</VSCodeButton>
 
 			<p className="text-(--vscode-descriptionForeground) text-xs text-center m-0">
-				By continuing, you agree to the <VSCodeLink href="https://cline.bot/tos">Terms of Service</VSCodeLink> and{" "}
-				<VSCodeLink href="https://cline.bot/privacy">Privacy Policy.</VSCodeLink>
+				{t("signupCta.agreementPrefix")}
+				<VSCodeLink href="https://cline.bot/tos">{t("signupCta.termsOfService")}</VSCodeLink>
+				{t("signupCta.agreementMiddle")}
+				<VSCodeLink href="https://cline.bot/privacy">{t("signupCta.privacyPolicy")}</VSCodeLink>
 			</p>
 		</div>
 	)

@@ -5,50 +5,62 @@ export enum NEW_USER_TYPE {
 }
 
 type UserTypeSelection = {
-	title: string
-	description: string
+	titleKey: string
+	descriptionKey: string
 	type: NEW_USER_TYPE
 }
 
-export const STEP_CONFIG = {
+type ButtonConfig = {
+	textKey: string
+	action: "signin" | "next" | "back" | "done" | "signup"
+	variant: "default" | "secondary"
+}
+
+type StepConfig = {
+	titleKey: string
+	descriptionKey?: string
+	buttons: readonly ButtonConfig[]
+}
+
+export const STEP_CONFIG: Record<0 | 2 | NEW_USER_TYPE, StepConfig> = {
 	0: {
-		title: "How will you use Cline?",
-		description: "Select an option below to get started.",
+		titleKey: "steps.intro.title",
+		descriptionKey: "steps.intro.description",
 		buttons: [
-			{ text: "Continue", action: "next", variant: "default" },
-			{ text: "Login to Cline", action: "signin", variant: "secondary" },
+			{ textKey: "buttons.continue", action: "next", variant: "default" },
+			{ textKey: "buttons.loginToCline", action: "signin", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.FREE]: {
-		title: "Select a free model",
+		titleKey: "steps.free.title",
 		buttons: [
-			{ text: "Create my Account", action: "signup", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "buttons.createAccount", action: "signup", variant: "default" },
+			{ textKey: "buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.POWER]: {
-		title: "Select your model",
+		titleKey: "steps.power.title",
 		buttons: [
-			{ text: "Create my Account", action: "signup", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "buttons.createAccount", action: "signup", variant: "default" },
+			{ textKey: "buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	[NEW_USER_TYPE.BYOK]: {
-		title: "Configure your provider",
+		titleKey: "steps.byok.title",
 		buttons: [
-			{ text: "Continue", action: "done", variant: "default" },
-			{ text: "Back", action: "back", variant: "secondary" },
+			{ textKey: "buttons.continue", action: "done", variant: "default" },
+			{ textKey: "buttons.back", action: "back", variant: "secondary" },
 		],
 	},
 	2: {
-		title: "Almost there!",
-		description: "Complete account creation in your browser. Then come back here to finish up.",
-		buttons: [{ text: "Back", action: "back", variant: "secondary" }],
+		titleKey: "steps.finalize.title",
+		descriptionKey: "steps.finalize.description",
+		buttons: [{ textKey: "buttons.back", action: "back", variant: "secondary" }],
 	},
 } as const
 
 export const USER_TYPE_SELECTIONS: UserTypeSelection[] = [
-	{ title: "Absolutely Free", description: "Get started at no cost", type: NEW_USER_TYPE.FREE },
-	{ title: "Frontier Model", description: "Claude, GPT Codex, Gemini, etc.", type: NEW_USER_TYPE.POWER },
-	{ title: "Bring my own API key", description: "Use Cline with your provider of choice", type: NEW_USER_TYPE.BYOK },
+	{ titleKey: "userType.free.title", descriptionKey: "userType.free.description", type: NEW_USER_TYPE.FREE },
+	{ titleKey: "userType.power.title", descriptionKey: "userType.power.description", type: NEW_USER_TYPE.POWER },
+	{ titleKey: "userType.byok.title", descriptionKey: "userType.byok.description", type: NEW_USER_TYPE.BYOK },
 ]

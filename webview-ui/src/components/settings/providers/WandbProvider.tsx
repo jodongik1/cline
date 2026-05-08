@@ -1,5 +1,6 @@
 import { wandbModels } from "@shared/api"
 import { Mode } from "@shared/storage/types"
+import { useTranslation } from "react-i18next"
 import { useExtensionState } from "@/context/ExtensionStateContext"
 import { ApiKeyField } from "../common/ApiKeyField"
 import { ModelInfoView } from "../common/ModelInfoView"
@@ -14,6 +15,7 @@ interface WandbProviderProps {
 }
 
 export const WandbProvider = ({ showModelOptions, isPopup, currentMode }: WandbProviderProps) => {
+	const { t } = useTranslation("settings")
 	const { apiConfiguration } = useExtensionState()
 	const { handleFieldChange, handleModeFieldChange } = useApiConfigurationHandlers()
 
@@ -32,7 +34,7 @@ export const WandbProvider = ({ showModelOptions, isPopup, currentMode }: WandbP
 			{showModelOptions && (
 				<>
 					<ModelSelector
-						label="Model"
+						label={t("apiOptions.model")}
 						models={wandbModels}
 						onChange={(e: any) =>
 							handleModeFieldChange(
